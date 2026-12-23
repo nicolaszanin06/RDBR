@@ -136,6 +136,14 @@ def descricao(d):
     return r
 
 
+def data_exportacao(kmz):
+    """Dia em que o My Maps gerou o KMZ, gravado dentro do próprio arquivo."""
+    if kmz.suffix != ".kmz":
+        return None
+    d = zipfile.ZipFile(kmz).getinfo("doc.kml").date_time
+    return datetime.date(*d[:3]).isoformat() if d[0] > 1980 else None  # 1980 = data vazia no zip
+
+
 def main():
     kmz = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "dados/mapa.kmz"
     bruto = zipfile.ZipFile(kmz).read("doc.kml") if kmz.suffix == ".kmz" else kmz.read_bytes()
@@ -196,7 +204,7 @@ def main():
                 "ano_concessao": ano or x.pop("ano_concessao", None), "prazo_vencido": vencido, "prazo_situacao": sit,
                 **{k: x[k] for k in ("segmento_per", "km_per", "fonte", "inicio_concessao", "gatilho_vdmaeq", "notas")}},
                 "geometry": {"type": "LineString", "coordinates": linhas[0]} if len(linhas) == 1 else {"type": "MultiLineString", "coordinates": linhas}})
-    res = {"gerado_em": datetime.date.today().isoformat(), "trechos": len(feats), "km_por_categoria": {}, "km_por_uf": {}, "km_prevista_por_prazo": {}}
+    res = {"gerado_em": datetime.date.today().isoformat(), "mapa_exportado_em": data_exportacao(kmz), "trechos": len(feats), "km_por_categoria": {}, "km_por_uf": {}, "km_prevista_por_prazo": {}}
     c, u, p = collections.Counter(), collections.defaultdict(collections.Counter), collections.Counter()
     for f in feats:
         q = f["properties"]
@@ -217,8 +225,8 @@ def main():
         sys.exit(1)
     out = RAIZ / "public/dados"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "trechos.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":")), "utf-8")
-    (out / "resumo.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf-8")
+    (out / "trechos.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":")), "utf-8", newline="\n")
+    (out / "resumo.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf-8", newline="\n")
 
 
 if __name__ == "__main__":

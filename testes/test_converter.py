@@ -1,4 +1,4 @@
-import json, sys, unittest
+import json, sys, tempfile, unittest, zipfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -21,6 +21,18 @@ class Nomes(unittest.TestCase):
     def test_descricao(self):
         d = c.descricao("Prazo do PER: até mar/2029 (3º ano de concessão).<br>Segmento no PER: km 1,0 a 11,5 (GO), 10,5 km.<br>Fonte: PER do contrato (jul/2025), p. 12. Início da concessão: 01/04/2026. Consulta em dez/2026.")
         self.assertEqual((d["km_per"], d["fonte"], d["inicio_concessao"], d["ano_concessao"], d["notas"]), (10.5, "PER do contrato (jul/2025), p. 12", "2026-04-01", 3, []))
+
+
+class Exportacao(unittest.TestCase):
+    def test_data_vem_de_dentro_do_kmz(self):
+        with tempfile.TemporaryDirectory() as d:
+            kmz = Path(d) / "x.kmz"
+            with zipfile.ZipFile(kmz, "w") as z:
+                z.writestr(zipfile.ZipInfo("doc.kml", (2026, 12, 22, 15, 54, 28)), "<kml/>")
+            self.assertEqual(c.data_exportacao(kmz), "2026-12-22")
+            with zipfile.ZipFile(kmz, "w") as z:
+                z.writestr(zipfile.ZipInfo("doc.kml"), "<kml/>")
+            self.assertIsNone(c.data_exportacao(kmz))
 
 
 class Dados(unittest.TestCase):
