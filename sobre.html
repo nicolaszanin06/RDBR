@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#16191b" />
+    <title>Sobre o mapa | {{nome}}</title>
+    <meta name="description" content="O que significa cada categoria, de onde vêm os prazos e quais são os critérios e as limitações do mapa." />
+    <link rel="canonical" href="{{endereco}}sobre.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="{{nome}}" />
+    <meta property="og:title" content="Sobre o mapa | {{nome}}" />
+    <meta property="og:description" content="O que significa cada categoria, de onde vêm os prazos e quais são os critérios e as limitações do mapa." />
+    <meta property="og:url" content="{{endereco}}sobre.html" />
+    <meta property="og:image" content="{{endereco}}previa.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mapa do Brasil com as rodovias duplicadas, em duplicação e com duplicação prevista" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icone.svg" type="image/svg+xml" />
+    <script type="module" src="/src/sobre.ts"></script>
+  </head>
+  <body class="pagina">
+    <header class="topo">
+      <p class="marca"><img src="./icone.svg" width="30" height="30" alt="" />{{nome}}</p>
+      <nav><a href="./">Mapa</a></nav>
+    </header>
+    <main class="texto">
+      <h1>Sobre o mapa</h1>
+      <p>Este site mostra as rodovias duplicadas do Brasil e as que têm duplicação em obra, prevista, condicionada a tráfego ou em estudo. O traçado é feito à mão no <a href="{{myMaps}}" target="_blank" rel="noopener">mapa original, no Google My Maps</a>.</p>
+      <p id="atualizacao" hidden></p>
+
+      <h2>O que é cada categoria</h2>
+      <ul class="categorias">
+        <li><span data-amostra="duplicada"></span><div><b>Duplicada</b><p>Tem pista dupla hoje.</p></div><span class="km" data-km="duplicada"></span></li>
+        <li><span data-amostra="em_obras"></span><div><b>Em duplicação</b><p>A obra de duplicação está em andamento.</p></div><span class="km" data-km="em_obras"></span></li>
+        <li><span data-amostra="prevista"></span><div><b>Duplicação prevista</b><p>Há obrigação ou plano de duplicar, com ou sem prazo.</p></div><span class="km" data-km="prevista"></span></li>
+        <li><span data-amostra="gatilho"></span><div><b>Prevista por gatilho</b><p>Só duplica se o tráfego atingir o nível escrito no contrato. Se não atingir, a obra não é obrigatória.</p></div><span class="km" data-km="gatilho"></span></li>
+        <li><span data-amostra="projetada"></span><div><b>Projetada ou em discussão</b><p>Está em estudo, sem garantia de que vá acontecer.</p></div><span class="km" data-km="projetada"></span></li>
+      </ul>
+
+      <h2>O que é o PER</h2>
+      <p>PER é o Programa de Exploração da Rodovia. É um anexo do contrato de concessão e lista as obras que a concessionária precisa fazer, em quais quilômetros e até quando. Quando o trecho tem essa informação, a ficha mostra o segmento e a página do documento.</p>
+
+      <h2>Como ler os prazos</h2>
+      <p><strong>O prazo é o limite do contrato, não uma previsão de entrega.</strong> A obra pode ficar pronta antes ou atrasar.</p>
+      <ul>
+        <li>O PER costuma dizer em qual ano da concessão a obra deve estar pronta. O mapa conta esses anos a partir do início da concessão e mostra o último mês. Se a concessão começou em 1º de abril de 2026, o fim do 3º ano é 31 de março de 2029, e a ficha diz “até mar/2029”.</li>
+        <li>“Até o 5º ano de concessão”, sem data, quer dizer que o contrato ainda não foi assinado. A data só existe depois que a concessão começa.</li>
+        <li>“Prazo do PER vencido” quer dizer só que a data passou. Não significa que a obra parou.</li>
+        <li>Quando há pedido de adiamento em análise, o prazo mostrado continua valendo até a ANTT, a agência federal de transportes terrestres, decidir.</li>
+      </ul>
+
+      <h2>Como funciona o gatilho</h2>
+      <p>Alguns contratos só obrigam a duplicar quando o movimento chega a certo volume. A medida é em veículos equivalentes por dia, uma conta em que veículos pesados valem mais que um carro. A ficha mostra o volume de cada trecho.</p>
+
+      <h2>Critérios</h2>
+      <ul>
+        <li>Rodovia multifaixas não conta como duplicada. Multivias só conta quando há barreira central.</li>
+        <li>Gatilho que prevê só faixa adicional, sem duplicação, não entra no mapa como gatilho.</li>
+        <li>Trecho em estudo e ainda sem concessionária aparece como “Projetada ou em discussão”.</li>
+        <li>Quando um pedaço com menos de 1,5 km tem prazo diferente do resto, ele não vira uma linha separada.</li>
+      </ul>
+
+      <h2>Limitações</h2>
+      <ul>
+        <li>As extensões são medidas no traçado do mapa. São aproximadas e podem ser diferentes das do contrato.</li>
+        <li>As concessões estaduais ainda não foram conferidas pelo PER.</li>
+        <li>Transbrasiliana, Rota do Pequi e Nova Rota do Oeste estão sem prazo de propósito, porque os PERs delas vão mudar.</li>
+        <li>Quando falta uma informação, a ficha diz “não informado”.</li>
+        <li>O mapa não é um documento oficial. Para uso técnico ou jurídico, consulte o contrato.</li>
+      </ul>
+
+      <h2>Contato</h2>
+      <p>Achou um erro ou tem uma informação nova? Escreva para <a href="mailto:{{contato}}">{{contato}}</a>. Se for sobre um trecho, mande o link dele: abra a ficha e toque em “Compartilhar”.</p>
+
+      <h2>Créditos</h2>
+      <p>Mapa de fundo: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, com dados do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Divisas dos estados: <a href="https://github.com/codeforgermany/click_that_hood" target="_blank" rel="noopener">click_that_hood</a>. Lista de cidades: <a href="https://github.com/kelvins/municipios-brasileiros" target="_blank" rel="noopener">municipios-brasileiros</a>.</p>
+      <p>Este site não usa cookies nem rastreamento.</p>
+      <p><a class="botao" href="./">Abrir o mapa</a></p>
+    </main>
+  </body>
+</html>

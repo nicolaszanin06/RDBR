@@ -28,9 +28,9 @@ p { margin: 0 0 10px; }
 .topo nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pular { position: absolute; left: 12px; top: 6px; z-index: 9; padding: 10px 14px; background: var(--tinta); }
 .pular:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; padding: 0; }
-.topo h1 { display: flex; align-items: center; gap: 11px; font-size: 20px; font-weight: 800; min-height: 56px; }
+.topo :is(h1, .marca) { margin: 0; display: flex; align-items: center; gap: 11px; font-size: 20px; font-weight: 800; min-height: 56px; }
 
-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 372px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); position: relative; }
+main:not(.texto) { flex: 1; min-height: 0; display: grid; grid-template-columns: 372px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); position: relative; }
 .area-mapa { grid-area: 1 / 2 / 3; position: relative; background: #dfe6e8; }
 #mapa { position: absolute; inset: 0; font: inherit; }
 .painel { grid-area: 2 / 1; display: flex; flex-direction: column; background: var(--papel); border-right: 1px solid var(--risco); min-height: 0; }
@@ -107,11 +107,25 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 372px minma
 .area-mapa .maplibregl-ctrl-attrib { font-size: 12px; }
 .area-mapa .maplibregl-canvas:focus-visible { outline: 3px solid var(--foco); outline-offset: -3px; }
 
+.pagina { display: block; height: auto; overflow: visible; }
+.texto { max-width: 720px; margin: 0 auto; padding: 32px 18px 56px; font-size: 17px; line-height: 1.55; }
+.texto h1 { font-size: 32px; font-weight: 800; margin-bottom: 14px; }
+.texto h2 { font-size: 22px; font-weight: 800; margin: 34px 0 10px; }
+.texto a:not(.botao) { color: var(--foco); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.texto li { margin-bottom: 8px; }
+.texto > ul:not(.categorias) { padding-left: 22px; }
+#atualizacao { font-weight: 600; }
+.categorias { list-style: none; padding: 0; }
+.categorias li { display: grid; grid-template-columns: 36px 1fr auto; gap: 14px; padding: 10px 0; margin: 0; border-bottom: 1px solid var(--risco); }
+.categorias .amostra { margin-top: 7px; }
+.categorias p { margin: 2px 0 0; }
+.categorias .km { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
 @media (max-width: 800px) {
   .topo { padding: 0 14px; }
-  .topo h1 { font-size: 16px; gap: 8px; min-height: 50px; }
+  .topo :is(h1, .marca) { font-size: 16px; gap: 8px; min-height: 50px; }
   .recado { top: 72px; bottom: auto; }
-  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  main:not(.texto) { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .area-mapa { grid-area: 1 / 1; }
   .busca { grid-area: 1 / 1; align-self: start; padding: 10px 12px; border: 0; pointer-events: none; }
   .busca > * { pointer-events: auto; }
