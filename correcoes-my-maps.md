@@ -294,7 +294,8 @@ O contrato mandou duplicar do km 262 ao 264,8, e a concessionária lista 3,5 km 
 
 Para esses trechos o contrato só prevê **faixa adicional** (km 237 a 278, também por gatilho). Pelos critérios do mapa, isso não entra no amarelo. A única duplicação incluída na SP-255 foi a do trecho urbano de Avaré (km 254,280 a 261,420), que já está no mapa como duplicada.
 
-Se você tem outra fonte, mande. Se não, tire os dois trechos ou passe para "Projetada", se houver estudo.
+**Decisão do Nicolas (23/12/2026):** os dois passam para "Projetada", com o título `SP-255 (SP Vias)`.
+
 A duplicação da SP-255 que está em andamento é a da ViaPaulista, em outros trechos.
 
 ### 6.4 SP-258, Itararé, em obra ([ver](https://nicolaszanin06.github.io/RDBR/?trecho=sp-258-87d4cb))
