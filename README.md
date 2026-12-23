@@ -1,26 +1,90 @@
 # Mapa de Rodovias Duplicadas do Brasil
 
-Pacote de partida do site.
+Site com as rodovias duplicadas do Brasil e as que têm duplicação em obra, prevista, condicionada a tráfego ou em estudo.
+
+Endereço: https://nicolaszanin06.github.io/RDBR/
+
+## Atualizar o mapa
+
+O My Maps é a única fonte dos dados. Para atualizar o site, basta trocar um arquivo.
+
+1. No My Maps, abra o menu do mapa (três pontos) e escolha **Exportar para KML/KMZ**, com o **mapa inteiro** e em **KMZ**.
+2. Renomeie o arquivo para `mapa.kmz`.
+3. Envie o arquivo para a pasta `dados` do repositório, de um destes jeitos:
+   - **Pelo site do GitHub:** abra a pasta `dados`, clique em **Add file → Upload files**, solte o `mapa.kmz` e clique em **Commit changes**.
+   - **Pelo computador:** substitua `dados/mapa.kmz` e rode:
+     ```
+     git add dados/mapa.kmz
+     git commit -m "Atualiza o mapa"
+     git push
+     ```
+4. Acompanhe na aba **Actions**. Com o sinal verde, o site já está atualizado.
+
+Não é preciso rodar o conversor antes: a publicação faz isso sozinha.
+
+### Se der errado
+
+Com um X vermelho em **Actions**, nada foi publicado e o site continua na versão anterior. Abra a execução e veja a etapa que falhou. Em **Converter o mapa**, as linhas com `ERRO` dizem qual trecho corrigir no My Maps. As linhas com `AVISO` não impedem a publicação.
+
+## Primeira publicação
+
+1. No GitHub, em **Settings → Pages**, escolha **GitHub Actions** em **Source**.
+2. Envie o projeto para a `main`.
+
+Se o envio acontecer antes do passo 1, a publicação falha. Faça o passo 1 e, na aba **Actions**, abra **Publicar o site** e clique em **Run workflow**.
+
+## Rodar no computador
+
+Precisa de [Node](https://nodejs.org) 22.18 ou mais novo e Python 3.
+
+```
+npm install
+npm run dev
+```
+
+| Comando | Para quê |
+|---|---|
+| `python3 scripts/converter.py` | gera os dados do site a partir do KMZ |
+| `python3 -m unittest discover testes` | testa o conversor |
+| `npm test` | testa filtros, busca, prazos e links |
+| `npm run build` | monta o site em `dist/` |
+
+No Windows, use `python` no lugar de `python3`.
+
+## O que mudar e onde
+
+| O quê | Onde |
+|---|---|
+| nome, endereço, contato, link do My Maps, mapa de fundo | `src/config.ts` |
+| nomes, cores e traços das categorias | `src/dados/categorias.ts` |
+| textos da página Sobre | `sobre.html` |
+| imagem que aparece no WhatsApp | `public/previa.png` (1200 × 630) |
+
+Nunca edite `public/dados/trechos.geojson` nem `public/dados/resumo.json`: o conversor refaz os dois.
+
+A imagem de prévia é fixa. Ela não muda quando o mapa é atualizado.
+
+## Pastas
 
 | Pasta | O que tem |
 |---|---|
-| `PROMPT.md` | o pedido para colar no Claude Code |
-| `CLAUDE.md` | regras do projeto, lidas automaticamente pelo Claude Code |
-| `dados/mapa.kmz` | exportação do My Maps, fonte da verdade |
-| `dados/uf.geojson` | divisas dos estados, simplificadas |
-| `scripts/converter.py` | KMZ → dados do site, só com Python 3 |
-| `public/dados/` | dados prontos (gerados) e lista de cidades |
-| `testes/` | testes do conversor |
-| `referencia/prototipo/` | protótipo antigo, com dados velhos |
+| `dados/` | `mapa.kmz` (fonte) e divisas dos estados |
+| `scripts/` | conversor de KMZ para os dados do site |
+| `public/` | arquivos servidos como estão: dados prontos, cidades, ícone, prévia |
+| `src/dados/` | regras: categorias, filtros, busca, textos de prazo |
+| `src/mapa/` | desenho do mapa |
+| `src/interface/` | painel, ficha, filtros, legenda, lista |
+| `testes/` | testes do conversor e do site |
+| `referencia/` | protótipo antigo, com dados velhos |
 
-## Começar
-1. Descompacte, entre na pasta e rode `git init`.
-2. Abra o Claude Code nessa pasta.
-3. Cole o conteúdo de `PROMPT.md`.
+## Dependências
 
-## Atualizar os dados
-1. No My Maps, exporte o mapa inteiro como KMZ.
-2. Substitua `dados/mapa.kmz`.
-3. Rode `python3 scripts/converter.py` e corrija o que vier como ERRO.
+- [MapLibre GL JS](https://maplibre.org): desenha o mapa.
+- [Overpass](https://github.com/RedHatOfficial/Overpass): fonte inspirada na sinalização rodoviária, servida pelo próprio site.
+- [Vite](https://vite.dev), TypeScript e `@types/node`: só para montar e testar.
 
-Origem provável das bases auxiliares (confirme origem e licença antes de publicar): divisas do projeto click_that_hood e cidades do projeto municipios-brasileiros, ambos no GitHub.
+## Créditos
+
+- Mapa de fundo: [OpenFreeMap](https://openfreemap.org), com dados do [OpenStreetMap](https://www.openstreetmap.org/copyright).
+- Divisas dos estados: [click_that_hood](https://github.com/codeforgermany/click_that_hood) (MIT), simplificadas.
+- Cidades: [municipios-brasileiros](https://github.com/kelvins/municipios-brasileiros) (MIT).
