@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import { CONFIG } from "./src/config.ts";
+import { CONTAGEM } from "./scripts/contagem.ts";
 
 export default defineConfig({
   // Caminhos relativos: o mesmo build funciona na raiz e em subpasta (GitHub Pages).
@@ -19,6 +20,10 @@ export default defineConfig({
         order: "pre",
         handler: (html) => html.replace(/\{\{(nome|endereco|contato|myMaps)\}\}/g, (_, c: "nome") => CONFIG[c]),
       },
+    },
+    {
+      name: "contagem-de-visitas",
+      transformIndexHtml: { order: "post", handler: (html) => html.replace("</head>", () => `${CONTAGEM}</head>`) },
     },
   ],
 });

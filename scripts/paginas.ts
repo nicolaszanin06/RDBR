@@ -12,6 +12,7 @@ import {
 import type { Trecho, Trechos } from "../src/dados/tipos.ts";
 import { amostra } from "../src/interface/amostra.ts";
 import { esc } from "../src/interface/html.ts";
+import { CONTAGEM } from "./contagem.ts";
 import { pintor } from "./previa.ts";
 
 const raiz = new URL("../", import.meta.url), dist = new URL("dist/", raiz);
@@ -68,7 +69,7 @@ function gravar({ caminho, titulo, descricao, corpo, previa = "previa.png", prev
     ${meta("name", "twitter:card", "summary_large_image")}
     <link rel="icon" href="${acima}icone.svg" type="image/svg+xml" />
     ${estilos!.map((e) => e.replace('href="./', `href="${acima}`)).join("\n    ")}
-  </head>
+    ${CONTAGEM}</head>
   <body class="pagina">
     <header class="topo">
       <a class="marca" href="${acima}" aria-label="${CONFIG.nome}"><img src="${acima}icone.svg" width="30" height="30" alt="" /><span>${CONFIG.nome}</span></a>

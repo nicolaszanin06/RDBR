@@ -53,7 +53,7 @@ As cores são as do mapa original e o público já as conhece. O amarelo some em
 - Concessões estaduais ainda não foram revisadas por PER.
 
 ## Código
-- Site estático, sem servidor, banco, login, cookies nem rastreamento.
+- Site estático, sem servidor, banco, login, cookies nem anúncios. A única medição é a contagem anônima de visitas da Vercel (`scripts/contagem.ts`), sem os filtros nem a posição do mapa.
 - Textos, nomes de arquivos de conteúdo e commits em português.
 - Mude o mínimo de dependências possível e explique cada uma nova.
 - Não publique, não faça push e não crie nada fora do repositório sem o Nicolas confirmar.
