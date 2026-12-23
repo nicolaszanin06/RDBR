@@ -6,7 +6,14 @@ Endereço: https://nicolaszanin06.github.io/RDBR/
 
 ## Atualizar o mapa
 
-O My Maps é a única fonte dos dados. Para atualizar o site, basta trocar um arquivo.
+**Basta editar no My Maps.** Todo dia, por volta das 6h, o GitHub baixa o mapa, confere e publica se algo mudou. Para não esperar, abra **Actions → Buscar o mapa no My Maps → Run workflow**.
+
+- O mapa precisa continuar público no My Maps.
+- Se houver erro, se uma camada sumir ou se o mapa perder mais de 5% das linhas, nada é publicado e o GitHub avisa por e-mail. Se a redução foi de propósito, use **Run workflow** com a opção de aceitar marcada.
+- O GitHub desliga tarefas agendadas depois de 60 dias sem mudança no repositório. Se isso acontecer, clique em **Enable workflow** na mesma tela.
+- Antes de mexer no projeto pelo computador, rode `git pull`: o mapa pode ter sido atualizado sozinho.
+
+### Atualizar à mão
 
 1. No My Maps, abra o menu do mapa (três pontos) e escolha **Exportar para KML/KMZ**, com o **mapa inteiro** e em **KMZ**.
 2. Renomeie o arquivo para `mapa.kmz`.
@@ -44,6 +51,7 @@ npm run dev
 
 | Comando | Para quê |
 |---|---|
+| `python3 scripts/buscar_mapa.py` | baixa o mapa do My Maps, se mudou |
 | `python3 scripts/converter.py` | gera os dados do site a partir do KMZ |
 | `python3 -m unittest discover testes` | testa o conversor |
 | `npm test` | testa filtros, busca, prazos e links |
@@ -69,7 +77,7 @@ A imagem de prévia é fixa. Ela não muda quando o mapa é atualizado.
 | Pasta | O que tem |
 |---|---|
 | `dados/` | `mapa.kmz` (fonte) e divisas dos estados |
-| `scripts/` | conversor de KMZ para os dados do site |
+| `scripts/` | busca do mapa no My Maps e conversor para os dados do site |
 | `public/` | arquivos servidos como estão: dados prontos, cidades, ícone, prévia |
 | `src/dados/` | regras: categorias, filtros, busca, textos de prazo |
 | `src/mapa/` | desenho do mapa |

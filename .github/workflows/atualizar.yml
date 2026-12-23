@@ -1,0 +1,48 @@
+name: Buscar o mapa no My Maps
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # todo dia, por volta das 6h17 de Brasília
+  # Para não esperar o dia seguinte: botão "Run workflow", na aba Actions.
+  workflow_dispatch:
+    inputs:
+      forcar:
+        description: "Aceitar mesmo com camada apagada ou muito menos linhas"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # gravar o mapa novo na main
+  actions: write # chamar "Publicar o site"
+
+concurrency:
+  group: atualizar
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      # Qualquer ERRO para aqui: nada é gravado, e o GitHub avisa por e-mail.
+      - name: Baixar o mapa
+        run: python3 scripts/buscar_mapa.py ${{ inputs.forcar && '--forcar' || '' }}
+      - name: Converter, testar, gravar e publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- dados/mapa.kmz; then
+            echo "Nada a publicar."
+            exit 0
+          fi
+          python3 scripts/converter.py
+          python3 -m unittest discover testes
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/mapa.kmz public/dados
+          git commit -m "Atualiza o mapa a partir do My Maps"
+          git push
+          # Um envio feito pelo próprio GitHub não dispara a publicação sozinho.
+          gh workflow run publicar.yml --ref main

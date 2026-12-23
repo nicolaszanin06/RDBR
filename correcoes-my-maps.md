@@ -1,6 +1,6 @@
 # Correções para fazer no My Maps
 
-Levantamento de 23/12/2026. Nada disto foi aplicado: o My Maps é a fonte da verdade.
+Levantamento de 23/12/2026. As seções 1, 2, 5.1, 6.1 e 6.3 e parte da 3 já foram aplicadas no My Maps. A seção 8 é nova.
 O link de um trecho pode mudar depois que você trocar o título dele.
 
 ## 1. Confirmado no documento oficial
@@ -305,3 +305,287 @@ Continua "Em duplicação": km 338,110 a 339,150, com 58,2% executados em set/20
 ## 7. Aviso sobre a Caminhos da Celulose
 
 O site já foi ajustado: com "até o Nº ano", a ficha diz que a data depende do início da concessão, e não mais que o contrato não foi assinado. Os títulos da seção 1 podem ser usados, desde que o ajuste seja publicado junto com o KMZ novo.
+
+## 8. Outras concessões paulistas
+
+Lido em 23/12/2026, nos [dados abertos da ARTESP](https://dadosabertos.artesp.sp.gov.br/dataset/editais-e-contratos-de-concessoes-rodoviarias). As correções de 8.1 e 8.2 já estão no KMZ corrigido.
+
+### 8.1 Têm prazo no contrato
+
+Quatro linhas têm prazos diferentes ao longo do caminho e precisam ser divididas. Os pontos de corte foram calculados pela distância na linha, então podem errar por algumas centenas de metros.
+
+**[SP-333 (Ecovias Noroeste Paulista)](https://nicolaszanin06.github.io/RDBR/?trecho=sp-333-601b64)**: dividir em 5
+
+De -21.47570, -48.59874 a -21.41435, -48.48517:
+
+```
+SP-333 (Ecovias Noroeste Paulista) - até mai/2028
+```
+
+```
+Prazo do PER: até mai/2028 (5º ano de concessão).
+Segmento no PER: km 144 a 158 (SP).
+Fonte: Anexo 21 do contrato 0500/ARTESP/2023, p. 1. Início da concessão: 10/05/2023. Consulta em dez/2026.
+```
+
+De -21.48448, -48.61561 a -21.47570, -48.59874:
+
+```
+SP-333 (Ecovias Noroeste Paulista) - até mai/2027
+```
+
+```
+Prazo do PER: até mai/2027 (4º ano de concessão).
+Segmento no PER: km 157,6 a 159,6 (SP).
+Fonte: Anexo 21 do contrato 0500/ARTESP/2023, p. 1. Início da concessão: 10/05/2023. Consulta em dez/2026.
+```
+
+De -21.53400, -48.73754 a -21.48448, -48.61561:
+
+```
+SP-333 (Ecovias Noroeste Paulista) - até mai/2028
+```
+
+```
+Prazo do PER: até mai/2028 (5º ano de concessão).
+Segmento no PER: km 159,6 a 173,5 (SP).
+Fonte: Anexo 21 do contrato 0500/ARTESP/2023, p. 1. Início da concessão: 10/05/2023. Consulta em dez/2026.
+```
+
+De -21.54953, -48.82000 a -21.53400, -48.73754:
+
+```
+SP-333 (Ecovias Noroeste Paulista) - até mai/2039
+```
+
+```
+Prazo do PER: até mai/2039 (16º ano de concessão).
+Segmento no PER: km 173,5 a 182,2 (SP).
+Fonte: Anexo 21 do contrato 0500/ARTESP/2023, p. 1. Início da concessão: 10/05/2023. Consulta em dez/2026.
+```
+
+De -21.60332, -49.10732 a -21.54953, -48.82000:
+
+```
+SP-333 (Ecovias Noroeste Paulista) - até mai/2040
+```
+
+```
+Prazo do PER: até mai/2040 (17º ano de concessão).
+Segmento no PER: km 182,2 a 212,5 (SP).
+Fonte: Anexo 21 do contrato 0500/ARTESP/2023, p. 1. Início da concessão: 10/05/2023. Consulta em dez/2026.
+```
+
+**[SP-351 (Ecovias Noroeste Paulista)](https://nicolaszanin06.github.io/RDBR/?trecho=sp-351-efc6b0)**: dividir em 4
+
+De -21.01274, -48.54703 a -20.95003, -48.49864:
+
+```
+SP-351 (Ecovias Noroeste Paulista) - até mai/2028
+```
+
+```
+Prazo do PER: até mai/2028 (5º ano de concessão).
+Segmento no PER: km 157,3 a 166,3 (SP).
+Fonte: Anexo 21 do contrato 0500/ARTESP/2023, p. 1. Início da concessão: 10/05/2023. Consulta em dez/2026.
+```
+
+De -21.06800, -48.72453 a -21.01274, -48.54703:
+
+```
+SP-351 (Ecovias Noroeste Paulista) - até mai/2029
+```
+
+```
+Prazo do PER: até mai/2029 (6º ano de concessão).
+Segmento no PER: km 166,3 a 186 (SP).
+Fonte: Anexo 21 do contrato 0500/ARTESP/2023, p. 1. Início da concessão: 10/05/2023. Consulta em dez/2026.
+```
+
+De -21.08019, -48.79762 a -21.06800, -48.72453:
+
+```
+SP-351 (Ecovias Noroeste Paulista) - até mai/2030
+```
+
+```
+Prazo do PER: até mai/2030 (7º ano de concessão).
+Segmento no PER: km 186 a 193,8 (SP).
+Fonte: Anexo 21 do contrato 0500/ARTESP/2023, p. 1. Início da concessão: 10/05/2023. Consulta em dez/2026.
+```
+
+De -21.10651, -48.95699 a -21.08019, -48.79762:
+
+```
+SP-351 (Ecovias Noroeste Paulista) - até mai/2028
+```
+
+```
+Prazo do PER: até mai/2028 (5º ano de concessão).
+Segmento no PER: km 193,8 a 210,8 (SP).
+Fonte: Anexo 21 do contrato 0500/ARTESP/2023, p. 1. Início da concessão: 10/05/2023. Consulta em dez/2026.
+```
+
+**[SP-055 (Novo Litoral)](https://nicolaszanin06.github.io/RDBR/?trecho=sp-055-6099a8)**: dividir em 3
+
+De -24.29713, -47.10002 a -24.27150, -46.96724:
+
+```
+SP-055 (Novo Litoral) - até out/2029
+```
+
+```
+Prazo do PER: até out/2029 (5º ano de concessão).
+Segmento no PER: km 345 a 359 (SP).
+Fonte: Plano Original de Investimentos, Anexo 14 do contrato 0540/ARTESP/2024, p. 2. Início da concessão: 01/11/2024. Consulta em dez/2026.
+```
+
+De -24.26293, -47.33285 a -24.29713, -47.10002:
+
+```
+SP-055 (Novo Litoral) - até out/2030
+```
+
+```
+Prazo do PER: até out/2030 (6º ano de concessão).
+Segmento no PER: km 359 a 385 (SP).
+Fonte: Plano Original de Investimentos, Anexo 14 do contrato 0540/ARTESP/2024, p. 2. Início da concessão: 01/11/2024. Consulta em dez/2026.
+```
+
+De -24.25465, -47.37546 a -24.26293, -47.33285:
+
+```
+SP-055 (Novo Litoral) - até out/2032
+```
+
+```
+Prazo do PER: até out/2032 (8º ano de concessão).
+Segmento no PER: km 385 a 389,8 (SP).
+Fonte: Plano Original de Investimentos, Anexo 14 do contrato 0540/ARTESP/2024, p. 2. Início da concessão: 01/11/2024. Consulta em dez/2026.
+```
+
+**[SP-055 (Novo Litoral)](https://nicolaszanin06.github.io/RDBR/?trecho=sp-055-9e089b)**: dividir em 2
+
+De -23.83409, -46.14853 a -23.78705, -46.02664:
+
+```
+SP-055 (Novo Litoral) - até out/2028
+```
+
+```
+Prazo do PER: até out/2028 (4º ano de concessão).
+Segmento no PER: km 211,4 a 225 (SP).
+Fonte: Plano Original de Investimentos, Anexo 14 do contrato 0540/ARTESP/2024, p. 2. Início da concessão: 01/11/2024. Consulta em dez/2026.
+```
+
+De -23.91492, -46.28957 a -23.83409, -46.14853:
+
+```
+SP-055 (Novo Litoral) - até out/2029
+```
+
+```
+Prazo do PER: até out/2029 (5º ano de concessão).
+Segmento no PER: km 225 a 248,1 (SP).
+Fonte: Plano Original de Investimentos, Anexo 14 do contrato 0540/ARTESP/2024, p. 2. Início da concessão: 01/11/2024. Consulta em dez/2026.
+```
+
+**[Cotia-Embu (Ecovias Raposo Castello)](https://nicolaszanin06.github.io/RDBR/?trecho=cotia-embu-80b97f)**
+
+```
+Cotia-Embu (Ecovias Raposo Castello) - até mar/2032
+```
+
+```
+Prazo do PER: até mar/2032 (7º ano de concessão).
+Fonte: 2ª Ata de Esclarecimentos do edital do Lote Nova Raposo, p. 5. Início da concessão: 28/03/2025. Consulta em dez/2026.
+```
+
+**[SP-079 (Sorocabana)](https://nicolaszanin06.github.io/RDBR/?trecho=sp-079-8d5c95)**
+
+```
+SP-079 (Sorocabana) - até mar/2031
+```
+
+```
+Prazo do PER: até mar/2031 (6º ano de concessão).
+Segmento no PER: km 97,65 a 121,77 (SP).
+Fonte: Plano Original de Investimentos, Anexo 14 do contrato 0546/ARTESP/2025, p. 7. Início da concessão: 30/03/2025. Consulta em dez/2026.
+```
+
+**[SPA-103 (Sorocabana)](https://nicolaszanin06.github.io/RDBR/?trecho=spa-103-c4b945)**
+
+```
+SPA-103 (Sorocabana) - até mar/2031
+```
+
+```
+Prazo do PER: até mar/2031 (6º ano de concessão).
+Segmento no PER: km 0 a 2,5 (SP).
+Fonte: Plano Original de Investimentos, Anexo 14 do contrato 0546/ARTESP/2025, p. 7. Início da concessão: 30/03/2025. Consulta em dez/2026.
+```
+
+**[SP-264 (Sorocabana)](https://nicolaszanin06.github.io/RDBR/?trecho=sp-264-fe4dfb)**
+
+```
+SP-264 (Sorocabana) - até mar/2031
+```
+
+```
+Prazo do PER: até mar/2031 (6º ano de concessão).
+Segmento no PER: km 119,3 a 123,46 (SP).
+Fonte: Plano Original de Investimentos, Anexo 14 do contrato 0546/ARTESP/2025, p. 7. Início da concessão: 30/03/2025. Consulta em dez/2026.
+```
+
+**[SP-250 (Sorocabana)](https://nicolaszanin06.github.io/RDBR/?trecho=sp-250-0ddaec)**
+
+```
+SP-250 (Sorocabana) - até mar/2029
+```
+
+```
+Prazo do PER: até mar/2029 (4º ano de concessão).
+Segmento no PER: km 73,1 a 97,08 (SP).
+Fonte: Plano Original de Investimentos, Anexo 14 do contrato 0546/ARTESP/2025, p. 7. Início da concessão: 30/03/2025. Consulta em dez/2026.
+```
+
+Cuidados:
+- **SP-333 e SP-351:** o contrato fixa o ano de início e de fim de cada obra. A data é o fim do ano de concessão.
+- **SP-333, km 157,6 a 159,6:** são 2 km com prazo um ano antes dos vizinhos. Passa do limite de 1,5 km, por isso virou linha.
+- **SP-250:** a Avenida Antônio Falci, em Ibiúna (3,35 km), tem prazo menor, mar/2028. Não separei porque não sei onde ela começa e termina na sua linha, que tem 29,8 km contra 24 km no plano.
+- **Cotia-Embu:** a tabela original não foi publicada. O "ano 7" vem de uma pergunta que a ARTESP respondeu no edital.
+
+### 8.2 Passar para "Projetada"
+
+**[SP-055 (Tamoios)](https://nicolaszanin06.github.io/RDBR/?trecho=sp-055-6de560)**
+
+```
+A ARTESP aprovou proposta para incluir este trecho na concessão da Tamoios, publicada em 27/11/2026. Até aquela data, o aditivo não tinha sido assinado.
+Fonte: Diário do Transporte, 30/11/2026. Consulta em dez/2026.
+```
+
+**[SPA-104 (Sorocabana)](https://nicolaszanin06.github.io/RDBR/?trecho=spa-104-ad6172)**
+
+```
+O contrato da Ecovias Sorocabana prevê retornos e pontos de ônibus neste trecho, sem obrigação de duplicar.
+Fonte: Plano Original de Investimentos, Anexo 14 do contrato 0546/ARTESP/2025. Consulta em dez/2026.
+```
+
+### 8.3 Não aplicar ainda: o prazo original já passou
+
+Nenhum aditivo publicado muda essas datas. Aplicá-las faria o site mostrar "prazo do PER vencido", o que só é justo se não houve reprogramação.
+
+| Trecho no mapa | Prazo original | Situação |
+|---|---|---|
+| SP-101 (Rodovias do Tietê), km 25,7 a 43,5 | abr/2019 | Concessionária em recuperação judicial, com processo de caducidade na ARTESP |
+| SP-308 (Rodovias do Tietê), km 102,2 a 127,73 | abr/2022 | A mesma |
+| SP-127 (Via Colinas), trechos em Cerquilho e Tatuí | mar/2013 a mar/2019, conforme o trecho | O cronograma lido é de mar/2011 |
+| SP-255 (ViaPaulista), km 83,2 a 137,95, em obras | fim do 4º ano, nov/2021 | Verificar se já foi entregue |
+| SP-255 (ViaPaulista), km 179,6 a 237,43, em obras | fim do 7º ano, nov/2024 | A imprensa fala em conclusão até o 1º semestre de 2029 |
+| SP-255 (ViaPaulista), km 288,19 a 297,25 | fim do 8º ano, nov/2025 | Não encontrado |
+| SP-255 (ViaPaulista), km 297,25 a 357,43 | fim do 10º ano, nov/2027 | Ainda não venceu, mas as obras anteriores atrasaram |
+
+### 8.4 Sem prazo publicado
+
+- **Via Raposo (SP-270):** a tabela de prazos do Anexo 20/21 não está no pacote da ARTESP.
+- **Rota Mogiana:** o contrato não está nos dados abertos.
