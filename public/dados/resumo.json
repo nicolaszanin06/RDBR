@@ -1,0 +1,186 @@
+{
+ "gerado_em": "2026-12-22",
+ "trechos": 1252,
+ "km_por_categoria": {
+  "duplicada": 18321.9,
+  "em_obras": 2591.0,
+  "prevista": 7635.3,
+  "gatilho": 3983.9,
+  "projetada": 5865.3
+ },
+ "km_por_uf": {
+  "AC": {
+   "duplicada": 28.8
+  },
+  "AL": {
+   "duplicada": 495.6,
+   "em_obras": 213.3,
+   "prevista": 32.5
+  },
+  "AM": {
+   "duplicada": 29.9
+  },
+  "AP": {
+   "duplicada": 27.4
+  },
+  "BA": {
+   "duplicada": 469.1,
+   "em_obras": 143.9,
+   "prevista": 426.9,
+   "gatilho": 428.9,
+   "projetada": 853.0
+  },
+  "CE": {
+   "duplicada": 557.1,
+   "em_obras": 74.6,
+   "prevista": 90.6,
+   "projetada": 591.6
+  },
+  "DF": {
+   "duplicada": 349.0,
+   "em_obras": 24.6
+  },
+  "ES": {
+   "duplicada": 221.4,
+   "em_obras": 96.3,
+   "prevista": 182.3,
+   "projetada": 75.4
+  },
+  "GO": {
+   "duplicada": 1527.3,
+   "em_obras": 114.0,
+   "prevista": 607.9,
+   "gatilho": 532.0,
+   "projetada": 1016.4
+  },
+  "MA": {
+   "duplicada": 77.8,
+   "em_obras": 39.0,
+   "prevista": 28.6,
+   "projetada": 225.9
+  },
+  "MG": {
+   "duplicada": 1751.3,
+   "em_obras": 125.7,
+   "prevista": 962.5,
+   "gatilho": 1545.4,
+   "projetada": 30.0
+  },
+  "MS": {
+   "duplicada": 277.2,
+   "em_obras": 17.6,
+   "prevista": 335.1,
+   "gatilho": 31.5,
+   "projetada": 145.8
+  },
+  "MT": {
+   "duplicada": 648.3,
+   "em_obras": 253.8,
+   "prevista": 352.9,
+   "gatilho": 210.1,
+   "projetada": 11.2
+  },
+  "PA": {
+   "duplicada": 69.6,
+   "em_obras": 48.7,
+   "gatilho": 692.7
+  },
+  "PB": {
+   "duplicada": 276.9,
+   "em_obras": 47.0,
+   "projetada": 69.0
+  },
+  "PE": {
+   "duplicada": 542.9,
+   "em_obras": 125.5,
+   "prevista": 50.6,
+   "gatilho": 64.7,
+   "projetada": 356.3
+  },
+  "PI": {
+   "duplicada": 38.9,
+   "em_obras": 56.1,
+   "prevista": 2.9,
+   "projetada": 118.4
+  },
+  "PR": {
+   "duplicada": 1533.2,
+   "em_obras": 367.7,
+   "prevista": 1776.0,
+   "gatilho": 18.0,
+   "projetada": 86.7
+  },
+  "RJ": {
+   "duplicada": 927.1,
+   "em_obras": 68.6,
+   "prevista": 213.8,
+   "gatilho": 70.6
+  },
+  "RN": {
+   "duplicada": 197.2,
+   "em_obras": 86.3,
+   "prevista": 167.7
+  },
+  "RO": {
+   "duplicada": 54.7,
+   "prevista": 109.9,
+   "gatilho": 390.0,
+   "projetada": 11.6
+  },
+  "RR": {
+   "duplicada": 16.3
+  },
+  "RS": {
+   "duplicada": 895.6,
+   "em_obras": 174.2,
+   "prevista": 453.3,
+   "projetada": 508.3
+  },
+  "SC": {
+   "duplicada": 712.3,
+   "em_obras": 69.6,
+   "prevista": 104.9,
+   "projetada": 1081.8
+  },
+  "SE": {
+   "duplicada": 145.9,
+   "em_obras": 64.7,
+   "projetada": 45.8
+  },
+  "SP": {
+   "duplicada": 6372.7,
+   "em_obras": 340.5,
+   "prevista": 1535.8,
+   "projetada": 594.8
+  },
+  "TO": {
+   "duplicada": 78.4,
+   "em_obras": 39.4,
+   "prevista": 201.1,
+   "projetada": 43.3
+  }
+ },
+ "km_prevista_por_prazo": {
+  "2027": 124.7,
+  "2028": 332.0,
+  "2029": 644.7,
+  "2030": 773.2,
+  "2031": 730.4,
+  "2032": 446.0,
+  "2033": 266.0,
+  "2034": 136.4,
+  "2035": 26.9,
+  "2036": 30.1,
+  "2037": 29.7,
+  "2040": 34.4,
+  "2041": 38.8,
+  "2042": 18.9,
+  "2043": 35.7,
+  "2044": 37.1,
+  "2045": 62.3,
+  "2046": 39.7,
+  "a_definir": 3263.8,
+  "ano_concessao": 555.5,
+  "sem_prazo_no_per": 9.0
+ }
+}

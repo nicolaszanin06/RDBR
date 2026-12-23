@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rodovias Duplicadas do Brasil</title>
+<meta name="claude:search" content="Protótipo de site com mapa interativo das rodovias duplicadas do Brasil: duplicadas, em obras, previstas, com gatilho de tráfego e projetadas. A pessoa busca rodovia, concessionária ou cidade, filtra por estado, situação e prazo, clica num trecho para ver a ficha e compara estados e concessionárias. Mapa em tela cheia com painel lateral, estilo atlas rodoviário.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171a1c);--ink:light-dark(#16191b,#f0f1ee);--mut:light-dark(#555d61,#a9b1b4);--line:light-dark(#d9dcdc,#363c40);--land:light-dark(#f3f2ec,#23282b);--sea:light-dark(#d9e3e6,#121516);
+--dup:light-dark(#e65100,#ff7a2e);--obra:light-dark(#1a237e,#8b98ff);--prev:light-dark(#0b8a4c,#35c980);--gat:light-dark(#c9a000,#ffe000);--proj:light-dark(#c9a000,#ffe000);--top:#e65100}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Overpass,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}a{color:inherit}p{margin:0 0 10px;max-width:68ch}h2,h3{line-height:1.15;margin:0}.mut{color:var(--mut)}
+:focus-visible{outline:3px solid var(--obra);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:#16191b;color:#fff;display:flex;align-items:center;gap:6px 26px;padding:0 18px;flex-wrap:wrap;flex:none}
+header h1{font-size:20px;font-weight:800;margin:0;padding:13px 0;display:flex;gap:11px;align-items:center;line-height:1.1}
+nav{display:flex;gap:4px;margin-left:auto}nav a{color:#fff;text-decoration:none;font-weight:600;min-height:46px;display:flex;align-items:center;padding:0 13px;border-bottom:4px solid transparent}nav a[aria-current]{border-color:var(--top)}
+@media(max-width:600px){header{padding:0 10px}header h1{padding:10px 6px 0}nav{margin:0}nav a{padding:0 8px}}
+</style></head><body>
+<header><h1><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#e65100"/><path d="M8 27 11 3M22 27 19 3" stroke="#fff" stroke-width="3.4"/><path d="M15 4v4m0 4v5m0 4v6" stroke="#ffe000" stroke-width="2.4"/></svg>Rodovias Duplicadas do Brasil</h1>
+<nav><a href="#mapa">Mapa</a><a href="#ranking">Ranking</a><a href="#sobre">Sobre</a></nav></header>
+<style>
+#v-mapa{flex:1;display:grid;grid-template-columns:372px minmax(0,1fr);min-height:0}
+#pan{display:flex;flex-direction:column;overflow:auto;border-right:1px solid var(--line);padding:16px}#pan>*{flex:none}
+#map{background:var(--sea);font:inherit;z-index:0;min-height:300px}
+.box{position:relative}#q{width:100%;height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);padding:0 14px;font-size:16px}
+#sug{position:absolute;z-index:5;left:0;right:0;top:52px;background:var(--bg);border:1px solid var(--ink);border-radius:8px;overflow:auto;max-height:330px}#sug button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;align-items:center;padding:6px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}#sug button:hover,#sug .on{background:var(--land)}#sug p{padding:12px 14px;margin:0}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.sel select{height:44px;width:100%;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px}.sel .w{grid-column:1/-1}
+#sts{display:grid;gap:2px}#sts button{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;min-height:44px;border:0;background:none;padding:0 8px;border-radius:6px;text-align:left;cursor:pointer}#sts button:hover{background:var(--land)}#sts i,.ln{height:7px;border-radius:4px;display:block}#sts b{font-weight:800}#sts [aria-pressed=false]{opacity:.42}#sts [aria-pressed=false] span{text-decoration:line-through}
+#res{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}.hd h2{font-size:18px}
+.txt{border:0;background:none;padding:8px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600}
+.rd{display:grid;grid-template-columns:92px 1fr 74px;gap:10px;align-items:center;width:100%;min-height:44px;border:0;background:none;padding:0;text-align:left;cursor:pointer;border-bottom:1px solid var(--line)}.rd:hover{background:var(--land)}.rd b{font-weight:800}.rd em{font-style:normal;text-align:right;font-size:15px}
+.st{display:flex;height:12px;border-radius:3px;overflow:hidden}.st i{height:100%}
+#det h2{font-size:26px;font-weight:800;margin-bottom:2px}.tag{display:inline-flex;gap:9px;align-items:center;font-weight:600;margin:10px 0}.tag i{width:30px;height:7px;border-radius:4px}
+#det dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:8px 0 14px}#det dt{color:var(--mut)}#det dd{margin:0}
+.pz{background:var(--land);border-radius:8px;padding:12px 14px;margin:6px 0 12px}.pz b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.act{display:flex;flex-wrap:wrap;gap:8px}.act>*{min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--ink);border-radius:8px;background:none;padding:0 14px;cursor:pointer;text-decoration:none;font-weight:600}
+.lbl{background:none;border:0;box-shadow:none;color:var(--ink);font:600 13px/1 Overpass,sans-serif;white-space:nowrap;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 5px var(--land);padding:0}.lbl::before,.tip::before{display:none}
+.leaflet-tooltip.tip{background:#16191b;color:#fff;border:0;border-radius:6px;font:15px/1.35 Overpass,sans-serif;padding:7px 10px;white-space:normal;width:max-content;max-width:250px}
+.leaflet-bar a{background:var(--bg)!important;color:var(--ink)!important;border-color:var(--line)!important;width:44px!important;height:44px!important;line-height:44px!important}
+.leaflet-control-attribution{background:var(--bg)!important;color:var(--mut)!important;font-size:13px}.leaflet-control-attribution a{color:inherit}
+#map .wait{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;z-index:500;pointer-events:none}
+@media(max-width:800px){html,body{height:auto}#v-mapa{grid-template-columns:minmax(0,1fr)}#map{order:-1;height:56vh}#pan{border:0;overflow:visible}}
+</style>
+<main id="v-mapa"><aside id="pan" aria-label="Busca e filtros">
+<div class="box"><input id="q" type="search" autocomplete="off" placeholder="BR-153, Ecovias, Gurupi…" aria-label="Buscar rodovia, concessionária ou cidade"><div id="sug" hidden></div></div>
+<div id="lista"><div class="sel"><select id="f-uf" aria-label="Estado"><option value="">Estado</option></select><select id="f-op" aria-label="Administração"><option value="">Administração</option></select>
+<select id="f-pz" class="w" aria-label="Prazo no PER"><option value="">Com ou sem prazo no PER</option><option value="venc">Prazo vencido e ainda não duplicado</option><option value="2031">Prazo até 2031</option><option value="2046">Prazo de 2040 em diante</option></select></div>
+<div id="sts"></div><div id="res"></div></div>
+<div id="det" hidden aria-live="polite"></div>
+</aside><div id="map" role="application" aria-label="Mapa de rodovias"><div class="wait" id="wait">Carregando os trechos…</div></div></main>
+
+<style>
+.pg{padding:clamp(24px,4vw,48px) max(4vw,16px)}.pg>div{max-width:1100px;margin:auto}.pg h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:10px;max-width:22em}.pg h3{font-size:21px;font-weight:800;margin:26px 0 6px}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden;margin:12px 0 18px;flex-wrap:wrap}.seg button{min-height:44px;border:0;background:none;cursor:pointer;font-weight:600;padding:0 16px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:12px;font-size:15px}.key span{display:flex;gap:8px;align-items:center}.key i{width:22px;height:12px;border-radius:3px}
+#rk button{display:grid;grid-template-columns:minmax(110px,210px) 1fr 86px;gap:14px;align-items:center;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;padding:0;text-align:left;cursor:pointer}#rk button:hover{background:var(--land)}#rk b{font-weight:600}#rk em{font-style:normal;text-align:right;font-weight:800}#rk .st{height:20px}
+</style>
+<main id="v-ranking" class="pg" hidden><div><h2>Quem tem mais pista dupla, e quem mais promete</h2>
+<p class="mut">Extensão medida no traçado do mapa. Clique numa linha para abrir no mapa.</p>
+<div class="seg" id="rk-g" role="group" aria-label="Agrupar"><button data-g="uf" aria-pressed="true">Estados</button><button data-g="op" aria-pressed="false">Administração</button><button data-g="rd" aria-pressed="false">Rodovias</button></div>
+<div class="seg" id="rk-o" role="group" aria-label="Ordenar"><button data-o="dup" aria-pressed="true">Mais duplicadas</button><button data-o="obra" aria-pressed="false">Mais em obras</button><button data-o="prev" aria-pressed="false">Mais previstas</button></div>
+<div class="key" id="rk-k"></div><div id="rk"></div></div></main>
+<main id="v-sobre" class="pg" hidden><div><h2>Um protótipo feito sobre o Mapa de Rodovias Duplicadas do Brasil</h2>
+<p>O traçado e a situação dos trechos são de Nicolas, autor do mapa publicado no Google My Maps. Esta página mostra como ele funcionaria num site próprio.</p>
+<h3>O que cada situação significa</h3><div id="leg"></div>
+<h3>O que já tem prazo</h3><p>Só a BR-153 e a BR-414 da Ecovias Araguaia, conforme o PER atualizado até o 9º Termo Aditivo (jan/2026). O ano de concessão foi contado a partir da Data da Assunção, 08/10/2021. A ANTT aprovou em 16/12/2026 uma revisão que pode mudar essas datas.</p>
+<h3>Limites do protótipo</h3><p>O fundo traz só estados e cidades. As extensões são medidas no desenho e podem diferir da quilometragem oficial. Alguns trechos estão sem administração informada.</p></div></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),nf=(v,d=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),nx=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:3});
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,''),slug=s=>'r-'+s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const ST={dup:['Duplicada','Trecho atualmente em pista dupla.'],obra:['Em duplicação','Obras de duplicação em andamento.'],prev:['Prevista','Pista simples com duplicação no cronograma do contrato ou do governo.'],gat:['Prevista por gatilho','Pista simples que o contrato obriga a duplicar se o tráfego atingir o nível definido no PER.'],proj:['Projetada ou em discussão','Em projeto ou discussão, sem garantia de execução.']},KS=Object.keys(ST);
+const UFS={AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
+const probe=document.createElement('i');probe.hidden=true;document.body.append(probe);const css=v=>{probe.style.color=`var(--${v})`;return getComputedStyle(probe).color};
+let F=[],C=[],on=new Set(KS),road='',sel=null,ufl=[],limit=12,gr='uf',or='dup';
+const BR=[[-33.8,-62],[1.5,-34.5]];
+const map=L.map('map',{zoomSnap:.25,minZoom:3.5,maxZoom:15,attributionControl:false,zoomControl:false}).fitBounds(BR);
+L.control.zoom({position:'topright'}).addTo(map);L.control.attribution({prefix:'<a href="https://leafletjs.com">Leaflet</a>'}).addAttribution('Traçado: Mapa de Rodovias Duplicadas do Brasil').addTo(map);
+for(const[p,z]of[['uf',300],['rod',400],['hot',420]])map.createPane(p).style.zIndex=z;map.getPane('uf').style.pointerEvents='none';map.getPane('hot').style.pointerEvents='none';
+const cu=L.canvas({pane:'uf'}),cr=L.canvas({pane:'rod',tolerance:7}),hs=L.svg({pane:'hot'}),labs=L.layerGroup().addTo(map);let hot=L.layerGroup().addTo(map);
+const w=()=>{const z=map.getZoom();return z<5?2:z<7?3:z<9?4:6};
+const kmOf=f=>{const u=$('f-uf').value;return u?f.ufs[u]||0:f.km};
+const pass=(f,noSt)=>{const u=$('f-uf').value,o=$('f-op').value,p=$('f-pz').value;return(noSt||on.has(f.k))&&(!u||u in f.ufs)&&(!o||f.op===o)&&(!road||f.rd.includes(road))&&(!p||f.per&&(p==='venc'?f.Y<=2026&&f.k!=='dup':p==='2031'?f.Y<=2031:f.Y>=2040))};
+const sum=(a,key)=>{const m=new Map();a.forEach(f=>key(f).forEach(([k,v])=>{if(!k)return;const r=m.get(k)||{k,t:0,dup:0,obra:0,prev:0,gat:0,proj:0};r[f.k]+=v;r.t+=v;m.set(k,r)}));return[...m.values()]};
+const stack=(r,mx)=>`<span class="st" style="width:${Math.max(2,100*r.t/mx)}%">${KS.filter(k=>r[k]>0).map(k=>`<i style="width:${100*r[k]/r.t}%;background:var(--${k});${k==='proj'?'opacity:.5':''}" title="${ST[k][0]}: ${nf(r[k])} km"></i>`).join('')}</span>`;
+function style(){const W=w();F.forEach(f=>{const v=pass(f);if(v!==f.v){v?f.l.addTo(map):f.l.remove();f.v=v}f.l.setStyle({color:css(f.k),weight:W,dashArray:f.k==='proj'?`${W*2} ${W*1.6}`:null})})}
+function apply(fit){style();const a=F.filter(f=>pass(f)),z=F.filter(f=>pass(f,1)),t={};KS.forEach(k=>t[k]=0);z.forEach(f=>t[f.k]+=kmOf(f));
+ $('sts').innerHTML=KS.map(k=>`<button data-k="${k}" aria-pressed="${on.has(k)}"><i style="background:${k==='proj'?'repeating-linear-gradient(90deg,var(--proj) 0 7px,transparent 7px 11px)':`var(--${k})`}"></i><span>${ST[k][0]}</span><b>${nf(t[k])} km</b></button>`).join('');
+ const R=sum(a,f=>f.rd.map(r=>[r,kmOf(f)])).sort((x,y)=>y.t-x.t),mx=R[0]?.t||1,act=road||$('f-uf').value||$('f-op').value||$('f-pz').value||on.size<5;
+ $('res').innerHTML=`<div class="hd"><h2>${road?esc(road):R.length+' rodovias e contornos'}</h2>${act?'<button class="txt" id="clr">Limpar filtros</button>':''}</div>`+(R.length?R.slice(0,limit).map(r=>`<button class="rd" data-r="${esc(r.k)}"><b>${esc(r.k)}</b><span>${stack(r,mx)}</span><em>${nf(r.t)} km</em></button>`).join('')+(R.length>limit?`<button class="txt" id="more">Mostrar mais ${Math.min(30,R.length-limit)}</button>`:''):'<p>Nenhum trecho com esses filtros. Reative uma situação ou limpe os filtros.</p>');
+ if(fit&&a.length){const b=L.latLngBounds([]);a.forEach(f=>b.extend(f.l.getBounds()));map.fitBounds(b,{padding:[30,30],maxZoom:11})}}
+function close(){sel=null;hot.clearLayers();$('det').hidden=true;$('lista').hidden=false}
+function open(f){sel=f;hot.clearLayers();const c=f.l.getLatLngs();L.polyline(c,{pane:'hot',renderer:hs,color:css('ink'),weight:w()+9}).addTo(hot);L.polyline(c,{pane:'hot',renderer:hs,color:css('bg'),weight:w()+5}).addTo(hot);L.polyline(c,{pane:'hot',renderer:hs,color:css(f.k),weight:w()+1}).addTo(hot);
+ const p=f.per,m=c[c.length>>1],late=p&&f.Y<=2026&&f.k!=='dup';
+ $('lista').hidden=true;$('det').hidden=false;$('det').innerHTML=`<button class="txt" id="back">Voltar à lista</button><h2>${esc(f.nm)}</h2><span class="mut">${esc(p?p[0]:Object.keys(f.ufs).map(u=>UFS[u]).join(', '))}</span><br><span class="tag"><i style="background:var(--${f.k})"></i>${ST[f.k][0]}</span>
+ ${p?`<div class="pz"><span>Prazo do PER para duplicar</span><b>Até out/${f.Y}</b>${p[4]}º ano de concessão${late?'. Prazo vencido.':f.k==='dup'?'. Já duplicado no mapa.':'.'}${p[7]?' A ANTT autorizou em out/2026 antecipar para o 5º ano.':''}</div>`:''}
+ <dl><dt>Administração</dt><dd>${esc(f.op||'Não informada')}</dd>${p?`<dt>Segmento</dt><dd>km ${p[1]} a ${p[2]} (${p[6]})</dd><dt>A duplicar</dt><dd>${nx(p[3])} km no segmento</dd><dt>Fonte</dt><dd>PER, página ${p[5]}</dd>`:''}<dt>Extensão</dt><dd>${nf(f.km,1)} km neste traçado</dd>${f.nt?`<dt>Nota</dt><dd>${esc(f.nt)}</dd>`:''}${p||f.k==='dup'?'':'<dt>Prazo</dt><dd>PER ou cronograma ainda não carregado</dd>'}</dl>
+ <div class="act"><button id="zoom">Aproximar</button><button id="all">Ver toda a ${esc(f.rd[0])}</button><a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${m.lat},${m.lng}&t=k&z=15">Ver no satélite</a></div>`;
+ $('back').onclick=close;$('zoom').onclick=()=>map.fitBounds(f.l.getBounds(),{padding:[50,50]});$('all').onclick=()=>goRoad(f.rd[0]);$('pan').scrollTop=0}
+function goRoad(r){close();reset();road=r;history.replaceState(null,'','#'+slug(r));view('mapa');apply(1)}
+function reset(){on=new Set(KS);road='';limit=12;$('f-uf').value=$('f-op').value=$('f-pz').value=''}
+const wide=()=>innerWidth>800;
+function names(){labs.clearLayers();if(!C.length)return;const z=map.getZoom(),b=map.getBounds(),s=map.getSize(),mxn=Math.min(70,s.x*s.y/11000),put=[];for(const c of C){if(put.length>=mxn)break;if(z<5.6&&c[4]<9)break;if(!b.contains([c[2],c[3]]))continue;const p=map.latLngToContainerPoint([c[2],c[3]]),W=c[0].length*7.4+14;if(put.some(q=>p.x<q[0]+q[2]+6&&p.x+W+6>q[0]&&Math.abs(p.y-q[1])<17))continue;put.push([p.x,p.y,W]);L.circleMarker([c[2],c[3]],{pane:'hot',renderer:hs,radius:c[4]===9?3.5:2.5,color:css('ink'),fillColor:css('bg'),fillOpacity:1,weight:1.5,interactive:false}).bindTooltip(esc(c[0]),{permanent:true,direction:'right',offset:[4,0],className:'lbl',opacity:1}).addTo(labs)}}
+map.on('zoomend',()=>{style();if(sel)open(sel)});map.on('moveend',names);
+// busca
+let sg=[],si=-1;
+function suggest(){const t=norm($('q').value);si=-1;if(!t){$('sug').hidden=true;return}
+ const m=(l,g)=>l.map(x=>[x,norm(g(x))]).filter(x=>x[1].includes(t)).sort((a,b)=>b[1].startsWith(t)-a[1].startsWith(t)).map(x=>x[0]);
+ sg=[...m(ROADS,r=>r.k).slice(0,5).map(r=>[r.k,nf(r.t)+' km',()=>goRoad(r.k)]),...m(OPS,o=>o.k).slice(0,4).map(o=>[o.k,'Administração',()=>{close();reset();$('f-op').value=o.k;apply(1)}]),...m(C,c=>c[0]).slice(0,5).map(c=>[c[0]+' ('+c[1]+')','Cidade',()=>{close();map.setView([c[2],c[3]],10)}])];
+ $('sug').hidden=false;$('sug').innerHTML=sg.length?sg.map((s,i)=>`<button data-i="${i}"><b>${esc(s[0])}</b><span class="mut">${s[1]}</span></button>`).join(''):'<p>Nada encontrado. Tente o número da rodovia, como BR-116.</p>'}
+const go=i=>{if(sg[i]){sg[i][2]();$('q').value='';$('sug').hidden=true;$('q').blur()}};
+$('q').oninput=suggest;$('q').onkeydown=e=>{if(e.key==='Enter')go(Math.max(0,si));else if(e.key==='Escape'){$('sug').hidden=true}else if(/Arrow(Up|Down)/.test(e.key)&&sg.length){e.preventDefault();si=(si+(e.key==='ArrowDown'?1:-1)+sg.length)%sg.length;[...$('sug').children].forEach((b,i)=>b.classList.toggle('on',i===si))}};
+$('sug').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};document.addEventListener('click',e=>{if(!e.target.closest('.box'))$('sug').hidden=true});
+let ROADS=[],OPS=[];
+$('sts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);apply()};
+$('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='clr'){reset();history.replaceState(null,'','#mapa');apply();map.fitBounds(BR)}else if(b.id==='more'){limit+=30;apply()}else{road=b.dataset.r;history.replaceState(null,'','#'+slug(road));apply(1)}};
+for(const i of['f-uf','f-op','f-pz'])$(i).onchange=()=>{limit=12;apply(1)};
+// ranking
+function rank(){const key={uf:f=>Object.entries(f.ufs),op:f=>[[f.op,f.km]],rd:f=>f.rd.map(r=>[r,f.km])}[gr],R=sum(F,key).filter(r=>r[or]>0).sort((a,b)=>b[or]-a[or]).slice(0,27),mx=Math.max(...R.map(r=>r.t));
+ document.querySelectorAll('#rk-g button').forEach(b=>b.ariaPressed=b.dataset.g===gr);document.querySelectorAll('#rk-o button').forEach(b=>b.ariaPressed=b.dataset.o===or);
+ $('rk').innerHTML=R.map(r=>`<button data-k="${esc(r.k)}"><b>${esc(gr==='uf'?UFS[r.k]:r.k)}</b><span>${stack(r,mx)}</span><em>${nf(r[or])} km</em></button>`).join('')}
+$('rk-g').onclick=e=>{const b=e.target.closest('button');if(b){gr=b.dataset.g;rank()}};$('rk-o').onclick=e=>{const b=e.target.closest('button');if(b){or=b.dataset.o;rank()}};
+$('rk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(gr==='rd')return goRoad(k);close();reset();$(gr==='uf'?'f-uf':'f-op').value=k;history.replaceState(null,'','#mapa');view('mapa');apply(1)};
+$('rk-k').innerHTML=KS.map(k=>`<span><i style="background:var(--${k});${k==='proj'?'opacity:.5':''}"></i>${ST[k][0]}</span>`).join('');$('leg').innerHTML=KS.map(k=>`<p><b style="color:var(--${k})">${ST[k][0]}.</b> ${ST[k][1]}</p>`).join('');
+function view(v){for(const x of['mapa','ranking','sobre']){$('v-'+x).hidden=x!==v;document.querySelector(`nav a[href="#${x}"]`)[x===v?'setAttribute':'removeAttribute']('aria-current','page')}if(v==='mapa')map.invalidateSize()}
+function route(){const h=location.hash.slice(1);if(h==='ranking'||h==='sobre')return view(h);view('mapa');const r=h&&ROADS.find(r=>slug(r.k)===h);if(r&&road!==r.k)goRoad(r.k)}
+addEventListener('hashchange',route);
+function skin(){ufl.forEach(p=>p.setStyle({color:css('line'),fillColor:css('land'),fillOpacity:1}));if(F.length)style();names();if(sel)open(sel)}
+new MutationObserver(skin).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',skin);
+const rm=new ResizeObserver(()=>map.invalidateSize());rm.observe($('map'));
+const J=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+(async()=>{view(['ranking','sobre'].includes(location.hash.slice(1))?location.hash.slice(1):'mapa');
+ J('uf.json').then(a=>{a.forEach(([,p])=>ufl.push(L.polygon(p.map(r=>[r]),{pane:'uf',renderer:cu,interactive:false,weight:1}).addTo(map)));skin()}).catch(()=>{});
+ J('cidades.json').then(a=>{C=a;names()}).catch(()=>{});
+ try{const a=await J('trechos.json'),ord={proj:0,gat:1,prev:2,obra:3,dup:4};
+ F=a.map(([k,rd,op,nm,nt,km,ufs,q,per])=>{const c=[];for(let i=0;i<q.length;i+=2)c.push([q[i],q[i+1]]);const f={k,rd,op,nm,nt,km,ufs,per,Y:per?2021+per[4]:0,v:false};f.l=L.polyline(c,{pane:'rod',renderer:cr,lineCap:'butt'}).bindTooltip(`<b>${esc(nm)}</b>${op?' · '+esc(op):''}<br>${ST[k][0]}, ${nf(km,1)} km${per?'<br>Prazo: out/'+f.Y:''}`,{sticky:true,className:'tip',opacity:1}).on('click',e=>{L.DomEvent.stop(e);open(f)});return f}).sort((a,b)=>ord[a.k]-ord[b.k]);
+ ROADS=sum(F,f=>f.rd.map(r=>[r,f.km])).sort((a,b)=>b.t-a.t);OPS=sum(F,f=>[[f.op,f.km]]).sort((a,b)=>a.k.localeCompare(b.k));
+ $('f-uf').insertAdjacentHTML('beforeend',Object.entries(UFS).filter(([u])=>F.some(f=>u in f.ufs)).map(([u,n])=>`<option value="${u}">${n}</option>`).join(''));$('f-op').insertAdjacentHTML('beforeend',OPS.map(o=>`<option>${esc(o.k)}</option>`).join(''));
+ $('wait').remove();apply();rank();route()}catch(e){$('wait').textContent='Não foi possível carregar os trechos. Recarregue a página.'}})();
+}</script></body></html>

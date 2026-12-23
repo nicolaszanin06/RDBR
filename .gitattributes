@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.kmz binary
+*.png binary
+*.woff2 binary
