@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { linhaDoTempo, paginaDaRodovia, resumoDaRodovia } from "../src/dados/rodovia.ts";
+import { ehConcessionaria, linhaDoTempo, noEstado, paginaDaConcessionaria, paginaDaRodovia, paginaDoEstado, resumoDaRodovia, trechosNoEstado } from "../src/dados/rodovia.ts";
+import { UFS } from "../src/dados/formato.ts";
 import type { Trecho, Trechos } from "../src/dados/tipos.ts";
 
 const trechos = (JSON.parse(readFileSync(new URL("../public/dados/trechos.geojson", import.meta.url), "utf8")) as Trechos).features.map((f) => f.properties);
@@ -20,4 +21,18 @@ test("resumo segue a ordem da legenda e não mostra o que não existe", () => {
 test("linha do tempo soma por ano e deixa de fora o que não tem data", () => {
   const anos = linhaDoTempo([t({ prazo: "2030-01" }), t({ prazo: "2029-12", km: 5 }), t({ prazo: "2030-05", categoria: "em_obras" }), t({}), t({ prazo: "2030-01", categoria: "duplicada" })]);
   assert.deepEqual(anos.map((a) => [a.ano, a.trechos.length, a.km, a.acumulado]), [["2029", 1, 5, 5], ["2030", 2, 20, 25]]);
+});
+
+test("estados e concessionárias têm endereço próprio, e órgão público não é concessionária", () => {
+  assert.equal(paginaDoEstado("SP"), "estado/sao-paulo/");
+  assert.equal(new Set(Object.keys(UFS).map(paginaDoEstado)).size, 27);
+  const nomes = [...new Set(trechos.map((p) => p.administracao))].filter(ehConcessionaria);
+  assert.equal(new Set(nomes.map(paginaDaConcessionaria)).size, nomes.length);
+  for (const n of ["DNIT", "DER-SP", "SEINFRA", "SEINF-RR", "Prefeitura do Rio", "Prefeitura de BH/DNIT", null]) assert.equal(ehConcessionaria(n), false, String(n));
+  for (const n of ["Eixo SP", "SP Vias", "Rota do Pará", "CART"]) assert.equal(ehConcessionaria(n), true, n);
+  assert.deepEqual(["BA", "GO", "PR"].map(noEstado), ["na Bahia", "em Goiás", "no Paraná"]);
+});
+
+test("no estado conta só o km dentro dele", () => {
+  assert.deepEqual(trechosNoEstado([t({ km: 30, ufs: { GO: 20, DF: 10 } }), t({ ufs: { SP: 10 } })], "DF").map((p) => p.km), [10]);
 });

@@ -52,7 +52,7 @@ npm run dev
 | `python3 scripts/converter.py` | gera os dados do site a partir do KMZ |
 | `python3 -m unittest discover testes` | testa o conversor |
 | `npm test` | testa filtros, busca, prazos e links |
-| `npm run build` | monta o site em `dist/`, com as páginas por rodovia e a linha do tempo |
+| `npm run build` | monta o site em `dist/`, com as páginas por rodovia, estado e concessionária, a linha do tempo e as novidades |
 | `npm run preview` | abre o site montado; em `npm run dev` essas páginas não existem |
 
 No Windows, use `python` no lugar de `python3`.
@@ -70,14 +70,18 @@ Nunca edite os arquivos `trechos.geojson`, `resumo.json` e `links.json` de `publ
 
 Quando uma linha é renomeada, redesenhada ou dividida, o link dela muda. O conversor guarda os links antigos em `dados/links-antigos.json` e leva cada um ao trecho que está hoje no mesmo lugar. Não apague esse arquivo.
 
+As novidades saem da comparação entre o mapa novo e o anterior e ficam em `dados/novidades.json`. Renomear, redesenhar ou dividir uma linha não conta; mudar de categoria, prazo ou administração, entrar ou sair conta. Para tirar um registro da página, apague-o desse arquivo.
+
+Órgãos públicos (DNIT, DERs, prefeituras) não têm página de concessionária. Se aparecer um novo, acrescente-o à lista `ORGAOS` em `src/dados/rodovia.ts`.
+
 A imagem de prévia é fixa. Ela não muda quando o mapa é atualizado.
 
 ## Pastas
 
 | Pasta | O que tem |
 |---|---|
-| `dados/` | `mapa.kmz` (fonte), divisas dos estados e links antigos |
-| `scripts/` | busca do mapa no My Maps e conversor para os dados do site; páginas por rodovia, linha do tempo e prévias |
+| `dados/` | `mapa.kmz` (fonte), divisas dos estados, links antigos e novidades |
+| `scripts/` | busca do mapa no My Maps e conversor para os dados do site; comparação entre mapas; páginas geradas e prévias |
 | `public/` | arquivos servidos como estão: dados prontos, cidades, ícone, prévia |
 | `src/dados/` | regras: categorias, filtros, busca, textos de prazo |
 | `src/mapa/` | desenho do mapa |

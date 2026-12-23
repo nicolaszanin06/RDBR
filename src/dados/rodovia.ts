@@ -1,10 +1,27 @@
 import { CATEGORIAS } from "./categorias.ts";
-import { km } from "./formato.ts";
+import { km, UFS } from "./formato.ts";
 import type { Categoria, Trecho } from "./tipos.ts";
 
-/** "BR-116" -> "rodovia/br-116/", a página que o scripts/paginas.ts gera. */
-export const paginaDaRodovia = (rodovia: string) =>
-  `rodovia/${rodovia.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}/`;
+const apelido = (nome: string) => nome.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** "BR-116" -> "rodovia/br-116/". Estas três páginas são geradas pelo scripts/paginas.ts. */
+export const paginaDaRodovia = (rodovia: string) => `rodovia/${apelido(rodovia)}/`;
+/** "SP" -> "estado/sao-paulo/" */
+export const paginaDoEstado = (uf: string) => `estado/${apelido(UFS[uf] ?? uf)}/`;
+/** "Eixo SP" -> "concessionaria/eixo-sp/" */
+export const paginaDaConcessionaria = (nome: string) => `concessionaria/${apelido(nome)}/`;
+
+/** Órgãos públicos que aparecem como administração. O resto é concessionária. */
+const ORGAOS = /^(DNIT|ANTT|ARTESP|DAER|AGESUL|GOINFRA|SETRAP|SETOP|DERTINS|DERBA|DERACRE|DER(-[A-Z]{2})?|(SEINFRA|SEINF|SIE|SOP)(-[A-Z]{2})?|Prefeitura\b.*)$/;
+export const ehConcessionaria = (nome: string | null): nome is string => !!nome && !ORGAOS.test(nome);
+
+const COM_NA = ["BA", "PB"], SEM_ARTIGO = ["AL", "GO", "MT", "MS", "MG", "PE", "RO", "RR", "SC", "SP", "SE"];
+/** "na Bahia", "em Goiás", "no Paraná" */
+export const noEstado = (uf: string) => `${COM_NA.includes(uf) ? "na" : SEM_ARTIGO.includes(uf) ? "em" : "no"} ${UFS[uf] ?? uf}`;
+
+/** Os trechos do estado, contando só os km dentro dele. */
+export const trechosNoEstado = (trechos: Trecho[], uf: string): Trecho[] =>
+  trechos.filter((p) => uf in p.ufs).map((p) => ({ ...p, km: p.ufs[uf]! }));
 
 /** Km de cada categoria presente, na ordem da legenda. */
 export const kmPorCategoria = (trechos: Trecho[]) =>

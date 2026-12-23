@@ -138,6 +138,18 @@ main:not(.texto) { flex: 1; min-height: 0; display: grid; grid-template-columns:
 .rodovias a { display: inline-flex; align-items: center; min-height: 44px; }
 .chave { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .chave span { display: flex; align-items: center; gap: 8px; }
+.abas { display: flex; border-bottom: 1px solid var(--risco); margin-bottom: 18px; gap: 20px; }
+.abas a { display: flex; align-items: center; min-height: 44px; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; }
+.abas a[aria-current] { color: var(--tinta); border-color: var(--tinta); }
+.texto h3 { font-size: 18px; margin: 22px 0 4px; }
+.situacao { display: inline-flex; align-items: center; gap: 8px; }
+.trechos .situacao .amostra { margin: 0; }
+.texto > .ranking { list-style: none; padding: 0; }
+.ranking li { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 10px 0; margin: 0; border-bottom: 1px solid var(--risco); }
+.ranking a { font-weight: 600; }
+.ranking .km { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ranking :is(.barra-ano, .linha) { grid-column: 1 / -1; }
+.saiba-mais a { display: flex; align-items: center; min-height: 36px; }
 .anos { border-top: 1px solid var(--risco); }
 .anos summary { display: grid; grid-template-columns: 52px 1fr auto; gap: 0 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--risco); cursor: pointer; }
 .anos summary:hover { background: var(--terra); }
@@ -152,7 +164,7 @@ main:not(.texto) { flex: 1; min-height: 0; display: grid; grid-template-columns:
 @media (max-width: 800px) {
   .topo { padding: 0 14px; }
   .topo :is(h1, .marca) { font-size: 13px; line-height: 1.2; gap: 7px; min-height: 50px; }
-  .marca span { display: none; }
+  .marca span, .topo nav .so-largo { display: none; }
   .topo nav a { padding: 0 6px; font-size: 15px; }
   .topo nav { margin-right: -6px; }
   .pagina .topo nav a { padding: 0 8px; font-size: 16px; }

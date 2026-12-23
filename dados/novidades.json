@@ -1,0 +1,855 @@
+[
+ {
+  "data": "2026-12-22",
+  "mudancas": [
+   {
+    "tipo": "categoria",
+    "id": "contorno-de-curitiba-abcee9",
+    "titulo": "Contorno de Curitiba",
+    "administracao": "EPR Régis",
+    "ufs": [
+     "PR"
+    ],
+    "km": 18.0,
+    "de": {
+     "categoria": "gatilho",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "categoria",
+    "id": "sp-055-6de560",
+    "titulo": "SP-055",
+    "administracao": "Tamoios",
+    "ufs": [
+     "SP"
+    ],
+    "km": 43.4,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "categoria",
+    "id": "sp-255-969a4b",
+    "titulo": "SP-255",
+    "administracao": "SP Vias",
+    "ufs": [
+     "SP"
+    ],
+    "km": 26.8,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "categoria",
+    "id": "sp-255-3ba7e2",
+    "titulo": "SP-255",
+    "administracao": "SP Vias",
+    "ufs": [
+     "SP"
+    ],
+    "km": 16.2,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "categoria",
+    "id": "sp-258-6a7d71",
+    "titulo": "SP-258",
+    "administracao": "SP Vias",
+    "ufs": [
+     "SP"
+    ],
+    "km": 55.0,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "gatilho",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "categoria",
+    "id": "sp-258-aa2a76",
+    "titulo": "SP-258",
+    "administracao": "SP Vias",
+    "ufs": [
+     "SP"
+    ],
+    "km": 50.1,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "gatilho",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "categoria",
+    "id": "spa-104-ad6172",
+    "titulo": "SPA-104",
+    "administracao": "Sorocabana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 11.7,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "br-262-adb14f",
+    "titulo": "BR-262",
+    "administracao": "Caminhos da Celulose",
+    "ufs": [
+     "MS"
+    ],
+    "km": 81.3,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "ano_concessao",
+     "prazo": null,
+     "ano_concessao": 6
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "br-262-afcdac",
+    "titulo": "BR-262",
+    "administracao": "Caminhos da Celulose",
+    "ufs": [
+     "MS"
+    ],
+    "km": 5.1,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "ano_concessao",
+     "prazo": null,
+     "ano_concessao": 6
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "br-267-3f502a",
+    "titulo": "BR-267",
+    "administracao": "Caminhos da Celulose",
+    "ufs": [
+     "MS"
+    ],
+    "km": 15.6,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "ano_concessao",
+     "prazo": null,
+     "ano_concessao": 8
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "contorno-de-piracicaba-8e9427",
+    "titulo": "Contorno de Piracicaba",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 15.3,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2042-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "contorno-de-pompeia-74039c",
+    "titulo": "Contorno de Pompéia",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 16.2,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2030-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "contorno-de-ribas-a11eec",
+    "titulo": "Contorno de Ribas",
+    "administracao": "Caminhos da Celulose",
+    "ufs": [
+     "MS"
+    ],
+    "km": 9.6,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "ano_concessao",
+     "prazo": null,
+     "ano_concessao": 4
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "cotia-embu-80b97f",
+    "titulo": "Cotia-Embu",
+    "administracao": "Ecovias Raposo Castello",
+    "ufs": [
+     "SP"
+    ],
+    "km": 12.3,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2032-03",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-055-6099a8",
+    "titulo": "SP-055",
+    "administracao": "Novo Litoral",
+    "ufs": [
+     "SP"
+    ],
+    "km": 26.2,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2030-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-055-681156",
+    "titulo": "SP-055",
+    "administracao": "Novo Litoral",
+    "ufs": [
+     "SP"
+    ],
+    "km": 23.2,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2029-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-055-b0009f",
+    "titulo": "SP-055",
+    "administracao": "Novo Litoral",
+    "ufs": [
+     "SP"
+    ],
+    "km": 14.1,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2029-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-055-f43233",
+    "titulo": "SP-055",
+    "administracao": "Novo Litoral",
+    "ufs": [
+     "SP"
+    ],
+    "km": 13.6,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2028-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-055-902ecf",
+    "titulo": "SP-055",
+    "administracao": "Novo Litoral",
+    "ufs": [
+     "SP"
+    ],
+    "km": 4.8,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2032-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-079-8d5c95",
+    "titulo": "SP-079",
+    "administracao": "Sorocabana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 24.4,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2031-03",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-191-016e25",
+    "titulo": "SP-191",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 41.2,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2044-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-250-0ddaec",
+    "titulo": "SP-250",
+    "administracao": "Sorocabana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 29.8,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2029-03",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-264-fe4dfb",
+    "titulo": "SP-264",
+    "administracao": "Sorocabana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 4.0,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2031-03",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-284-6b024d",
+    "titulo": "SP-284",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 44.5,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2042-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-293-6fd21d",
+    "titulo": "SP-293",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 24.8,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2040-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-304-b3c2be",
+    "titulo": "SP-304",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 65.4,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2039-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-308-cd6f73",
+    "titulo": "SP-308",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 15.6,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2029-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-333-eb7ef1",
+    "titulo": "SP-333",
+    "administracao": "Ecovias Noroeste Paulista",
+    "ufs": [
+     "SP"
+    ],
+    "km": 30.3,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2040-05",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-333-ff864a",
+    "titulo": "SP-333",
+    "administracao": "Ecovias Noroeste Paulista",
+    "ufs": [
+     "SP"
+    ],
+    "km": 13.9,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2028-05",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-333-82d11d",
+    "titulo": "SP-333",
+    "administracao": "Ecovias Noroeste Paulista",
+    "ufs": [
+     "SP"
+    ],
+    "km": 13.6,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2028-05",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-333-56ceb4",
+    "titulo": "SP-333",
+    "administracao": "Ecovias Noroeste Paulista",
+    "ufs": [
+     "SP"
+    ],
+    "km": 8.7,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2039-05",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-333-5bcb39",
+    "titulo": "SP-333",
+    "administracao": "Ecovias Noroeste Paulista",
+    "ufs": [
+     "SP"
+    ],
+    "km": 2.0,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2027-05",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-351-0f2379",
+    "titulo": "SP-351",
+    "administracao": "Ecovias Noroeste Paulista",
+    "ufs": [
+     "SP"
+    ],
+    "km": 19.5,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2029-05",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-351-efb254",
+    "titulo": "SP-351",
+    "administracao": "Ecovias Noroeste Paulista",
+    "ufs": [
+     "SP"
+    ],
+    "km": 16.8,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2028-05",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-351-88ec24",
+    "titulo": "SP-351",
+    "administracao": "Ecovias Noroeste Paulista",
+    "ufs": [
+     "SP"
+    ],
+    "km": 8.9,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2028-05",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-351-782edc",
+    "titulo": "SP-351",
+    "administracao": "Ecovias Noroeste Paulista",
+    "ufs": [
+     "SP"
+    ],
+    "km": 7.7,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2030-05",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-425-ed5aeb",
+    "titulo": "SP-425",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 54.1,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2041-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "spa-103-c4b945",
+    "titulo": "SPA-103",
+    "administracao": "Sorocabana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 2.4,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2031-03",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-116-d443e8",
+    "titulo": "BR-116",
+    "administracao": "DNIT",
+    "ufs": [
+     "RS"
+    ],
+    "km": 6.0,
+    "de": "EcoSul",
+    "para": "DNIT"
+   }
+  ]
+ }
+]

@@ -1,6 +1,6 @@
 import { categoria } from "../dados/categorias.ts";
 import { dia, numero, textoGatilho, textoPrazo, UFS } from "../dados/formato.ts";
-import { paginaDaRodovia } from "../dados/rodovia.ts";
+import { ehConcessionaria, noEstado, paginaDaConcessionaria, paginaDaRodovia, paginaDoEstado } from "../dados/rodovia.ts";
 import type { Trecho } from "../dados/tipos.ts";
 import { amostra } from "./amostra.ts";
 import { esc } from "./html.ts";
@@ -52,7 +52,11 @@ export function mostrarFicha(raiz: HTMLElement, p: Trecho, acoes: AcoesFicha) {
       <button type="button" data-acao="compartilhar">Compartilhar</button>
       <a href="https://www.google.com/maps?q=${acoes.ponto[1]},${acoes.ponto[0]}&amp;t=k&amp;z=15" target="_blank" rel="noopener">Ver no satélite</a>
     </div>
-    ${p.rodovias.length ? `<p>${p.rodovias.map((r) => `<a href="./${paginaDaRodovia(r)}">Tudo sobre a ${esc(r)}</a>`).join("<br>")}</p>` : ""}
+    <p class="saiba-mais">${[
+      ...p.rodovias.map((r) => [paginaDaRodovia(r), `Tudo sobre a ${r}`]),
+      ...(ehConcessionaria(p.administracao) ? [[paginaDaConcessionaria(p.administracao), `Tudo da ${p.administracao}`]] : []),
+      ...ufs.map(([u]) => [paginaDoEstado(u), `Rodovias duplicadas ${noEstado(u)}`]),
+    ].map(([href, texto]) => `<a href="./${href}">${esc(texto!)}</a>`).join("")}</p>
     <p class="copiado" role="status"></p>
     ${usaPer ? '<p class="suave">PER é o Programa de Exploração da Rodovia, anexo do contrato de concessão que lista as obras e os prazos.</p>' : ""}`;
   raiz.querySelector("[data-acao=voltar]")!.addEventListener("click", acoes.voltar);

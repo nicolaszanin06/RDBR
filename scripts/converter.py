@@ -2,7 +2,7 @@
 """Converte o KMZ exportado do My Maps nos dados do site.
 
 Uso:  python3 scripts/converter.py [dados/mapa.kmz]
-Gera: public/dados/trechos.geojson, resumo.json e links.json; atualiza dados/links-antigos.json
+Gera: public/dados/trechos.geojson, resumo.json e links.json; atualiza dados/links-antigos.json e dados/novidades.json
 Só usa a biblioteca padrão. Sai com código 1 se houver ERRO; AVISO não bloqueia.
 """
 import collections, datetime, hashlib, json, math, re, sys, unicodedata, zipfile
@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import links
+import novidades
 
 RAIZ = Path(__file__).resolve().parent.parent
 NS = "{http://www.opengis.net/kml/2.2}"
@@ -232,6 +233,11 @@ def main():
     antes = json.loads(anterior.read_text("utf-8"))["features"] if anterior.exists() else []
     memoria = links.lembrar(json.loads(guarda.read_text("utf-8")) if guarda.exists() else {}, antes, feats)
     guarda.write_text("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in memoria.items()) + "\n}\n", "utf-8", newline="\n")
+    diario = RAIZ / "dados/novidades.json"
+    historico = json.loads(diario.read_text("utf-8")) if diario.exists() else []
+    if antes:
+        historico = novidades.registrar(historico, res["mapa_exportado_em"] or res["gerado_em"], novidades.comparar(antes, feats))
+    diario.write_text(json.dumps(historico, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
     (out / "links.json").write_text(json.dumps(links.resolver(memoria, feats), indent=0), "utf-8", newline="\n")
     (out / "trechos.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":")), "utf-8", newline="\n")
     (out / "resumo.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf-8", newline="\n")

@@ -1,7 +1,7 @@
-/** Desenha a imagem de prévia de uma rodovia (1200 × 630) sem depender de biblioteca nenhuma. */
+/** Desenha a imagem de prévia de uma rodovia, estado ou concessionária (1200 × 630) sem depender de biblioteca nenhuma. */
 import { crc32, deflateSync } from "node:zlib";
 import { CATEGORIAS } from "../src/dados/categorias.ts";
-import type { Trechos } from "../src/dados/tipos.ts";
+import type { Trecho, Trechos } from "../src/dados/tipos.ts";
 
 const L = 1200, A = 630;
 type Ponto = [number, number];
@@ -19,7 +19,12 @@ const LETRAS: Record<string, string> = {
   G: "41 30 10 01 05 16 36 45 43 23", H: "00 06|40 46|03 43", I: "20 26", J: "40 45 36 16 05", K: "00 06|40 03 46", L: "00 06 46", M: "06 00 23 40 46",
   N: "06 00 46 40", O: "10 30 41 45 36 16 05 01 10", P: "06 00 30 41 42 33 03", Q: "10 30 41 45 36 16 05 01 10|34 46", R: "06 00 30 41 42 33 03|23 46",
   S: "41 30 10 01 02 13 33 44 45 36 16 05", T: "00 40|20 26", U: "00 05 16 36 45 40", V: "00 26 40", W: "00 16 22 36 40", X: "00 46|40 06", Y: "00 23 40|23 26", Z: "00 40 06 46",
-  "-": "13 33", "/": "40 06",
+  "-": "13 33", "/": "40 06", "&": "46 11 10 30 31 03 05 16 26 43", ".": "26 26",
+};
+/** Acentos, na mesma grade: ficam acima da letra (linhas negativas) ou, na cedilha, abaixo. */
+const ACENTOS: Record<string, [number, number][]> = {
+  "\u0301": [[1.6, -1], [2.8, -2]], "\u0300": [[2.4, -1], [1.2, -2]], "\u0302": [[1, -1], [2, -2], [3, -1]],
+  "\u0303": [[0.6, -1.1], [1.4, -1.7], [2.6, -1.1], [3.4, -1.7]], "\u0327": [[2.2, 6], [1.8, 7.4]],
 };
 
 class Tela {
@@ -93,14 +98,16 @@ const linhasDe = (f: Trechos["features"][number]) =>
   (f.geometry.type === "LineString" ? [f.geometry.coordinates] : f.geometry.coordinates).map((l) => l.map((p) => mercator(p as Ponto)));
 
 /** Prepara os estados e as rodovias uma vez e devolve quem desenha cada prévia. */
-export function pintor(trechos: Trechos, ufs: { features: { geometry: { type: string; coordinates: unknown } }[] }) {
-  const estados = ufs.features.flatMap(({ geometry: g }) =>
+export function pintor(trechos: Trechos, ufs: { features: { properties: { uf: string }; geometry: { type: string; coordinates: unknown } }[] }) {
+  const estados = ufs.features.map(({ geometry: g }) =>
     (g.type === "Polygon" ? [g.coordinates as Ponto[][]] : (g.coordinates as Ponto[][][])).map((pol) => pol.map((anel) => anel.map(mercator))));
   const todas = trechos.features.map((f) => ({ p: f.properties, linhas: linhasDe(f) }));
 
-  return (rodovia: string): Buffer => {
-    const minhas = todas.filter((t) => t.p.rodovias.includes(rodovia));
-    const pts = minhas.flatMap((t) => t.linhas.flat()), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  /** Destaca os trechos escolhidos. Com um estado, o enquadramento é o dele, e não o dos trechos. */
+  return (nome: string, escolhido: (p: Trecho) => boolean, uf?: string): Buffer => {
+    const minhas = todas.filter((t) => escolhido(t.p)), pts = minhas.flatMap((t) => t.linhas.flat());
+    const quadro = uf ? ufs.features.flatMap((f, i) => (f.properties.uf === uf ? estados[i]!.flat(2) : [])) : pts;
+    const xs = quadro.map((p) => p[0]), ys = quadro.map((p) => p[1]);
     const [x0, x1] = [Math.min(...xs), Math.max(...xs)], [y0, y1] = [Math.min(...ys), Math.max(...ys)];
     // Margem em volta e um mínimo de 2,5 graus, para a rodovia curta aparecer com o estado em volta.
     const escala = Math.min((L - 160) / Math.max(x1 - x0, 2.5), (A - 130) / Math.max(y1 - y0, 1.4));
@@ -116,10 +123,10 @@ export function pintor(trechos: Trechos, ufs: { features: { geometry: { type: st
     };
     const t = new Tela();
     t.limpar(AGUA);
-    const pols = estados.map((pol) => pol.map(curto));
+    const pols = estados.flat().map((pol) => pol.map(curto));
     for (const pol of pols) t.preencher(pol, TERRA);
     for (const pol of pols) for (const anel of pol) t.linha(anel, 1.6, DIVISA);
-    for (const o of todas) if (!o.p.rodovias.includes(rodovia)) for (const l of o.linhas) t.linha(curto(l), 2.5, OUTRAS);
+    for (const o of todas) if (!escolhido(o.p)) for (const l of o.linhas) t.linha(curto(l), 2.5, OUTRAS);
     for (const c of [...CATEGORIAS].reverse()) {
       const grupo = minhas.filter((m) => m.p.categoria === c.id).flatMap((m) => m.linhas.map(curto)), larg = 8 * Math.max(c.peso, 0.8);
       const traco = c.tracejado && (c.tracejado.map((v) => v * larg) as [number, number]);
@@ -128,14 +135,18 @@ export function pintor(trechos: Trechos, ufs: { features: { geometry: { type: st
       if (c.miolo) for (const l of grupo) t.linha(l, 2, BRANCO);
     }
     // Placa com o nome, no canto mais vazio.
-    const passo = 11, largura = rodovia.length * passo * 5.6 + 44, altura = passo * 6 + 48;
+    const letras = [...nome.toUpperCase().normalize("NFD").matchAll(/\P{M}\p{M}*/gu)].map((m) => m[0]);
+    const passo = Math.min(11, 480 / (letras.length * 5.6)), folga = letras.some((l) => /[\u0300-\u0303]/.test(l)) ? passo * 1.6 : 0;
+    const largura = letras.length * passo * 5.6 + 44, altura = passo * 6 + 48 + folga;
     const cantos: Ponto[] = [[36, 36], [L - 36 - largura, 36], [36, A - 36 - altura], [L - 36 - largura, A - 36 - altura]];
     const cobre = ([cx, cy]: Ponto) => pts.filter((p) => { const [x, y] = tela(p); return x > cx - 20 && x < cx + largura + 20 && y > cy - 20 && y < cy + altura + 20; }).length;
     const [px, py] = cantos.reduce((a, b) => (cobre(b) < cobre(a) ? b : a));
     t.preencher([[[px, py], [px + largura, py], [px + largura, py + altura], [px, py + altura], [px, py]]], TINTA);
-    [...rodovia].forEach((ch, i) => {
-      for (const traco of (LETRAS[ch] ?? "").split("|"))
-        if (traco) t.linha(traco.split(" ").map((g) => [px + 30 + i * passo * 5.6 + Number(g[0]) * passo, py + 24 + Number(g[1]) * passo] as Ponto), 9, BRANCO);
+    letras.forEach((ch, i) => {
+      const riscar = (g: [number, number][]) =>
+        t.linha(g.map(([x, y]) => [px + 30 + (i * 5.6 + x) * passo, py + 24 + folga + y * passo] as Ponto), passo * 0.82, BRANCO);
+      for (const traco of (LETRAS[ch[0]!] ?? "").split("|")) if (traco) riscar(traco.split(" ").map((g) => [Number(g[0]), Number(g[1])]));
+      for (const m of ch.slice(1)) if (ACENTOS[m]) riscar(ACENTOS[m]);
     });
     return t.png();
   };

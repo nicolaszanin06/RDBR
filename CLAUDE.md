@@ -10,6 +10,7 @@ dados/mapa.kmz → scripts/converter.py → public/dados/trechos.geojson + resum
 ```
 
 - Nunca edite `public/dados/trechos.geojson` nem `resumo.json` à mão. Se o dado está errado, avise o Nicolas para corrigir no My Maps.
+- `dados/novidades.json` é o histórico de mudanças entre mapas. O conversor acrescenta; não apague nem refaça.
 - Nunca invente prazo, extensão, concessionária ou fonte. Se o campo está vazio, o site diz "não informado".
 - Comandos: `python3 scripts/converter.py` e `python3 -m unittest discover testes`.
 - O conversor sai com código 1 em ERRO (nome quebrado, linha repetida, fora do Brasil). AVISO não bloqueia.
