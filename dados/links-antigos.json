@@ -1,0 +1,13 @@
+{
+"ap-36fcfd": {"titulo": "AP", "rodovias": [], "ponto": [-51.09838, 0.05331]},
+"ap-d7a9e9": {"titulo": "AP", "rodovias": [], "ponto": [-51.11281, 0.03052]},
+"es-7c56f7": {"titulo": "ES", "rodovias": [], "ponto": [-40.52183, -20.63077]},
+"go-89a202": {"titulo": "GO", "rodovias": [], "ponto": [-51.03193, -17.77016]},
+"sp-055-9e089b": {"titulo": "SP-055", "rodovias": ["SP-055"], "ponto": [-46.20109, -23.88526]},
+"sp-333-601b64": {"titulo": "SP-333", "rodovias": ["SP-333"], "ponto": [-48.69084, -21.52379]},
+"sp-351-efc6b0": {"titulo": "SP-351", "rodovias": ["SP-351"], "ponto": [-48.53676, -21.00924]},
+"sp-44d42c": {"titulo": "SP", "rodovias": [], "ponto": [-46.12504, -23.35369]},
+"sp-8944b6": {"titulo": "SP", "rodovias": [], "ponto": [-47.60726, -22.69891]},
+"sp-e59d5a": {"titulo": "SP", "rodovias": [], "ponto": [-48.05051, -21.07896]},
+"sp-f1fcf4": {"titulo": "SP", "rodovias": [], "ponto": [-45.61661, -23.08044]}
+}

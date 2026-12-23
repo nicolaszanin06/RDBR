@@ -41,7 +41,7 @@ jobs:
           python3 -m unittest discover testes
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dados/mapa.kmz public/dados
+          git add dados/mapa.kmz dados/links-antigos.json public/dados
           git commit -m "Atualiza o mapa a partir do My Maps"
           git push
           # Um envio feito pelo próprio GitHub não dispara a publicação sozinho.

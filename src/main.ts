@@ -1,7 +1,7 @@
 import "@fontsource-variable/overpass/wght.css";
 import "./estilo.css";
 import { buscar, criarIndice, indiceCidades, type Resultado } from "./dados/busca.ts";
-import { carregarCidades, carregarTrechos } from "./dados/carregar.ts";
+import { carregarCidades, carregarTrechos, linkAtual } from "./dados/carregar.ts";
 import { categoria } from "./dados/categorias.ts";
 import { emUso, type Filtros, filtrando, kmNoFiltro, opcoes, passa, passaSemCategoria, SEM_ADMINISTRACAO, semFiltros, totais } from "./dados/filtros.ts";
 import { km, numero } from "./dados/formato.ts";
@@ -268,7 +268,8 @@ async function iniciar() {
     });
     aplicar(validos(filtros), false);
     let avisoDoLink = "";
-    const pedido = aberto ? acharTrecho(aberto) : undefined;
+    let pedido = aberto ? acharTrecho(aberto) : undefined;
+    if (aberto && !pedido) pedido = acharTrecho((await linkAtual(aberto)) ?? "");
     if (pedido) mostrarTrecho(pedido);
     else if (aberto) {
       aberto = null;

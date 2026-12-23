@@ -14,3 +14,11 @@ export async function carregarCidades(): Promise<Cidade[]> {
   if (!r.ok) throw new Error(`cidades.json respondeu ${r.status}`);
   return (await r.json()) as Cidade[];
 }
+
+/** Id atual de um trecho que mudou de link. Só é buscado quando o id do link não existe mais. */
+export async function linkAtual(id: string): Promise<string | undefined> {
+  const r = await fetch("./dados/links.json").catch(() => null);
+  if (!r?.ok) return undefined;
+  const links = (await r.json().catch(() => ({}))) as Record<string, string>;
+  return Object.hasOwn(links, id) ? links[id] : undefined;
+}
