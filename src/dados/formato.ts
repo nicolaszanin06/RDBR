@@ -1,0 +1,60 @@
+import type { Trecho } from "./tipos.ts";
+
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+export const UFS: Record<string, string> = {
+  AC: "Acre", AL: "Alagoas", AP: "Amapá", AM: "Amazonas", BA: "Bahia", CE: "Ceará", DF: "Distrito Federal",
+  ES: "Espírito Santo", GO: "Goiás", MA: "Maranhão", MT: "Mato Grosso", MS: "Mato Grosso do Sul", MG: "Minas Gerais",
+  PA: "Pará", PB: "Paraíba", PR: "Paraná", PE: "Pernambuco", PI: "Piauí", RJ: "Rio de Janeiro",
+  RN: "Rio Grande do Norte", RS: "Rio Grande do Sul", RO: "Rondônia", RR: "Roraima", SC: "Santa Catarina",
+  SP: "São Paulo", SE: "Sergipe", TO: "Tocantins",
+};
+
+export const numero = (v: number, casas = 0) =>
+  v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+
+/** "2029-03" -> "mar/2029" */
+export const mesAno = (p: string) => `${MESES[Number(p.slice(5, 7)) - 1]}/${p.slice(0, 4)}`;
+
+/** "2026-04-01" -> "01/04/2026" */
+export const dia = (d: string) => d.split("-").reverse().join("/");
+
+/** O prazo vale até o fim do mês. Calculado na hora para não envelhecer entre uma publicação e outra. */
+export function vencido(p: Pick<Trecho, "prazo">, hoje = new Date()): boolean {
+  const mes = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}`;
+  return p.prazo !== null && p.prazo < mes;
+}
+
+export interface TextoPrazo {
+  valor: string;
+  avisos: string[];
+}
+
+/** O que a ficha diz sobre o prazo. Nulo quando prazo não faz sentido para a categoria. */
+export function textoPrazo(p: Trecho, hoje = new Date()): TextoPrazo | null {
+  if (p.categoria === "duplicada" || p.categoria === "gatilho") return null;
+  const avisos: string[] = [];
+  let valor = "não informado";
+  if (p.prazo) {
+    valor = `até ${mesAno(p.prazo)}`;
+    if (vencido(p, hoje)) avisos.push("Prazo do PER vencido.");
+    avisos.push("É o limite do contrato, não uma previsão de entrega.");
+  } else if (p.prazo_tipo === "ano_concessao" && p.ano_concessao) {
+    valor = `até o ${p.ano_concessao}º ano de concessão`;
+    avisos.push("O contrato ainda não foi assinado, por isso não há data. É o limite do contrato, não uma previsão de entrega.");
+  } else if (p.prazo_tipo === "a_definir") {
+    valor = "a definir";
+  } else if (p.prazo_tipo === "sem_prazo_no_per") {
+    valor = "sem prazo no PER";
+  }
+  if (p.prazo_situacao === "adiamento_em_analise")
+    avisos.push("Há um pedido de adiamento em análise. O prazo mostrado continua valendo até a ANTT decidir.");
+  if (p.prazo_situacao === "antecipacao_autorizada") avisos.push("A ANTT autorizou antecipar a obra. Veja as notas.");
+  return { valor, avisos };
+}
+
+export function textoGatilho(g: Trecho["gatilho_vdmaeq"]): string {
+  if (!g) return "não informado";
+  const faixa = g.min === g.max ? numero(g.min) : `${numero(g.min)} a ${numero(g.max)}`;
+  return `${faixa} veículos equivalentes por dia${g.por_sentido ? ", por sentido" : ""}`;
+}

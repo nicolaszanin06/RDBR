@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#16191b" />
+    <title>Rodovias Duplicadas do Brasil</title>
+    <link rel="icon" href="./icone.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="topo">
+      <h1><img src="./icone.svg" width="30" height="30" alt="" />Rodovias Duplicadas do Brasil</h1>
+    </header>
+    <main>
+      <section class="area-mapa" aria-label="Mapa">
+        <div id="mapa"></div>
+        <div id="dica" class="dica" hidden></div>
+        <div id="aviso" class="aviso" role="status"><p>Carregando as rodovias…</p></div>
+      </section>
+      <aside id="painel" class="painel" aria-label="Legenda e ficha do trecho">
+        <div class="puxador">
+          <button type="button" id="painel-altura" class="alca" aria-expanded="false" aria-label="Expandir painel"></button>
+          <button type="button" id="painel-fechar" class="fechar" aria-label="Fechar painel">×</button>
+        </div>
+        <div id="painel-conteudo" class="painel-conteudo">
+          <section id="v-legenda" aria-labelledby="t-legenda">
+            <h2 id="t-legenda">Legenda</h2>
+            <p class="suave">Toque em uma categoria para mostrar ou esconder no mapa.</p>
+            <ul id="legenda" class="legenda"></ul>
+            <p class="suave">Extensões aproximadas, medidas no traçado do mapa.</p>
+          </section>
+          <section id="v-ficha" hidden></section>
+        </div>
+      </aside>
+      <div class="barra"><button type="button" id="abrir-legenda">Legenda</button></div>
+    </main>
+    <noscript><p class="aviso">Este site precisa de JavaScript para mostrar o mapa.</p></noscript>
+  </body>
+</html>
