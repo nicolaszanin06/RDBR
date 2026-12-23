@@ -68,10 +68,14 @@ export async function criarMapa(o: Opcoes) {
   for (const c of ordem) {
     const filtro: ExpressionSpecification = ["==", ["get", "categoria"], c.id];
     const ids = [`${c.id}-contorno`, c.id];
+    // O tracejado é medido em larguras da linha: com o contorno proporcional, os dois traços coincidem.
+    const k = 1 + c.borda * 0.35;
     mapa.addLayer({
       id: ids[0]!, type: "line", source: "trechos", filter: filtro,
       layout: { "line-join": "round", "line-cap": "butt" },
-      paint: { "line-color": c.contorno, "line-width": largura(c.borda, c.peso) },
+      paint: { "line-color": c.contorno, ...(c.tracejado
+        ? { "line-width": largura(0, c.peso * k), "line-dasharray": c.tracejado.map((n) => n / k) }
+        : { "line-width": largura(c.borda, c.peso) }) },
     }, nomes);
     mapa.addLayer({
       id: c.id, type: "line", source: "trechos", filter: filtro,

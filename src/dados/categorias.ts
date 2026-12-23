@@ -21,8 +21,8 @@ export const CATEGORIAS: InfoCategoria[] = [
   { id: "duplicada", nome: "Duplicada", cor: "#E65100", contorno: "#6b2600", borda: 1.3, peso: 1 },
   { id: "em_obras", nome: "Em duplicação", cor: "#1A237E", contorno: "#ffffff", borda: 2, peso: 1.4, miolo: true },
   { id: "prevista", nome: "Duplicação prevista", cor: "#0F9D58", contorno: "#ffffff", borda: 2, peso: 1.4 },
-  { id: "gatilho", nome: "Prevista por gatilho", cor: "#FFEA00", contorno: "#8f8000", borda: 1, peso: 0.65 },
-  { id: "projetada", nome: "Projetada ou em discussão", cor: "#757575", contorno: "#ffffff", borda: 1.5, peso: 0.65, tracejado: [2, 1.2] },
+  { id: "gatilho", nome: "Prevista por gatilho", cor: "#FFEA00", contorno: "#8f8000", borda: 1, peso: 0.8, tracejado: [3, 1.3] },
+  { id: "projetada", nome: "Projetada ou em discussão", cor: "#757575", contorno: "#ffffff", borda: 1.5, peso: 0.65, tracejado: [1.5, 1.2] },
 ];
 
 export const categoria = (id: Categoria) => CATEGORIAS.find((c) => c.id === id)!;
