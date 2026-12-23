@@ -13,6 +13,9 @@ export const UFS: Record<string, string> = {
 export const numero = (v: number, casas = 0) =>
   v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
 
+/** Total sem casas decimais, sem esconder o que é menor que 1 km. */
+export const km = (v: number) => (v > 0 && v < 0.5 ? "menos de 1 km" : `${numero(v)} km`);
+
 /** "2029-03" -> "mar/2029" */
 export const mesAno = (p: string) => `${MESES[Number(p.slice(5, 7)) - 1]}/${p.slice(0, 4)}`;
 

@@ -36,7 +36,7 @@ export function mostrarFicha(raiz: HTMLElement, p: Trecho, acoes: AcoesFicha) {
   const usaPer = p.fonte !== null || p.prazo_tipo === "ano_concessao" || p.prazo_tipo === "sem_prazo_no_per" || p.categoria === "gatilho";
 
   raiz.innerHTML = `
-    <button type="button" class="voltar" data-acao="fechar">Voltar à legenda</button>
+    <button type="button" class="voltar" data-acao="fechar">Voltar</button>
     <h2 tabindex="-1">${esc(p.titulo)}</h2>
     <p class="etiqueta">${amostra(c)}${c.nome}</p>
     ${prazo ? quadro("Prazo para duplicar", prazo.valor, prazo.avisos) : ""}

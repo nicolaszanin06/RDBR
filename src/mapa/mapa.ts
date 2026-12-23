@@ -1,14 +1,17 @@
-import { AttributionControl, Map as Mapa, NavigationControl, setWorkerUrl } from "maplibre-gl";
+import { AttributionControl, Map as Mapa, Marker, NavigationControl, setWorkerUrl } from "maplibre-gl";
 import type { ExpressionSpecification, GeoJSONSource, PointLike, StyleSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import type { Feature, Position } from "geojson";
 import { CONFIG } from "../config.ts";
 import { CATEGORIAS, categoria } from "../dados/categorias.ts";
-import type { Categoria, Trecho, Trechos } from "../dados/tipos.ts";
+import type { Trecho, Trechos } from "../dados/tipos.ts";
+import { celular } from "../interface/html.ts";
 import { FUNDO_VAZIO, vigiarFundo } from "./fundo.ts";
 
 setWorkerUrl(workerUrl);
+
+const MAX_PONTOS = 40;
 
 type FeicaoTrecho = Trechos["features"][number];
 
@@ -64,7 +67,8 @@ export async function criarMapa(o: Opcoes) {
 
   // De trás para a frente: a duplicada fica por cima.
   const ordem = [...CATEGORIAS].reverse();
-  const camadasDe = new Map<Categoria, string[]>();
+  const filtroDe = new Map<string, ExpressionSpecification>();
+  const numeroDe = new Map(o.trechos.features.map((f) => [f.properties.id, f.id as number]));
   for (const c of ordem) {
     const filtro: ExpressionSpecification = ["==", ["get", "categoria"], c.id];
     const ids = [`${c.id}-contorno`, c.id];
@@ -93,7 +97,7 @@ export async function criarMapa(o: Opcoes) {
         },
       }, nomes);
     }
-    camadasDe.set(c.id, ids);
+    for (const id of ids) filtroDe.set(id, filtro);
   }
   const corSelecionada: ExpressionSpecification = [
     "match", ["get", "categoria"], ...CATEGORIAS.flatMap((c) => [c.id, c.cor]), "#000000",
@@ -105,14 +109,21 @@ export async function criarMapa(o: Opcoes) {
       paint: { "line-color": cor, "line-width": largura(extra) },
     }, nomes);
 
+  // Com poucos resultados no filtro, um ponto em cada trecho: linhas curtas somem no mapa do país.
+  mapa.addSource("pontos", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  mapa.addLayer({
+    id: "pontos", type: "circle", source: "pontos", maxzoom: 8,
+    paint: { "circle-radius": 6, "circle-color": corSelecionada, "circle-stroke-color": "#16191b", "circle-stroke-width": 1.5 },
+  }, nomes);
+
   /** O trecho mais perto do ponto, dentro de uma folga maior que a linha. */
   function perto(x: number, y: number, folga: number): FeicaoTrecho | null {
     const caixa: [PointLike, PointLike] = [[x - folga, y - folga], [x + folga, y + folga]];
-    const camadas = CATEGORIAS.map((c) => c.id).filter((id) => mapa.getLayoutProperty(id, "visibility") !== "none");
+    const camadas = [...CATEGORIAS.map((c) => c.id), "pontos"];
     let melhor: FeicaoTrecho | null = null;
     let menor = Infinity;
     const vistos = new Set<string>();
-    for (const r of camadas.length ? mapa.queryRenderedFeatures(caixa, { layers: camadas }) : []) {
+    for (const r of mapa.queryRenderedFeatures(caixa, { layers: camadas })) {
       const f = porId.get(r.properties.id as string);
       if (!f || vistos.has(f.properties.id)) continue;
       vistos.add(f.properties.id);
@@ -165,11 +176,42 @@ export async function criarMapa(o: Opcoes) {
     setTimeout(ok, 8000);
   });
 
+  let cidade: Marker | undefined;
+
   return {
     mapa,
-    mostrarCategorias(visiveis: Set<Categoria>) {
-      for (const [c, ids] of camadasDe)
-        for (const id of ids) mapa.setLayoutProperty(id, "visibility", visiveis.has(c) ? "visible" : "none");
+    /** Mostra só estes trechos; nulo mostra todos. */
+    filtrar(ids: string[] | null) {
+      const numeros = ids?.map((id) => numeroDe.get(id)!);
+      for (const [camada, base] of filtroDe) {
+        const f = !numeros ? base : numeros.length ? ["all", base, ["match", ["id"], numeros, true, false]] : ["==", 1, 0];
+        mapa.setFilter(camada, f as ExpressionSpecification);
+      }
+      const poucos = ids && ids.length <= MAX_PONTOS ? ids : [];
+      mapa.getSource<GeoJSONSource>("pontos")!.setData({
+        type: "FeatureCollection",
+        features: poucos.map((id): Feature => {
+          const f = porId.get(id)!;
+          return {
+            type: "Feature",
+            properties: { id, categoria: f.properties.categoria },
+            geometry: { type: "Point", coordinates: meio(f) },
+          };
+        }),
+      });
+    },
+    marcarCidade(nome: string | null, ponto?: [number, number]) {
+      cidade?.remove();
+      cidade = undefined;
+      if (!nome || !ponto) return;
+      const alvo = document.createElement("div");
+      alvo.className = "cidade";
+      alvo.textContent = nome;
+      cidade = new Marker({ element: alvo, anchor: "bottom" }).setLngLat(ponto).addTo(mapa);
+      mapa.flyTo({ center: ponto, zoom: 9.5 });
+    },
+    voltarAoBrasil() {
+      mapa.fitBounds(CONFIG.brasil, { padding: 16 });
     },
     destacar(id: string | null) {
       const f = id ? porId.get(id) : undefined;
@@ -177,22 +219,30 @@ export async function criarMapa(o: Opcoes) {
       mapa.getSource<GeoJSONSource>("selecionado")!.setData({ type: "FeatureCollection", features });
       if (f) mapa.setPaintProperty("sel-meio", "line-color", categoria(f.properties.categoria).id === "gatilho" ? "#4a4300" : "#ffffff");
     },
-    /** Enquadra o trecho; `baixo` é a altura coberta pelo painel no celular. */
-    enquadrar(id: string, baixo: number) {
-      const f = porId.get(id);
-      if (!f) return;
+    /** Enquadra os trechos; `baixo` é a altura coberta pelo painel no celular. */
+    enquadrar(ids: string[], baixo: number) {
+      if (!ids.length) return;
       let [o1, s, l, n] = [180, 90, -180, -90];
-      for (const linha of linhas(f))
+      for (const linha of ids.flatMap((id) => linhas(porId.get(id)!)))
         for (const [x, y] of linha as [number, number][]) [o1, s, l, n] = [Math.min(o1, x), Math.min(s, y), Math.max(l, x), Math.max(n, y)];
-      mapa.fitBounds([o1, s, l, n], { padding: { top: 50, left: 50, right: 50, bottom: 50 + baixo }, maxZoom: 14 });
+      mapa.fitBounds([o1, s, l, n], { padding: { top: alto(), left: 40, right: 40, bottom: 40 + baixo }, maxZoom: 14 });
     },
     /** Traz o ponto tocado para a parte do mapa que continua visível. */
     revelar(ponto: [number, number], baixo: number) {
       const livre = mapa.getContainer().clientHeight - baixo;
       const y = mapa.project(ponto).y;
-      if (baixo && (y > livre - 40 || y < 40)) mapa.easeTo({ center: ponto, offset: [0, -baixo / 2] });
+      if (baixo && (y > livre - 40 || y < alto())) mapa.easeTo({ center: ponto, offset: [0, -baixo / 2] });
     },
   };
+}
+
+/** No celular a busca cobre o alto do mapa. */
+const alto = () => (celular.matches ? 84 : 40);
+
+/** Ponto no meio do pedaço mais longo do trecho. */
+export function meio(f: FeicaoTrecho): [number, number] {
+  const l = linhas(f).reduce((a, b) => (b.length > a.length ? b : a));
+  return l[l.length >> 1] as [number, number];
 }
 
 export const linhas = (f: FeicaoTrecho): Position[][] =>

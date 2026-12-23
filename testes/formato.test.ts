@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { totais } from "../src/dados/carregar.ts";
 import { dia, mesAno, textoGatilho, textoPrazo, vencido } from "../src/dados/formato.ts";
 import type { Trecho, Trechos } from "../src/dados/tipos.ts";
 import { esc } from "../src/interface/html.ts";
@@ -43,12 +42,6 @@ test("sem dado, o site diz não informado", () => {
 test("gatilho com um ou dois valores", () => {
   assert.equal(textoGatilho({ min: 14100, max: 17200, por_sentido: true }), "14.100 a 17.200 veículos equivalentes por dia, por sentido");
   assert.equal(textoGatilho({ min: 9000, max: 9000, por_sentido: false }), "9.000 veículos equivalentes por dia");
-});
-
-test("totais batem com o resumo.json", () => {
-  const t = totais(trechos);
-  for (const [c, km] of Object.entries(ler("resumo.json").km_por_categoria as Record<string, number>))
-    assert.ok(Math.abs(t[c]! - km) < 0.06, c);
 });
 
 test("texto dos dados é escapado", () => assert.equal(esc(`<b a="1">'&`), "&#60;b a=&#34;1&#34;&#62;&#39;&#38;"));

@@ -1,4 +1,5 @@
-import type { Trecho, Trechos } from "./tipos.ts";
+import type { Cidade } from "./busca.ts";
+import type { Trechos } from "./tipos.ts";
 
 export async function carregarTrechos(): Promise<Trechos> {
   const r = await fetch("./dados/trechos.geojson");
@@ -8,9 +9,8 @@ export async function carregarTrechos(): Promise<Trechos> {
   return dados;
 }
 
-/** Soma os km por categoria. */
-export function totais(trechos: Iterable<Trecho>): Record<string, number> {
-  const t: Record<string, number> = {};
-  for (const p of trechos) t[p.categoria] = (t[p.categoria] ?? 0) + p.km;
-  return t;
+export async function carregarCidades(): Promise<Cidade[]> {
+  const r = await fetch("./dados/cidades.json");
+  if (!r.ok) throw new Error(`cidades.json respondeu ${r.status}`);
+  return (await r.json()) as Cidade[];
 }

@@ -13,27 +13,45 @@
       <h1><img src="./icone.svg" width="30" height="30" alt="" />Rodovias Duplicadas do Brasil</h1>
     </header>
     <main>
+      <div class="busca" role="search">
+        <input id="busca" type="search" role="combobox" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+          placeholder="BR-116, Ecovias, Goiânia…" aria-label="Buscar rodovia, administração, contorno, estado ou cidade"
+          aria-expanded="false" aria-controls="sugestoes" aria-autocomplete="list" />
+        <ul id="sugestoes" role="listbox" aria-label="Resultados da busca" hidden></ul>
+        <p id="busca-aviso" class="busca-aviso" role="status" hidden></p>
+      </div>
       <section class="area-mapa" aria-label="Mapa">
         <div id="mapa"></div>
         <div id="dica" class="dica" hidden></div>
         <div id="aviso" class="aviso" role="status"><p>Carregando as rodovias…</p></div>
       </section>
-      <aside id="painel" class="painel" aria-label="Legenda e ficha do trecho">
+      <aside id="painel" class="painel" data-vista="filtros" aria-label="Filtros, legenda e ficha do trecho">
         <div class="puxador">
           <button type="button" id="painel-altura" class="alca" aria-expanded="false" aria-label="Expandir painel"></button>
           <button type="button" id="painel-fechar" class="fechar" aria-label="Fechar painel">×</button>
         </div>
         <div id="painel-conteudo" class="painel-conteudo">
+          <section id="v-filtros" aria-labelledby="t-filtros">
+            <h2 id="t-filtros">Filtros</h2>
+            <div id="filtros" class="filtros"></div>
+            <div class="resultado">
+              <p id="resultado" role="status"></p>
+              <button type="button" id="limpar" class="botao" hidden>Limpar filtros</button>
+            </div>
+          </section>
           <section id="v-legenda" aria-labelledby="t-legenda">
             <h2 id="t-legenda">Legenda</h2>
             <p class="suave">Toque em uma categoria para mostrar ou esconder no mapa.</p>
             <ul id="legenda" class="legenda"></ul>
             <p class="suave">Extensões aproximadas, medidas no traçado do mapa.</p>
           </section>
-          <section id="v-ficha" hidden></section>
+          <section id="v-ficha"></section>
         </div>
       </aside>
-      <div class="barra"><button type="button" id="abrir-legenda">Legenda</button></div>
+      <div id="barra" class="barra">
+        <button type="button" id="abrir-filtros">Filtros</button>
+        <button type="button" id="abrir-legenda">Legenda</button>
+      </div>
     </main>
     <noscript><p class="aviso">Este site precisa de JavaScript para mostrar o mapa.</p></noscript>
   </body>

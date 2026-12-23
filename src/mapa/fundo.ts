@@ -43,15 +43,24 @@ function ajustar(estilo: StyleSpecification): StyleSpecification {
   return estilo;
 }
 
-/**
- * Se os quadros do fundo falharem ou não chegarem a tempo, desenha os estados.
- * Eles entram por baixo do que já existir, então não atrapalham se o fundo voltar.
- */
+/** Falhas seguidas antes de desistir do fundo; uma só pode ser um soluço da rede. */
+const FALHAS = 3;
+
+/** Desenha os estados enquanto o fundo não chega ou falha, e os retira se ele voltar. */
 export function vigiarFundo(mapa: Mapa, temFundo: boolean) {
-  let resolvido = false;
-  const desenharEstados = () => {
-    if (resolvido) return;
-    resolvido = true;
+  const estados = ["estados", "estados-divisa"];
+  let falhas = 0;
+  let mostrando = false;
+  let noAr = false;
+  const mostrar = (sim: boolean) => {
+    if (sim === mostrando) return;
+    mostrando = sim;
+    if (!sim) {
+      for (const id of estados) mapa.removeLayer(id);
+      mapa.removeSource("estados");
+      return;
+    }
+    // Logo acima da cor de base, por baixo de todo o resto.
     const antes = mapa.getStyle().layers[1]?.id;
     mapa.addSource("estados", { type: "geojson", data: urlEstados, attribution: "Divisas: click_that_hood" });
     mapa.addLayer({ id: "estados", type: "fill", source: "estados", paint: { "fill-color": "#f6f5f0" } }, antes);
@@ -60,14 +69,27 @@ export function vigiarFundo(mapa: Mapa, temFundo: boolean) {
       antes,
     );
   };
-  if (!temFundo) return desenharEstados();
-  const proprias = new Set(["trechos", "selecionado", "estados"]);
+  if (!temFundo) return mostrar(true);
+
+  const proprias = new Set(["trechos", "selecionado", "pontos", "estados"]);
+  const relogio = setTimeout(() => mostrar(true), CONFIG.esperaFundoMs);
   mapa.on("error", (e) => {
-    const fonte = (e as { sourceId?: string }).sourceId;
-    if (!fonte || !proprias.has(fonte)) desenharEstados();
+    const { sourceId, tile } = e as { sourceId?: string; tile?: unknown };
+    if (sourceId && proprias.has(sourceId)) return;
+    // Sem o índice do fundo não vem quadro nenhum: não adianta esperar mais falhas.
+    if ((sourceId && !tile) || ++falhas >= FALHAS) {
+      noAr = false;
+      mostrar(true);
+    }
   });
-  const relogio = setTimeout(desenharEstados, CONFIG.esperaFundoMs);
   mapa.on("sourcedata", (e) => {
-    if (!resolvido && e.tile && !proprias.has(e.sourceId)) clearTimeout(relogio);
+    if (!e.tile || proprias.has(e.sourceId)) return;
+    if (noAr && !falhas) return;
+    // Quadro que não existe (404) chega como vazio, sem erro: só vale se tiver conteúdo.
+    if (!["water", "boundary", "place"].some((c) => mapa.querySourceFeatures(e.sourceId, { sourceLayer: c }).length)) return;
+    noAr = true;
+    clearTimeout(relogio);
+    falhas = 0;
+    mostrar(false);
   });
 }
