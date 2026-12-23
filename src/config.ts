@@ -8,6 +8,6 @@ export const CONFIG = {
   estiloFundo: "https://tiles.openfreemap.org/styles/positron",
   /** Quanto esperar pelo fundo antes de seguir sem ele. */
   esperaFundoMs: 5000,
-  /** Oeste, sul, leste, norte. */
-  brasil: [-74, -33.8, -34.7, 5.3] as [number, number, number, number],
+  /** Enquadramento inicial (oeste, sul, leste, norte): onde estão quase todas as rodovias, para caber bem no celular. */
+  brasil: [-62, -33.8, -34.5, 1.5] as [number, number, number, number],
 };

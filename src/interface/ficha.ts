@@ -33,7 +33,7 @@ export function mostrarFicha(raiz: HTMLElement, p: Trecho, acoes: AcoesFicha) {
 
   const quadro = (rotulo: string, valor: string, avisos: string[]) =>
     `<div class="quadro"><span>${rotulo}</span><strong>${esc(valor)}</strong>${avisos.map((a) => `<p>${esc(a)}</p>`).join("")}</div>`;
-  const usaPer = p.fonte !== null || p.prazo_tipo !== null || p.categoria === "gatilho";
+  const usaPer = p.fonte !== null || p.prazo_tipo === "ano_concessao" || p.prazo_tipo === "sem_prazo_no_per" || p.categoria === "gatilho";
 
   raiz.innerHTML = `
     <button type="button" class="voltar" data-acao="fechar">Voltar à legenda</button>
