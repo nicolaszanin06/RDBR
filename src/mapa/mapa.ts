@@ -12,9 +12,9 @@ setWorkerUrl(workerUrl);
 
 type FeicaoTrecho = Trechos["features"][number];
 
-const largura = (extra: number): ExpressionSpecification => [
+const largura = (extra: number, peso = 1): ExpressionSpecification => [
   "interpolate", ["linear"], ["zoom"],
-  3, 1.6 + extra * 0.4, 5, 2.4 + extra * 0.5, 7, 3.2 + extra, 10, 5 + extra, 14, 8 + extra,
+  3, 1.6 * peso + extra * 0.4, 5, 2.4 * peso + extra * 0.5, 7, 3.4 * peso + extra, 10, 5 * peso + extra, 14, 8 * peso + extra,
 ];
 
 export interface Opcoes {
@@ -71,12 +71,12 @@ export async function criarMapa(o: Opcoes) {
     mapa.addLayer({
       id: ids[0]!, type: "line", source: "trechos", filter: filtro,
       layout: { "line-join": "round", "line-cap": "butt" },
-      paint: { "line-color": c.contorno, "line-width": largura(c.id === "gatilho" ? 1.4 : 2) },
+      paint: { "line-color": c.contorno, "line-width": largura(c.borda, c.peso) },
     }, nomes);
     mapa.addLayer({
       id: c.id, type: "line", source: "trechos", filter: filtro,
       layout: { "line-join": "round", "line-cap": "butt" },
-      paint: { "line-color": c.cor, "line-width": largura(0), ...(c.tracejado && { "line-dasharray": c.tracejado }) },
+      paint: { "line-color": c.cor, "line-width": largura(0, c.peso), ...(c.tracejado && { "line-dasharray": c.tracejado }) },
     }, nomes);
     if (c.miolo) {
       ids.push(`${c.id}-miolo`);
