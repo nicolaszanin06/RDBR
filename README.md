@@ -2,11 +2,11 @@
 
 Site com as rodovias duplicadas do Brasil e as que têm duplicação em obra, prevista, condicionada a tráfego ou em estudo.
 
-Endereço: https://nicolaszanin06.github.io/RDBR/
+Endereço: https://rodoviasduplicadas.vercel.app/
 
 ## Atualizar o mapa
 
-**Basta editar no My Maps.** Todo dia, por volta das 6h, o GitHub baixa o mapa, confere e publica se algo mudou. Para não esperar, abra **Actions → Buscar o mapa no My Maps → Run workflow**.
+**Basta editar no My Maps.** Todo dia, por volta das 6h, o GitHub baixa o mapa, confere e grava se algo mudou; em seguida a Vercel publica. Para não esperar, abra **Actions → Buscar o mapa no My Maps → Run workflow**.
 
 - O mapa precisa continuar público no My Maps.
 - Se houver erro, se uma camada sumir ou se o mapa perder mais de 5% das linhas, nada é publicado e o GitHub avisa por e-mail. Se a redução foi de propósito, use **Run workflow** com a opção de aceitar marcada.
@@ -25,20 +25,17 @@ Endereço: https://nicolaszanin06.github.io/RDBR/
      git commit -m "Atualiza o mapa"
      git push
      ```
-4. Acompanhe na aba **Actions**. Com o sinal verde, o site já está atualizado.
+4. Acompanhe no painel da Vercel, em **Deployments**. Com **Ready**, o site já está atualizado.
 
 Não é preciso rodar o conversor antes: a publicação faz isso sozinha.
 
 ### Se der errado
 
-Com um X vermelho em **Actions**, nada foi publicado e o site continua na versão anterior. Abra a execução e veja a etapa que falhou. Em **Converter o mapa**, as linhas com `ERRO` dizem qual trecho corrigir no My Maps. As linhas com `AVISO` não impedem a publicação.
+Com **Error** na Vercel, nada foi publicado e o site continua na versão anterior. Abra o deployment e veja o registro: as linhas com `ERRO` dizem qual trecho corrigir no My Maps. As linhas com `AVISO` não impedem a publicação.
 
-## Primeira publicação
+## Publicação
 
-1. No GitHub, em **Settings → Pages**, escolha **GitHub Actions** em **Source**.
-2. Envie o projeto para a `main`.
-
-Se o envio acontecer antes do passo 1, a publicação falha. Faça o passo 1 e, na aba **Actions**, abra **Publicar o site** e clique em **Run workflow**.
+A Vercel publica a cada envio para a `main`, seguindo o `vercel.json`: converte o mapa, roda os testes e monta o site. O GitHub Pages ficou só para redirecionar o endereço antigo, com o conteúdo de `endereco-antigo/`.
 
 ## Rodar no computador
 
