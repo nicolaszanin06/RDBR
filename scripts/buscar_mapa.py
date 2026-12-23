@@ -7,6 +7,7 @@ parecer incompleto. Com --forcar, aceita um mapa bem menor que o atual.
 import io
 import re
 import sys
+import time
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -14,6 +15,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 URL = "https://www.google.com/maps/d/kml?mid=1km4X8uZHyxJBzoyFHc9vWew859IpPIA"
 QUEDA_MAXIMA = 0.05  # uma camada apagada por engano não pode ir para o ar sozinha
+TENTATIVAS, ESPERA = 4, 30  # segundos entre uma e outra
 
 
 def linhas_por_camada(kml):
@@ -32,19 +34,33 @@ def problema(antes, depois):
     return None
 
 
+def baixa():
+    """Devolve o arquivo e o KML de dentro dele, ou (None, None) se não veio um KMZ."""
+    try:
+        with urllib.request.urlopen(URL, timeout=60) as r:
+            bruto = r.read()
+        return bruto, zipfile.ZipFile(io.BytesIO(bruto)).read("doc.kml").decode("utf-8")
+    except (OSError, zipfile.BadZipFile, KeyError):
+        return None, None
+
+
 def main():
     destino = RAIZ / "dados/mapa.kmz"
-    with urllib.request.urlopen(URL, timeout=60) as r:
-        bruto = r.read()
-    try:
-        novo = zipfile.ZipFile(io.BytesIO(bruto)).read("doc.kml").decode("utf-8")
-    except (zipfile.BadZipFile, KeyError):
-        sys.exit("ERRO o My Maps não devolveu um KMZ. Confira se o mapa continua público.")
     atual = zipfile.ZipFile(destino).read("doc.kml").decode("utf-8")
+    # O My Maps às vezes responde por alguns instantes com um mapa vazio.
+    for tentativa in range(TENTATIVAS):
+        if tentativa:
+            time.sleep(ESPERA)
+        bruto, novo = baixa()
+        motivo = problema(atual, novo) if novo else "o My Maps não devolveu um KMZ. Confira se o mapa continua público"
+        if not motivo:
+            break
+        print(f"Tentativa {tentativa + 1}: {motivo}.", flush=True)
+    if not novo:
+        sys.exit(f"ERRO {motivo}.")
     if novo == atual:
         print("O mapa não mudou.")
         return
-    motivo = problema(atual, novo)
     if motivo and "--forcar" not in sys.argv:
         sys.exit(f"ERRO {motivo}. Se foi de propósito, rode de novo com a opção forçar.")
     destino.write_bytes(bruto)
