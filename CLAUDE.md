@@ -32,13 +32,13 @@ As cores são as do mapa original e o público já as conhece. O amarelo some em
 - `prazo_tipo`: `data`, `ano_concessao`, `a_definir`, `sem_prazo_no_per` ou nulo
 - `prazo` (`AAAA-MM`), `ano_concessao`, `prazo_vencido`, `prazo_situacao` (`adiamento_em_analise`, `antecipacao_autorizada`)
 - `segmento_per`, `km_per` (extensão no PER; pode diferir de `km`), `fonte`, `inicio_concessao`
-- `gatilho_vdmaeq`: `{min, max, por_sentido}` em veículos equivalentes por dia
+- `gatilho_vdmaeq`: `{min, max, por_sentido, equivalente}`; `equivalente` falso quer dizer veículos por dia, sem conversão (contratos de SP). Não troque uma medida pela outra
 - `notas`: frases já revisadas; mostre como estão
 
 ## Regras de conteúdo
 - **PER** é o Programa de Exploração da Rodovia, anexo do contrato de concessão. Explique a sigla na primeira vez.
 - O prazo é o **limite do contrato**, não previsão de entrega. Isso precisa aparecer perto de toda data. Escreva "até mar/2029", nunca "ficará pronto em mar/2029".
-- `ano_concessao` sem `prazo` significa contrato ainda não assinado: mostre "até o 5º ano de concessão" e não converta em data.
+- `ano_concessao` sem `prazo` significa concessão que ainda não começou ou início não confirmado: mostre "até o 5º ano de concessão" e não converta em data.
 - `prazo_vencido` não significa obra parada. Diga só "prazo do PER vencido".
 - `adiamento_em_analise`: o prazo mostrado continua valendo até a ANTT decidir.
 - Extensões são aproximadas e medidas no traçado. Mostre sem casas decimais nos totais.

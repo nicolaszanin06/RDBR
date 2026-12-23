@@ -32,6 +32,8 @@ test("toda data vem com o aviso de limite do contrato", () => {
 test("ano de concessão não vira data", () => {
   const t = textoPrazo({ ...base, prazo_tipo: "ano_concessao", ano_concessao: 5, inicio_concessao: null }, hoje)!;
   assert.equal(t.valor, "até o 5º ano de concessão");
+  // Vale também para contrato assinado com início não confirmado.
+  assert.ok(t.avisos.every((a) => !a.includes("assinado")));
 });
 
 test("sem dado, o site diz não informado", () => {
@@ -40,8 +42,9 @@ test("sem dado, o site diz não informado", () => {
 });
 
 test("gatilho com um ou dois valores", () => {
-  assert.equal(textoGatilho({ min: 14100, max: 17200, por_sentido: true }), "14.100 a 17.200 veículos equivalentes por dia, por sentido");
-  assert.equal(textoGatilho({ min: 9000, max: 9000, por_sentido: false }), "9.000 veículos equivalentes por dia");
+  assert.equal(textoGatilho({ min: 14100, max: 17200, por_sentido: true, equivalente: true }), "14.100 a 17.200 veículos equivalentes por dia, por sentido");
+  assert.equal(textoGatilho({ min: 9000, max: 9000, por_sentido: false, equivalente: true }), "9.000 veículos equivalentes por dia");
+  assert.equal(textoGatilho({ min: 5000, max: 5000, por_sentido: true, equivalente: false }), "5.000 veículos por dia, por sentido");
 });
 
 test("texto dos dados é escapado", () => assert.equal(esc(`<b a="1">'&`), "&#60;b a=&#34;1&#34;&#62;&#39;&#38;"));

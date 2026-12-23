@@ -44,7 +44,7 @@ export function textoPrazo(p: Trecho, hoje = new Date()): TextoPrazo | null {
     avisos.push("É o limite do contrato, não uma previsão de entrega.");
   } else if (p.prazo_tipo === "ano_concessao" && p.ano_concessao) {
     valor = `até o ${p.ano_concessao}º ano de concessão`;
-    avisos.push("O contrato ainda não foi assinado, por isso não há data. É o limite do contrato, não uma previsão de entrega.");
+    avisos.push("Ainda não há data porque ela depende do início da concessão. É o limite do contrato, não uma previsão de entrega.");
   } else if (p.prazo_tipo === "a_definir") {
     valor = "a definir";
   } else if (p.prazo_tipo === "sem_prazo_no_per") {
@@ -59,5 +59,5 @@ export function textoPrazo(p: Trecho, hoje = new Date()): TextoPrazo | null {
 export function textoGatilho(g: Trecho["gatilho_vdmaeq"]): string {
   if (!g) return "não informado";
   const faixa = g.min === g.max ? numero(g.min) : `${numero(g.min)} a ${numero(g.max)}`;
-  return `${faixa} veículos equivalentes por dia${g.por_sentido ? ", por sentido" : ""}`;
+  return `${faixa} veículos ${g.equivalente ? "equivalentes " : ""}por dia${g.por_sentido ? ", por sentido" : ""}`;
 }

@@ -20,7 +20,7 @@ export interface Trecho {
   km_per: number | null;
   fonte: string | null;
   inicio_concessao: string | null;
-  gatilho_vdmaeq: { min: number; max: number; por_sentido: boolean } | null;
+  gatilho_vdmaeq: { min: number; max: number; por_sentido: boolean; equivalente: boolean } | null;
   notas: string[];
 }
 

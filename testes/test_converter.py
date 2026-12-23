@@ -22,6 +22,12 @@ class Nomes(unittest.TestCase):
         d = c.descricao("Prazo do PER: até mar/2029 (3º ano de concessão).<br>Segmento no PER: km 1,0 a 11,5 (GO), 10,5 km.<br>Fonte: PER do contrato (jul/2025), p. 12. Início da concessão: 01/04/2026. Consulta em dez/2026.")
         self.assertEqual((d["km_per"], d["fonte"], d["inicio_concessao"], d["ano_concessao"], d["notas"]), (10.5, "PER do contrato (jul/2025), p. 12", "2026-04-01", 3, []))
 
+    def test_gatilho(self):
+        g = lambda t: c.descricao(f"Duplicação prevista somente se o tráfego atingir o gatilho do {t}. Sem data.")["gatilho_vdmaeq"]
+        self.assertEqual(g("PER: 9.265 a 11.015 veículos equivalentes por dia, nos dois sentidos somados"), {"min": 9265, "max": 11015, "por_sentido": False, "equivalente": True})
+        self.assertEqual(g("PER: 14.100 veículos equivalentes por dia por sentido"), {"min": 14100, "max": 14100, "por_sentido": True, "equivalente": True})
+        self.assertEqual(g("contrato: 5.000 veículos por dia em qualquer dos sentidos"), {"min": 5000, "max": 5000, "por_sentido": True, "equivalente": False})
+
 
 class Exportacao(unittest.TestCase):
     def test_data_vem_de_dentro_do_kmz(self):

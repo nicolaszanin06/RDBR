@@ -128,10 +128,10 @@ def descricao(d):
             m = re.search(r"\((\d+)º ano", l)
             r["ano_concessao"] = int(m[1]) if m else None
         else:
-            m = re.search(r"gatilho do PER: ([\d.]+)(?: a ([\d.]+))? veículos equivalentes por dia( por sentido)?", l)
+            m = re.search(r"gatilho do (?:PER|contrato): ([\d.]+)(?: a ([\d.]+))? veículos( equivalentes)? por dia( por sentido| em qualquer dos sentidos)?", l)
             if m:
                 v = [int(x.replace(".", "")) for x in m.groups()[:2] if x]
-                r["gatilho_vdmaeq"] = {"min": v[0], "max": v[-1], "por_sentido": bool(m[3])}
+                r["gatilho_vdmaeq"] = {"min": v[0], "max": v[-1], "por_sentido": bool(m[4]), "equivalente": bool(m[3])}
             r["notas"].append(l)
     return r
 
