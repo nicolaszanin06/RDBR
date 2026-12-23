@@ -1,7 +1,7 @@
 /** Tudo o que muda sem mexer no código: nome, endereço, contato e mapa de fundo. */
 export const CONFIG = {
   nome: "Rodovias Duplicadas do Brasil",
-  endereco: "https://nicolaszanin06.github.io/RDBR/",
+  endereco: "https://rodoviasduplicadas.vercel.app/",
   contato: "nicolaszanin2006@gmail.com",
   myMaps: "https://www.google.com/maps/d/viewer?mid=1km4X8uZHyxJBzoyFHc9vWew859IpPIA",
   /** Estilo do mapa de fundo. Se sair do ar, o site desenha os estados e as rodovias sozinho. */
