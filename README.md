@@ -55,7 +55,8 @@ npm run dev
 | `python3 scripts/converter.py` | gera os dados do site a partir do KMZ |
 | `python3 -m unittest discover testes` | testa o conversor |
 | `npm test` | testa filtros, busca, prazos e links |
-| `npm run build` | monta o site em `dist/` |
+| `npm run build` | monta o site em `dist/`, com as páginas por rodovia e a linha do tempo |
+| `npm run preview` | abre o site montado; em `npm run dev` essas páginas não existem |
 
 No Windows, use `python` no lugar de `python3`.
 
@@ -68,7 +69,9 @@ No Windows, use `python` no lugar de `python3`.
 | textos da página Sobre | `sobre.html` |
 | imagem que aparece no WhatsApp | `public/previa.png` (1200 × 630) |
 
-Nunca edite `public/dados/trechos.geojson` nem `public/dados/resumo.json`: o conversor refaz os dois.
+Nunca edite os arquivos `trechos.geojson`, `resumo.json` e `links.json` de `public/dados`: o conversor refaz os três.
+
+Quando uma linha é renomeada, redesenhada ou dividida, o link dela muda. O conversor guarda os links antigos em `dados/links-antigos.json` e leva cada um ao trecho que está hoje no mesmo lugar. Não apague esse arquivo.
 
 A imagem de prévia é fixa. Ela não muda quando o mapa é atualizado.
 
@@ -76,8 +79,8 @@ A imagem de prévia é fixa. Ela não muda quando o mapa é atualizado.
 
 | Pasta | O que tem |
 |---|---|
-| `dados/` | `mapa.kmz` (fonte) e divisas dos estados |
-| `scripts/` | busca do mapa no My Maps e conversor para os dados do site |
+| `dados/` | `mapa.kmz` (fonte), divisas dos estados e links antigos |
+| `scripts/` | busca do mapa no My Maps e conversor para os dados do site; páginas por rodovia, linha do tempo e prévias |
 | `public/` | arquivos servidos como estão: dados prontos, cidades, ícone, prévia |
 | `src/dados/` | regras: categorias, filtros, busca, textos de prazo |
 | `src/mapa/` | desenho do mapa |

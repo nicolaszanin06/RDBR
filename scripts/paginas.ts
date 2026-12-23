@@ -1,0 +1,191 @@
+/**
+ * Gera as páginas que não precisam do mapa: uma por rodovia, a lista de rodovias e a linha do tempo.
+ * Roda depois do Vite, no "npm run build", e escreve em dist/. O cabeçalho e o estilo vêm da página Sobre já montada.
+ */
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { CONFIG } from "../src/config.ts";
+import { categoria, CATEGORIAS } from "../src/dados/categorias.ts";
+import { dia, km, mesAno, numero, textoGatilho, textoPrazo, UFS } from "../src/dados/formato.ts";
+import { kmPorCategoria, linhaDoTempo, paginaDaRodovia, resumoDaRodovia } from "../src/dados/rodovia.ts";
+import type { Trecho, Trechos } from "../src/dados/tipos.ts";
+import { amostra } from "../src/interface/amostra.ts";
+import { esc } from "../src/interface/html.ts";
+import { pintor } from "./previa.ts";
+
+const raiz = new URL("../", import.meta.url), dist = new URL("dist/", raiz);
+const json = (f: string) => JSON.parse(readFileSync(new URL(f, raiz), "utf8"));
+const dados = json("public/dados/trechos.geojson") as Trechos;
+const resumo = json("public/dados/resumo.json") as { mapa_exportado_em: string | null };
+const trechos = dados.features.map((f) => f.properties);
+const estilos = readFileSync(new URL("sobre.html", dist), "utf8").match(/<link rel="stylesheet"[^>]*>/g);
+if (!estilos) throw new Error("dist/sobre.html não tem estilo. Rode o Vite antes.");
+
+const colacao = new Intl.Collator("pt-BR", { numeric: true });
+const rodovias = [...new Set(trechos.flatMap((p) => p.rodovias))].sort(colacao.compare);
+const PER = "PER é o Programa de Exploração da Rodovia, anexo do contrato de concessão que lista as obras e os prazos.";
+const LIMITE = "O prazo é o limite do contrato, não uma previsão de entrega.";
+const atualizado = resumo.mapa_exportado_em ? `Dados atualizados em ${dia(resumo.mapa_exportado_em)}. ` : "";
+/** O aviso de prazo vencido depende do dia da visita, e estas páginas só são refeitas quando o mapa muda. */
+const VENCIDOS = `<script>{const h=new Date(),m=h.getFullYear()+"-"+String(h.getMonth()+1).padStart(2,"0");for(const e of document.querySelectorAll("[data-vence]"))e.hidden=e.dataset.vence>=m}</script>`;
+const vence = (p: Trecho) => (p.prazo ? `<span class="suave linha" data-vence="${p.prazo}" hidden>Prazo do PER vencido. Não significa que a obra parou.</span>` : "");
+
+interface Pagina {
+  caminho: string;
+  titulo: string;
+  descricao: string;
+  corpo: string;
+  previa?: string;
+  previaTexto?: string;
+}
+const feitas: string[] = [];
+
+function gravar({ caminho, titulo, descricao, corpo, previa = "previa.png", previaTexto = "Mapa do Brasil com as rodovias duplicadas, em duplicação e com duplicação prevista" }: Pagina) {
+  const acima = "../".repeat(caminho.split("/").length - 1) || "./";
+  const meta = (tipo: string, nome: string, valor: string) => `<meta ${tipo}="${nome}" content="${esc(valor)}" />`;
+  const arquivo = new URL(caminho.endsWith("/") ? `${caminho}index.html` : caminho, dist);
+  mkdirSync(new URL("./", arquivo), { recursive: true });
+  writeFileSync(arquivo, `<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#16191b" />
+    <title>${esc(titulo)} | ${CONFIG.nome}</title>
+    ${meta("name", "description", descricao)}
+    <link rel="canonical" href="${CONFIG.endereco}${caminho}" />
+    ${meta("property", "og:type", "website")}
+    ${meta("property", "og:locale", "pt_BR")}
+    ${meta("property", "og:site_name", CONFIG.nome)}
+    ${meta("property", "og:title", titulo)}
+    ${meta("property", "og:description", descricao)}
+    ${meta("property", "og:url", CONFIG.endereco + caminho)}
+    ${meta("property", "og:image", CONFIG.endereco + previa)}
+    ${meta("property", "og:image:width", "1200")}
+    ${meta("property", "og:image:height", "630")}
+    ${meta("property", "og:image:alt", previaTexto)}
+    ${meta("name", "twitter:card", "summary_large_image")}
+    <link rel="icon" href="${acima}icone.svg" type="image/svg+xml" />
+    ${estilos!.map((e) => e.replace('href="./', `href="${acima}`)).join("\n    ")}
+  </head>
+  <body class="pagina">
+    <header class="topo">
+      <a class="marca" href="${acima}" aria-label="${CONFIG.nome}"><img src="${acima}icone.svg" width="30" height="30" alt="" /><span>${CONFIG.nome}</span></a>
+      <nav><a href="${acima}">Mapa</a><a href="${acima}rodovias.html">Rodovias</a><a href="${acima}prazos.html">Prazos</a><a href="${acima}sobre.html">Sobre</a></nav>
+    </header>
+    <main class="texto">
+${corpo}
+      <p class="suave">${atualizado}Extensões aproximadas, medidas no traçado do mapa. Este site não é um documento oficial. <a href="${acima}sobre.html">Critérios e limitações</a>.</p>
+    </main>
+  </body>
+</html>
+`);
+  feitas.push(caminho);
+}
+
+const nomesUf = (p: Trecho) => Object.keys(p.ufs).map((u) => UFS[u] ?? u).join(", ");
+const totais = (lista: Trecho[]) =>
+  `<ul class="categorias">${kmPorCategoria(lista).map((g) => `<li>${amostra(g.c)}<b>${g.c.nome}</b><span class="km">${km(g.km)}</span></li>`).join("")}</ul>`;
+
+function trechoDaRodovia(p: Trecho): string {
+  const prazo = p.categoria === "projetada" ? null : textoPrazo(p);
+  const detalhe = p.categoria === "gatilho" ? `Só duplica se o tráfego atingir: ${textoGatilho(p.gatilho_vdmaeq)}` : prazo ? `Prazo: ${prazo.valor}` : "";
+  return `<li><div><a href="../../?trecho=${esc(encodeURIComponent(p.id))}">${esc(nomesUf(p))}${p.segmento_per ? `, ${esc(p.segmento_per.replace(/ \([A-Z/]{2,}\)$/, ""))}` : ""}</a>
+        <span class="suave linha">${esc(p.administracao ?? "Administração não informada")}</span>${detalhe ? `<span class="linha">${esc(detalhe)}</span>` : ""}${vence(p)}${
+          p.prazo_situacao === "adiamento_em_analise" ? '<span class="suave linha">Há um pedido de adiamento em análise. O prazo continua valendo até a ANTT decidir.</span>' : ""
+        }</div><span class="km">${numero(p.km, 1)} km</span></li>`;
+}
+
+const desenhar = pintor(dados, json("dados/uf.geojson"));
+for (const r of rodovias) {
+  const lista = trechos.filter((p) => p.rodovias.includes(r)), caminho = paginaDaRodovia(r);
+  const soDuplicada = lista.every((p) => p.categoria === "duplicada");
+  const frase = resumoDaRodovia(lista), ufs = [...new Set(lista.flatMap((p) => Object.keys(p.ufs)))].sort();
+  const temPrazo = lista.some((p) => p.prazo || p.ano_concessao), temGatilho = lista.some((p) => p.categoria === "gatilho");
+  gravar({
+    caminho,
+    titulo: soDuplicada ? `${r}: trechos duplicados` : `Duplicação da ${r}: trechos e prazos`,
+    descricao: `A ${r} tem no mapa ${frase}. Veja os trechos${temPrazo ? " e o prazo de cada contrato" : ""}.`,
+    previa: `${caminho}previa.png`,
+    previaTexto: `Mapa da ${r} com ${frase}`,
+    corpo: `      <h1>${soDuplicada ? `${esc(r)}: trechos duplicados` : `Duplicação da ${esc(r)}`}</h1>
+      <p>A ${esc(r)} tem no mapa ${frase}. ${ufs.length > 1 ? "Estados" : "Estado"}: ${esc(new Intl.ListFormat("pt-BR").format(ufs.map((u) => UFS[u] ?? u)))}.</p>
+      ${totais(lista)}
+      <p class="acoes"><a href="../../?rodovia=${esc(encodeURIComponent(r))}">Ver a ${esc(r)} no mapa</a></p>
+      <img class="mapa-rodovia" src="previa.png" width="1200" height="630" alt="${esc(`Mapa da ${r}, com a cor de cada categoria`)}" />
+      ${temPrazo ? `<p><strong>${LIMITE}</strong> A obra pode ficar pronta antes ou atrasar.</p>` : ""}
+      ${temPrazo || temGatilho ? `<p class="suave">${PER}</p>` : ""}
+      ${kmPorCategoria(lista).map((g) => {
+        const ordem = [...g.trechos].sort((a, b) => (a.prazo ?? "9999").localeCompare(b.prazo ?? "9999") || colacao.compare(nomesUf(a), nomesUf(b)) || b.km - a.km);
+        return `<h2>${g.c.nome}</h2>\n      <ul class="trechos">${ordem.map(trechoDaRodovia).join("\n")}</ul>`;
+      }).join("\n      ")}
+      <p class="acoes"><a href="../../rodovias.html">Todas as rodovias</a></p>`,
+  });
+  writeFileSync(new URL(`${caminho}previa.png`, dist), desenhar(r));
+}
+
+// Lista de rodovias: as federais e depois as de cada estado.
+const grupos = new Map<string, string[]>();
+for (const r of rodovias) {
+  const sigla = r.slice(0, 2), nome = sigla === "BR" ? "Federais" : (UFS[sigla] ?? "Outras");
+  grupos.set(nome, [...(grupos.get(nome) ?? []), r]);
+}
+gravar({
+  caminho: "rodovias.html",
+  titulo: "Todas as rodovias",
+  descricao: `As ${rodovias.length} rodovias do mapa, com os trechos duplicados, em obra e com duplicação prevista de cada uma.`,
+  corpo: `      <h1>Todas as rodovias</h1>
+      <p>Cada página tem a extensão por categoria, os prazos e a lista de trechos. Contornos e avenidas sem número de rodovia aparecem só no <a href="./">mapa</a>.</p>
+      ${[...grupos].sort(([a], [b]) => Number(b === "Federais") - Number(a === "Federais") || colacao.compare(a, b))
+        .map(([nome, rs]) => `<h2>${nome}</h2>\n      <ul class="rodovias">${rs.map((r) => `<li><a href="${paginaDaRodovia(r)}">${esc(r)}</a></li>`).join("")}</ul>`).join("\n      ")}`,
+});
+
+// Linha do tempo.
+const obrigadas = trechos.filter((p) => p.categoria === "prevista" || p.categoria === "em_obras");
+const anos = linhaDoTempo(trechos), maior = Math.max(...anos.map((a) => a.km));
+const soma = (l: Trecho[]) => l.reduce((s, p) => s + p.km, 0);
+const semData = obrigadas.filter((p) => !p.prazo);
+const motivos: [string, Trecho[]][] = [
+  ["Só o ano de concessão, porque o início não foi confirmado", semData.filter((p) => p.prazo_tipo === "ano_concessao")],
+  ["Prazo a definir", semData.filter((p) => p.prazo_tipo === "a_definir")],
+  ["Sem prazo no PER", semData.filter((p) => p.prazo_tipo === "sem_prazo_no_per")],
+  ["Prazo não informado", semData.filter((p) => !p.prazo_tipo)],
+];
+const linhaDoAno = (p: Trecho) => `<li>${amostra(categoria(p.categoria))}<div><a href="./?trecho=${esc(encodeURIComponent(p.id))}">${esc(p.titulo)}</a>
+        <span class="suave linha">${esc([p.administracao, Object.keys(p.ufs).join(", ")].filter(Boolean).join(" · "))}</span><span class="linha">até ${mesAno(p.prazo!)}</span>${vence(p)}</div><span class="km">${numero(p.km, 1)} km</span></li>`;
+gravar({
+  caminho: "prazos.html",
+  titulo: "Linha do tempo das duplicações",
+  descricao: "Quantos quilômetros de rodovia os contratos mandam duplicar até cada ano, com a lista de trechos.",
+  corpo: `      <h1>Linha do tempo das duplicações</h1>
+      <p>Quanto os contratos mandam duplicar até cada ano, somando o que está em obra e o que está previsto. Toque em um ano para ver os trechos.</p>
+      <p><strong>${LIMITE}</strong> A obra pode ficar pronta antes ou atrasar.</p>
+      <p class="suave">${PER}</p>
+      <p class="chave">${CATEGORIAS.filter((c) => c.id === "em_obras" || c.id === "prevista").map((c) => `<span>${amostra(c)}${c.nome}</span>`).join("")}</p>
+      <div class="anos">${anos.map((a) => {
+        const barra = (id: Trecho["categoria"]) => {
+          const v = soma(a.trechos.filter((p) => p.categoria === id));
+          return v ? `<i style="width:${((v / maior) * 100).toFixed(2)}%;background:${categoria(id).cor}"></i>` : "";
+        };
+        return `<details><summary><b>${a.ano}</b><span class="barra-ano" aria-hidden="true">${barra("em_obras")}${barra("prevista")}</span><span class="km">${km(a.km)}</span><span class="suave linha">${a.trechos.length} ${a.trechos.length === 1 ? "trecho" : "trechos"}, ${km(a.acumulado)} acumulados</span></summary>
+      <ul class="trechos com-amostra">${a.trechos.map(linhaDoAno).join("\n")}</ul></details>`;
+      }).join("\n      ")}</div>
+
+      <h2>O que ficou de fora</h2>
+      <p>Dos ${km(soma(obrigadas))} em obra ou previstos, ${km(soma(semData))} não têm data no mapa:</p>
+      <ul>${motivos.filter(([, l]) => l.length).map(([m, l]) => `<li>${m}: ${km(soma(l))}</li>`).join("")}</ul>
+      <p>Também não entram os trechos que só serão duplicados se o tráfego atingir o nível do contrato (${km(soma(trechos.filter((p) => p.categoria === "gatilho")))}) nem os que ainda estão em estudo (${km(soma(trechos.filter((p) => p.categoria === "projetada")))}).</p>
+      <p>As concessões estaduais ainda estão em conferência, então os totais de cada ano podem mudar.</p>`,
+});
+
+// O aviso de vencido só interessa às páginas com prazo.
+for (const c of feitas) {
+  const arq = new URL(c.endsWith("/") ? `${c}index.html` : c, dist), html = readFileSync(arq, "utf8");
+  if (html.includes("data-vence")) writeFileSync(arq, html.replace("  </body>", `    ${VENCIDOS}\n  </body>`));
+}
+const mudou = resumo.mapa_exportado_em ? `<lastmod>${resumo.mapa_exportado_em}</lastmod>` : "";
+writeFileSync(new URL("sitemap.xml", dist), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${["", "sobre.html", ...feitas].map((c) => `<url><loc>${CONFIG.endereco}${c}</loc>${mudou}</url>`).join("\n")}
+</urlset>
+`);
+console.log(`${rodovias.length} páginas de rodovia, lista e linha do tempo prontas.`);

@@ -24,7 +24,10 @@ p { margin: 0 0 10px; }
 .topo { flex: none; background: var(--tinta); color: #fff; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; }
 .topo a { color: #fff; }
 .topo a:focus-visible { outline-color: #fff; outline-offset: -3px; }
-.topo nav a { display: flex; align-items: center; min-height: 48px; padding: 0 10px; margin-right: -10px; font-weight: 600; text-decoration: none; }
+.topo nav { display: flex; flex: none; margin-right: -10px; }
+.topo img { flex: none; }
+.topo a.marca { text-decoration: none; }
+.topo nav a { display: flex; align-items: center; min-height: 48px; padding: 0 10px; font-weight: 600; text-decoration: none; }
 .topo nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pular { position: absolute; left: 12px; top: 6px; z-index: 9; padding: 10px 14px; background: var(--tinta); }
 .pular:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; padding: 0; }
@@ -121,9 +124,38 @@ main:not(.texto) { flex: 1; min-height: 0; display: grid; grid-template-columns:
 .categorias p { margin: 2px 0 0; }
 .categorias .km { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
+.linha { display: block; }
+.trechos { list-style: none; }
+.texto > .trechos:not(.categorias), .anos .trechos { padding: 0; margin: 0; }
+.trechos li { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 9px 0; margin: 0; border-bottom: 1px solid var(--risco); line-height: 1.4; }
+.trechos.com-amostra li { grid-template-columns: 36px 1fr auto; }
+.trechos .amostra { margin-top: 6px; }
+.trechos .km { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mapa-rodovia { display: block; width: 100%; height: auto; border: 1px solid var(--risco); border-radius: 8px; margin: 18px 0; }
+.texto .acoes a { color: inherit; }
+.texto > .rodovias:not(.categorias) { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+.rodovias li { margin: 0; }
+.rodovias a { display: inline-flex; align-items: center; min-height: 44px; }
+.chave { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.chave span { display: flex; align-items: center; gap: 8px; }
+.anos { border-top: 1px solid var(--risco); }
+.anos summary { display: grid; grid-template-columns: 52px 1fr auto; gap: 0 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--risco); cursor: pointer; }
+.anos summary:hover { background: var(--terra); }
+.anos summary b { font-weight: 800; font-size: 18px; }
+.anos summary .km { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.anos summary .linha { grid-column: 2 / -1; }
+.anos details[open] summary { background: var(--terra); }
+.anos .trechos { margin: 0 0 18px; }
+.barra-ano { display: flex; height: 14px; }
+.barra-ano i { min-width: 2px; }
+
 @media (max-width: 800px) {
   .topo { padding: 0 14px; }
-  .topo :is(h1, .marca) { font-size: 16px; gap: 8px; min-height: 50px; }
+  .topo :is(h1, .marca) { font-size: 13px; line-height: 1.2; gap: 7px; min-height: 50px; }
+  .marca span { display: none; }
+  .topo nav a { padding: 0 6px; font-size: 15px; }
+  .topo nav { margin-right: -6px; }
+  .pagina .topo nav a { padding: 0 8px; font-size: 16px; }
   .recado { top: 72px; bottom: auto; }
   main:not(.texto) { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .area-mapa { grid-area: 1 / 1; }
