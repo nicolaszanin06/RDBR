@@ -47,6 +47,20 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 372px minma
 .legenda [aria-pressed="false"] .amostra { opacity: 0.3; }
 .amostra { display: block; flex: none; }
 
+#v-ficha h2 { font-size: 26px; font-weight: 800; }
+#v-ficha h2:focus { outline: none; }
+#v-ficha h3 { font-size: 17px; margin-bottom: 4px; }
+#v-ficha p { overflow-wrap: anywhere; }
+.voltar { border: 0; background: none; padding: 0; min-height: 44px; margin-top: -10px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.etiqueta { display: flex; align-items: center; gap: 10px; font-weight: 600; margin: 8px 0 12px; }
+.quadro { background: var(--terra); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+.quadro strong { display: block; font-size: 24px; font-weight: 800; line-height: 1.2; }
+.quadro p { margin: 6px 0 0; font-size: 15px; }
+#v-ficha dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 16px; margin: 0 0 16px; }
+#v-ficha dt { color: var(--suave); max-width: 8.5em; }
+#v-ficha dd { margin: 0; overflow-wrap: anywhere; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+
 .maplibregl-map { font: inherit; }
 .maplibregl-ctrl-group button { width: 44px; height: 44px; }
 .maplibregl-ctrl-attrib { font-size: 12px; }
@@ -64,6 +78,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 372px minma
   .painel.expandido { max-height: calc(100% - 12px); }
   .painel-conteudo { padding: 0 16px calc(16px + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
   .puxador { display: flex; justify-content: flex-end; position: relative; flex: none; touch-action: none; }
+  .voltar { display: none; }
   .alca { position: absolute; inset: 0 56px; border: 0; background: none; }
   .alca::before { content: ""; position: absolute; left: 50%; top: 10px; width: 44px; height: 5px; margin-left: -22px; border-radius: 3px; background: #9aa1a4; }
   .fechar { width: 48px; height: 44px; margin-right: 4px; border: 0; background: none; font-size: 28px; line-height: 1; }

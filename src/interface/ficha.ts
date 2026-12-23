@@ -1,0 +1,54 @@
+import { categoria } from "../dados/categorias.ts";
+import { dia, numero, textoGatilho, textoPrazo, UFS } from "../dados/formato.ts";
+import type { Trecho } from "../dados/tipos.ts";
+import { amostra } from "./amostra.ts";
+import { esc } from "./html.ts";
+
+const NAO_INFORMADO = "não informado";
+
+export interface AcoesFicha {
+  enquadrar: () => void;
+  fechar: () => void;
+  /** Ponto do trecho para abrir no satélite, [lon, lat]. */
+  ponto: [number, number];
+}
+
+export function mostrarFicha(raiz: HTMLElement, p: Trecho, acoes: AcoesFicha) {
+  const c = categoria(p.categoria);
+  const prazo = textoPrazo(p);
+  const ufs = Object.entries(p.ufs);
+  const linhas: [string, string][] = [
+    ["Administração", p.administracao ?? NAO_INFORMADO],
+    [
+      ufs.length > 1 ? "Estados" : "Estado",
+      ufs.map(([u, km]) => (UFS[u] ?? u) + (ufs.length > 1 ? ` (${numero(km, 1)} km)` : "")).join(", ") || NAO_INFORMADO,
+    ],
+    ["Extensão", `${numero(p.km, 1)} km, medida aproximada no traçado`],
+  ];
+  if (p.prazo && p.ano_concessao) linhas.push(["Ano do prazo", `${p.ano_concessao}º ano de concessão`]);
+  if (p.segmento_per) linhas.push(["Segmento no PER", p.segmento_per]);
+  else if (p.km_per !== null) linhas.push(["Extensão no PER", `${numero(p.km_per, 1)} km`]);
+  if (p.fonte) linhas.push(["Fonte", p.fonte]);
+  if (p.inicio_concessao) linhas.push(["Início da concessão", dia(p.inicio_concessao)]);
+
+  const quadro = (rotulo: string, valor: string, avisos: string[]) =>
+    `<div class="quadro"><span>${rotulo}</span><strong>${esc(valor)}</strong>${avisos.map((a) => `<p>${esc(a)}</p>`).join("")}</div>`;
+  const usaPer = p.fonte !== null || p.prazo_tipo !== null || p.categoria === "gatilho";
+
+  raiz.innerHTML = `
+    <button type="button" class="voltar" data-acao="fechar">Voltar à legenda</button>
+    <h2 tabindex="-1">${esc(p.titulo)}</h2>
+    <p class="etiqueta">${amostra(c)}${c.nome}</p>
+    ${prazo ? quadro("Prazo para duplicar", prazo.valor, prazo.avisos) : ""}
+    ${p.categoria === "gatilho" ? quadro("Só duplica se o tráfego atingir", textoGatilho(p.gatilho_vdmaeq), []) : ""}
+    <dl>${linhas.map(([t, d]) => `<dt>${t}</dt><dd>${esc(d)}</dd>`).join("")}</dl>
+    ${p.notas.length ? `<h3>Notas</h3>${p.notas.map((n) => `<p>${esc(n)}</p>`).join("")}` : ""}
+    <div class="acoes">
+      <button type="button" data-acao="enquadrar">Aproximar</button>
+      <a href="https://www.google.com/maps?q=${acoes.ponto[1]},${acoes.ponto[0]}&amp;t=k&amp;z=15" target="_blank" rel="noopener">Ver no satélite</a>
+    </div>
+    ${usaPer ? '<p class="suave">PER é o Programa de Exploração da Rodovia, anexo do contrato de concessão que lista as obras e os prazos.</p>' : ""}`;
+  raiz.querySelector("[data-acao=fechar]")!.addEventListener("click", acoes.fechar);
+  raiz.querySelector("[data-acao=enquadrar]")!.addEventListener("click", acoes.enquadrar);
+  raiz.querySelector("h2")!.focus({ preventScroll: true });
+}

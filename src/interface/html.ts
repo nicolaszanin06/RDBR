@@ -3,4 +3,4 @@ export const esc = (s: unknown) => String(s).replace(/[&<>"']/g, (c) => `&#${c.c
 
 export const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
-export const celular = matchMedia("(max-width: 800px)");
+export const celular = globalThis.matchMedia?.("(max-width: 800px)");

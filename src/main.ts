@@ -3,7 +3,8 @@ import "./estilo.css";
 import { carregarTrechos, totais } from "./dados/carregar.ts";
 import { categoria } from "./dados/categorias.ts";
 import { numero } from "./dados/formato.ts";
-import type { Categoria, Trecho } from "./dados/tipos.ts";
+import type { Categoria, Trecho, Trechos } from "./dados/tipos.ts";
+import { mostrarFicha } from "./interface/ficha.ts";
 import { el, esc } from "./interface/html.ts";
 import { montarLegenda } from "./interface/legenda.ts";
 import { montarPainel } from "./interface/painel.ts";
@@ -13,11 +14,28 @@ import type { criarMapa } from "./mapa/mapa.ts";
 let controle: Awaited<ReturnType<typeof criarMapa>> | undefined;
 let visiveis: Set<Categoria> | undefined;
 
-const painel = montarPainel(() => controle?.destacar(null));
+const painel = montarPainel(() => {
+  controle?.destacar(null);
+  controle?.mapa.getCanvas().focus({ preventScroll: true });
+});
 const legenda = montarLegenda(el("legenda"), (v) => {
   visiveis = v;
   controle?.mostrarCategorias(v);
 });
+
+function escolher(trechos: Trechos, p: Trecho | null, ponto?: [number, number]) {
+  if (!p) return painel.fecharFicha();
+  controle?.destacar(p.id);
+  painel.mostrar("ficha");
+  const g = trechos.features.find((f) => f.properties.id === p.id)!.geometry;
+  const linha = g.type === "LineString" ? g.coordinates : g.coordinates[0]!;
+  mostrarFicha(el("v-ficha"), p, {
+    enquadrar: () => controle?.enquadrar(p.id, painel.cobre()),
+    fechar: painel.fechar,
+    ponto: linha[linha.length >> 1] as [number, number],
+  });
+  if (ponto) controle?.revelar(ponto, painel.cobre());
+}
 
 function dica(p: Trecho | null, x: number, y: number) {
   const d = el("dica");
@@ -49,7 +67,7 @@ async function iniciar() {
     const [trechos, fundo, modulo] = await Promise.all([carregarTrechos(), buscarFundo(), import("./mapa/mapa.ts")]);
     legenda.mostrarKm(totais(trechos.features.map((f) => f.properties)));
     try {
-      controle = await modulo.criarMapa({ alvo: el("mapa"), trechos, fundo, aoEscolher: () => {}, dica });
+      controle = await modulo.criarMapa({ alvo: el("mapa"), trechos, fundo, aoEscolher: (p, ponto) => escolher(trechos, p, ponto), dica });
     } catch (e) {
       console.error(e);
       return erro("Este navegador não conseguiu desenhar o mapa. Tente atualizar o navegador ou abrir em outro.");
@@ -63,4 +81,3 @@ async function iniciar() {
 }
 
 void iniciar();
-void painel;

@@ -59,6 +59,7 @@ export function montarPainel(aoFecharFicha: () => void) {
   return {
     mostrar,
     fechar,
+    fecharFicha: () => vista === "ficha" && fechar(),
     /** Quanto do mapa o painel cobre. Zero no computador. */
     cobre: () => (celular.matches && painel.classList.contains("aberto") ? painel.offsetHeight - el("abrir-legenda").parentElement!.offsetHeight : 0),
   };

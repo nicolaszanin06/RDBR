@@ -14,7 +14,7 @@ type FeicaoTrecho = Trechos["features"][number];
 
 const largura = (extra: number): ExpressionSpecification => [
   "interpolate", ["linear"], ["zoom"],
-  3, 1.3 + extra * 0.5, 5, 2 + extra * 0.6, 7, 3.2 + extra, 10, 5 + extra, 14, 8 + extra,
+  3, 1.6 + extra * 0.4, 5, 2.4 + extra * 0.5, 7, 3.2 + extra, 10, 5 + extra, 14, 8 + extra,
 ];
 
 export interface Opcoes {
@@ -71,7 +71,7 @@ export async function criarMapa(o: Opcoes) {
     mapa.addLayer({
       id: ids[0]!, type: "line", source: "trechos", filter: filtro,
       layout: { "line-join": "round", "line-cap": "butt" },
-      paint: { "line-color": c.contorno, "line-width": largura(2) },
+      paint: { "line-color": c.contorno, "line-width": largura(c.id === "gatilho" ? 1.4 : 2) },
     }, nomes);
     mapa.addLayer({
       id: c.id, type: "line", source: "trechos", filter: filtro,
