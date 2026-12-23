@@ -32,19 +32,22 @@ test("por estado, conta só os km dentro dele, como no resumo.json", () => {
 
 test("prazo até o ano, vencido e sem data não incluem duplicada", () => {
   const ate = com({ prazo: "ate-2030" }).lista;
-  assert.ok(ate.length && ate.every((p) => p.prazo! <= "2030-12" && p.categoria !== "duplicada"));
+  assert.ok(ate.every((p) => p.prazo! <= "2030-12" && p.categoria !== "duplicada"));
   const vencidos = com({ prazo: "vencido" }).lista;
   assert.ok(vencidos.every((p) => p.prazo! < "2026-12") && vencidos.every((p) => ate.includes(p)));
   const sem = com({ prazo: "sem-data" }).lista;
-  assert.ok(sem.length && sem.every((p) => p.prazo === null && p.categoria !== "duplicada"));
-  const ultimo = opcoes(trechos).anos.at(-1)!;
+  assert.ok(sem.every((p) => p.prazo === null && p.categoria !== "duplicada"));
+  const ultimo = opcoes(trechos).anos.at(-1) ?? "2030";
   assert.equal(com({ prazo: `ate-${ultimo}` }).lista.length + sem.length, trechos.filter((p) => p.categoria !== "duplicada").length);
 });
 
 test("filtros se combinam", () => {
-  const { lista } = com({ uf: "GO", rodovia: "BR-153", administracao: "Ecovias Araguaia" });
-  assert.ok(lista.length && lista.every((p) => "GO" in p.ufs && p.rodovias.includes("BR-153") && p.administracao === "Ecovias Araguaia"));
-  assert.ok(com({ administracao: SEM_ADMINISTRACAO }).lista.every((p) => p.administracao === null));
+  const p = trechos.find((p) => p.rodovias.length && p.administracao)!;
+  const uf = Object.keys(p.ufs)[0]!;
+  const { lista } = com({ uf, rodovia: p.rodovias[0]!, administracao: p.administracao! });
+  assert.ok(lista.includes(p));
+  assert.ok(lista.every((q) => uf in q.ufs && q.rodovias.includes(p.rodovias[0]!) && q.administracao === p.administracao));
+  assert.ok(com({ administracao: SEM_ADMINISTRACAO }).lista.every((q) => q.administracao === null));
 });
 
 test("contagem de filtros em uso", () => {

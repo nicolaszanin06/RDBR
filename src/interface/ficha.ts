@@ -8,7 +8,10 @@ const NAO_INFORMADO = "não informado";
 
 export interface AcoesFicha {
   enquadrar: () => void;
-  fechar: () => void;
+  voltar: () => void;
+  /** Abre o compartilhamento do aparelho ou copia o link; devolve o que dizer à pessoa. */
+  compartilhar: () => Promise<string>;
+  veioDaLista: boolean;
   /** Ponto do trecho para abrir no satélite, [lon, lat]. */
   ponto: [number, number];
 }
@@ -36,7 +39,7 @@ export function mostrarFicha(raiz: HTMLElement, p: Trecho, acoes: AcoesFicha) {
   const usaPer = p.fonte !== null || p.prazo_tipo === "ano_concessao" || p.prazo_tipo === "sem_prazo_no_per" || p.categoria === "gatilho";
 
   raiz.innerHTML = `
-    <button type="button" class="voltar" data-acao="fechar">Voltar</button>
+    <button type="button" class="voltar${acoes.veioDaLista ? " da-lista" : ""}" data-acao="voltar">${acoes.veioDaLista ? "Voltar à lista" : "Voltar"}</button>
     <h2 tabindex="-1">${esc(p.titulo)}</h2>
     <p class="etiqueta">${amostra(c)}${c.nome}</p>
     ${prazo ? quadro("Prazo para duplicar", prazo.valor, prazo.avisos) : ""}
@@ -45,10 +48,16 @@ export function mostrarFicha(raiz: HTMLElement, p: Trecho, acoes: AcoesFicha) {
     ${p.notas.length ? `<h3>Notas</h3>${p.notas.map((n) => `<p>${esc(n)}</p>`).join("")}` : ""}
     <div class="acoes">
       <button type="button" data-acao="enquadrar">Aproximar</button>
+      <button type="button" data-acao="compartilhar">Compartilhar</button>
       <a href="https://www.google.com/maps?q=${acoes.ponto[1]},${acoes.ponto[0]}&amp;t=k&amp;z=15" target="_blank" rel="noopener">Ver no satélite</a>
     </div>
+    <p class="copiado" role="status"></p>
     ${usaPer ? '<p class="suave">PER é o Programa de Exploração da Rodovia, anexo do contrato de concessão que lista as obras e os prazos.</p>' : ""}`;
-  raiz.querySelector("[data-acao=fechar]")!.addEventListener("click", acoes.fechar);
+  raiz.querySelector("[data-acao=voltar]")!.addEventListener("click", acoes.voltar);
+  raiz.querySelector("[data-acao=compartilhar]")!.addEventListener("click", async () => {
+    const recado = raiz.querySelector(".copiado")!;
+    recado.textContent = await acoes.compartilhar();
+  });
   raiz.querySelector("[data-acao=enquadrar]")!.addEventListener("click", acoes.enquadrar);
   raiz.querySelector("h2")!.focus({ preventScroll: true });
 }

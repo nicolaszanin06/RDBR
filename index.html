@@ -10,7 +10,9 @@
   </head>
   <body>
     <header class="topo">
+      <a class="pular" href="#t-lista">Pular para a lista de trechos</a>
       <h1><img src="./icone.svg" width="30" height="30" alt="" />Rodovias Duplicadas do Brasil</h1>
+      <nav><a href="./sobre.html">Sobre</a></nav>
     </header>
     <main>
       <div class="busca" role="search">
@@ -23,6 +25,7 @@
       <section class="area-mapa" aria-label="Mapa">
         <div id="mapa"></div>
         <div id="dica" class="dica" hidden></div>
+        <div id="recado" class="recado" role="status" hidden></div>
         <div id="aviso" class="aviso" role="status"><p>Carregando as rodovias…</p></div>
       </section>
       <aside id="painel" class="painel" data-vista="filtros" aria-label="Filtros, legenda e ficha do trecho">
@@ -45,12 +48,19 @@
             <ul id="legenda" class="legenda"></ul>
             <p class="suave">Extensões aproximadas, medidas no traçado do mapa.</p>
           </section>
-          <section id="v-ficha"></section>
+          <section id="v-lista" aria-labelledby="t-lista">
+            <h2 id="t-lista" tabindex="-1">Trechos</h2>
+            <p id="lista-vazia" hidden>Nenhum trecho com esses filtros.</p>
+            <ul id="lista" class="lista"></ul>
+            <button type="button" id="lista-mais" class="botao" hidden></button>
+          </section>
+          <section id="v-ficha" aria-label="Ficha do trecho"></section>
         </div>
       </aside>
       <div id="barra" class="barra">
         <button type="button" id="abrir-filtros">Filtros</button>
         <button type="button" id="abrir-legenda">Legenda</button>
+        <button type="button" id="abrir-lista">Lista</button>
       </div>
     </main>
     <noscript><p class="aviso">Este site precisa de JavaScript para mostrar o mapa.</p></noscript>

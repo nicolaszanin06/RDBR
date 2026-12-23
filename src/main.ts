@@ -3,62 +3,145 @@ import "./estilo.css";
 import { buscar, criarIndice, indiceCidades, type Resultado } from "./dados/busca.ts";
 import { carregarCidades, carregarTrechos } from "./dados/carregar.ts";
 import { categoria } from "./dados/categorias.ts";
-import { emUso, type Filtros, filtrando, kmNoFiltro, opcoes, passaSemCategoria, semFiltros, totais } from "./dados/filtros.ts";
+import { emUso, type Filtros, filtrando, kmNoFiltro, opcoes, passa, passaSemCategoria, SEM_ADMINISTRACAO, semFiltros, totais } from "./dados/filtros.ts";
 import { km, numero } from "./dados/formato.ts";
 import type { Trecho, Trechos } from "./dados/tipos.ts";
 import { montarBusca } from "./interface/busca.ts";
 import { mostrarFicha } from "./interface/ficha.ts";
 import { montarFiltros } from "./interface/filtros.ts";
-import { el, esc } from "./interface/html.ts";
+import { celular, el, esc } from "./interface/html.ts";
 import { montarLegenda } from "./interface/legenda.ts";
+import { montarLista } from "./interface/lista.ts";
 import { montarPainel } from "./interface/painel.ts";
 import { buscarFundo } from "./mapa/fundo.ts";
-import type { criarMapa } from "./mapa/mapa.ts";
+import { meio } from "./mapa/geometria.ts";
+import type { criarMapa, Posicao } from "./mapa/mapa.ts";
+import { escreverUrl, lerUrl } from "./url.ts";
 
 let controle: Awaited<ReturnType<typeof criarMapa>> | undefined;
 let trechos: Trechos["features"] = [];
-let filtros: Filtros = semFiltros();
 let indice: ReturnType<typeof criarIndice> | undefined;
 let cidades: ReturnType<typeof indiceCidades> = [];
 let campos: ReturnType<typeof montarFiltros> | undefined;
 
-const painel = montarPainel((focoDentro) => {
+/** Tudo o que está na tela e no endereço. */
+let { filtros, trecho: aberto, mapa: posicao } = lerUrl(location.search);
+
+const endereco = () => location.pathname + escreverUrl({ filtros, trecho: aberto, mapa: posicao });
+
+/** Filtros e fichas criam um passo no histórico; mover o mapa só atualiza o passo atual. */
+let semMapa = escreverUrl({ filtros, trecho: aberto, mapa: null });
+let agrupando = false;
+function gravar() {
+  if (agrupando) return;
+  const novo = escreverUrl({ filtros, trecho: aberto, mapa: null });
+  if (novo === semMapa) return history.replaceState(null, "", endereco());
+  semMapa = novo;
+  history.pushState(null, "", endereco());
+}
+/** Uma ação da pessoa vira no máximo um passo no histórico, mesmo que mude várias coisas. */
+function passo(acao: () => void) {
+  agrupando = true;
+  try {
+    acao();
+  } finally {
+    agrupando = false;
+  }
+  gravar();
+}
+let espera: ReturnType<typeof setTimeout> | undefined;
+function gravarPosicao(p: Posicao) {
+  posicao = p;
+  clearTimeout(espera);
+  espera = setTimeout(() => history.replaceState(null, "", endereco()), 250);
+}
+
+const painel = montarPainel((focoVoltou) => {
+  aberto = null;
   controle?.destacar(null);
-  if (focoDentro) controle?.mapa.getCanvas().focus({ preventScroll: true });
+  if (!focoVoltou) controle?.mapa.getCanvas().focus({ preventScroll: true });
+  gravar();
 });
 
 const legenda = montarLegenda(el("legenda"), (c) => {
   const categorias = new Set(filtros.categorias);
   if (!categorias.delete(c)) categorias.add(c);
   aplicar({ categorias }, false);
+  gravar();
+});
+
+const lista = montarLista((id) => {
+  painel.mostrarFichaDaLista(document.activeElement as HTMLElement);
+  abrirFicha(acharTrecho(id)!);
+  controle?.enquadrar([id], painel.cobre());
+  gravar();
 });
 
 const caixa = montarBusca({
   buscar: (t) => (indice ? buscar(t, [...indice, ...cidades]) : null),
   aoFocar: prepararCidades,
-  aoEscolher: irPara,
+  aoEscolher: (r) => passo(() => irPara(r)),
 });
 
 el("limpar").addEventListener("click", () => {
   aplicar(semFiltros(), false);
   controle?.voltarAoBrasil();
+  gravar();
   el("filtros").querySelector("select")?.focus({ preventScroll: true });
 });
 
-/** Muda os filtros e atualiza mapa, legenda e totais. */
+document.querySelector(".pular")!.addEventListener("click", (e) => {
+  e.preventDefault();
+  if (celular.matches) painel.mostrar("lista");
+  else painel.fecharFicha();
+  el("t-lista").focus();
+});
+
+// Voltar e avançar do navegador.
+addEventListener("popstate", () => {
+  clearTimeout(espera);
+  const e = lerUrl(location.search);
+  semMapa = escreverUrl({ ...e, mapa: null });
+  passo(() => {
+    painel.fecharFicha();
+    posicao = e.mapa;
+    aplicar(validos(e.filtros), false);
+    const p = e.trecho ? acharTrecho(e.trecho) : undefined;
+    if (p) mostrarTrecho(p);
+  });
+  if (posicao) controle?.irPara(posicao);
+  else controle?.voltarAoBrasil();
+});
+
+const acharTrecho = (id: string) => trechos.find((f) => f.properties.id === id)?.properties;
+
+/** Tira do link o que não existe mais no mapa. */
+function validos(f: Filtros): Filtros {
+  const o = opcoes(trechos.map((t) => t.properties));
+  return {
+    ...f,
+    rodovia: o.rodovias.includes(f.rodovia) ? f.rodovia : "",
+    administracao: o.administracoes.includes(f.administracao) || f.administracao === SEM_ADMINISTRACAO ? f.administracao : "",
+    // Um ano fora da lista vira o ano seguinte que existir.
+    prazo: f.prazo.startsWith("ate-") ? `ate-${o.anos.find((a) => a >= f.prazo.slice(4)) ?? o.anos.at(-1)}` : f.prazo,
+  };
+}
+
+/** Muda os filtros e atualiza mapa, legenda, lista e totais. */
 function aplicar(mudanca: Partial<Filtros>, enquadrar: boolean) {
   filtros = { ...filtros, ...mudanca };
   const semCategoria = trechos.map((f) => f.properties).filter((p) => passaSemCategoria(p, filtros));
-  const lista = semCategoria.filter((p) => filtros.categorias.has(p.categoria));
-  const ids = lista.map((p) => p.id);
+  const visiveis = semCategoria.filter((p) => filtros.categorias.has(p.categoria));
+  const ids = visiveis.map((p) => p.id);
 
   campos?.atualizar(filtros);
   legenda.atualizar(filtros.categorias, totais(semCategoria, filtros));
+  lista.atualizar(visiveis);
   const n = emUso(filtros);
   el("abrir-filtros").textContent = n ? `Filtros (${n})` : "Filtros";
   el("limpar").hidden = !filtrando(filtros);
-  el("resultado").innerHTML = lista.length
-    ? `<b>${numero(lista.length)}</b> ${lista.length === 1 ? "trecho" : "trechos"}, <b>${km(lista.reduce((s, p) => s + kmNoFiltro(p, filtros), 0))}</b>`
+  el("resultado").innerHTML = visiveis.length
+    ? `<b>${numero(visiveis.length)}</b> ${visiveis.length === 1 ? "trecho" : "trechos"}, <b>${km(visiveis.reduce((s, p) => s + kmNoFiltro(p, filtros), 0))}</b>`
     : filtros.categorias.size
       ? "Nenhum trecho com esses filtros."
       : "Todas as categorias estão desligadas na legenda.";
@@ -77,9 +160,9 @@ function irPara(r: Resultado) {
   }
   if (r.tipo === "trecho") {
     // Se o filtro atual esconde o que a pessoa buscou, o filtro sai.
-    const p = trechos.find((f) => f.properties.id === r.ids[0])!.properties;
-    if (!passaSemCategoria(p, filtros) || !filtros.categorias.has(p.categoria)) aplicar(semFiltros(), false);
-    escolher(p);
+    const p = acharTrecho(r.ids[0]!)!;
+    if (!passa(p, filtros)) aplicar(semFiltros(), false);
+    mostrarTrecho(p);
     return controle?.enquadrar(r.ids, painel.cobre());
   }
   const novo = r.tipo === "estado" ? { uf: r.uf } : { [r.tipo]: r.nome };
@@ -97,18 +180,55 @@ function prepararCidades() {
   );
 }
 
-function escolher(p: Trecho | null, ponto?: [number, number]) {
+/** Clique ou toque no mapa. */
+function escolher(p: Trecho | null, ponto: [number, number]) {
   if (!p) return painel.fecharFicha();
-  controle?.destacar(p.id);
+  mostrarTrecho(p);
+  controle?.revelar(ponto, painel.cobre());
+  gravar();
+}
+
+function mostrarTrecho(p: Trecho) {
   painel.mostrar("ficha");
-  const g = trechos.find((f) => f.properties.id === p.id)!.geometry;
-  const linha = g.type === "LineString" ? g.coordinates : g.coordinates[0]!;
+  abrirFicha(p);
+}
+
+function abrirFicha(p: Trecho) {
+  aberto = p.id;
+  controle?.destacar(p.id);
   mostrarFicha(el("v-ficha"), p, {
     enquadrar: () => controle?.enquadrar([p.id], painel.cobre()),
-    fechar: painel.fechar,
-    ponto: linha[linha.length >> 1] as [number, number],
+    voltar: painel.voltar,
+    compartilhar: () => compartilhar(p),
+    veioDaLista: painel.veioDaLista(),
+    ponto: meio(trechos.find((f) => f.properties.id === p.id)!),
   });
-  if (ponto) controle?.revelar(ponto, painel.cobre());
+}
+
+async function compartilhar(p: Trecho): Promise<string> {
+  // Só o trecho: os filtros de quem manda atrapalhariam quem recebe.
+  const url = new URL(escreverUrl({ filtros: semFiltros(), trecho: p.id, mapa: null }), location.href).href;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try {
+      await navigator.share({ title: `${p.titulo}: ${categoria(p.categoria).nome}`, url });
+      return "";
+    } catch (e) {
+      if ((e as Error).name === "AbortError") return ""; // a pessoa desistiu
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    return "Link copiado.";
+  } catch {
+    return `Copie o link: ${url}`;
+  }
+}
+
+function recado(texto: string) {
+  const r = el("recado");
+  r.hidden = false;
+  r.textContent = texto;
+  setTimeout(() => (r.hidden = true), 8000);
 }
 
 function dica(p: Trecho | null, x: number, y: number) {
@@ -142,18 +262,40 @@ async function iniciar() {
     trechos = dados.features;
     const propriedades = trechos.map((f) => f.properties);
     indice = criarIndice(propriedades);
-    campos ??= montarFiltros(el("filtros"), opcoes(propriedades), (f) => aplicar(f, true));
-    aplicar({}, false);
+    campos ??= montarFiltros(el("filtros"), opcoes(propriedades), (f) => {
+      aplicar(f, true);
+      gravar();
+    });
+    aplicar(validos(filtros), false);
+    let avisoDoLink = "";
+    const pedido = aberto ? acharTrecho(aberto) : undefined;
+    if (pedido) mostrarTrecho(pedido);
+    else if (aberto) {
+      aberto = null;
+      avisoDoLink = "O trecho deste link não está mais no mapa. Ele pode ter sido redesenhado; tente a busca.";
+    }
+    semMapa = escreverUrl({ filtros, trecho: aberto, mapa: null });
+    history.replaceState(null, "", endereco());
     caixa.refazer();
     try {
-      controle = await modulo.criarMapa({ alvo: el("mapa"), trechos: dados, fundo, aoEscolher: escolher, dica });
+      controle = await modulo.criarMapa({
+        alvo: el("mapa"), trechos: dados, fundo, posicao, aoMover: gravarPosicao,
+        aoEscolher: (p, ponto) => escolher(p, ponto), dica,
+      });
     } catch (e) {
       console.error(e);
-      return erro("Este navegador não conseguiu desenhar o mapa. Tente atualizar o navegador ou abrir em outro.");
+      return erro("Este navegador não conseguiu desenhar o mapa. A lista de trechos continua funcionando.");
     }
-    // Quem já filtrou enquanto o mapa carregava não perde a escolha.
-    if (filtrando(filtros)) aplicar({}, emUso(filtros) > 0);
+    // Vale o que veio no link e o que a pessoa já escolheu enquanto o mapa carregava.
+    const enquadrarFiltro = !posicao && !aberto && emUso(filtros) > 0;
+    if (filtrando(filtros)) aplicar({}, enquadrarFiltro);
+    if (aberto) {
+      controle.destacar(aberto);
+      if (!posicao) controle.enquadrar([aberto], painel.cobre());
+    }
     aviso.hidden = true;
+    if (!avisoDoLink && !lista.tamanho()) avisoDoLink = "Nenhum trecho com os filtros deste link.";
+    if (avisoDoLink) recado(avisoDoLink);
   } catch (e) {
     console.error(e);
     erro("Não foi possível carregar as rodovias. Confira sua conexão.", iniciar);

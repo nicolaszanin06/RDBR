@@ -2,12 +2,21 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { buscar, criarIndice, indiceCidades } from "../src/dados/busca.ts";
-import type { Trechos } from "../src/dados/tipos.ts";
+import type { Trecho } from "../src/dados/tipos.ts";
 
-const ler = (f: string) => JSON.parse(readFileSync(new URL(`../public/dados/${f}`, import.meta.url), "utf8"));
+const cidades = JSON.parse(readFileSync(new URL("../public/dados/cidades.json", import.meta.url), "utf8"));
+const t = (titulo: string, rodovias: string[], administracao: string | null, km: number) =>
+  ({ id: `${titulo}-${km}`, titulo, rodovias, administracao, km, ufs: { PR: km } }) as unknown as Trecho;
+// Exemplos próprios: os trechos do mapa mudam e o teste não pode depender deles.
 const indice = [
-  ...criarIndice((ler("trechos.geojson") as Trechos).features.map((f) => f.properties)),
-  ...indiceCidades(ler("cidades.json")),
+  ...criarIndice([
+    t("BR-116", ["BR-116"], "116 Sertões", 300),
+    t("BR-116", ["BR-116"], "Ecovias Araguaia", 100),
+    t("SP-116", ["SP-116"], null, 5),
+    t("Contorno de Curitiba", [], "Litoral Sul", 10),
+    t("Contorno de Curitiba", [], "Litoral Sul", 44),
+  ]),
+  ...indiceCidades(cidades),
 ];
 const primeiro = (t: string) => buscar(t, indice)[0];
 
@@ -20,7 +29,10 @@ test("jeitos de escrever a rodovia dão no mesmo", () => {
 
 test("acha administração, contorno, cidade e estado sem acento", () => {
   assert.deepEqual([primeiro("ecovias araguaia")!.tipo, primeiro("ecovias araguaia")!.nome], ["administracao", "Ecovias Araguaia"]);
-  assert.equal(primeiro("contorno curitiba")!.nome, "Contorno de Curitiba");
+  const contorno = primeiro("contorno curitiba")!;
+  assert.equal(contorno.nome, "Contorno de Curitiba");
+  // O maior pedaço vem na frente: é a ficha que a busca abre.
+  assert.deepEqual(contorno.tipo === "trecho" && contorno.ids, ["Contorno de Curitiba-44", "Contorno de Curitiba-10"]);
   const goiania = primeiro("goiania")!;
   assert.deepEqual([goiania.tipo, goiania.nome], ["cidade", "Goiânia"]);
   assert.equal(primeiro("goias")!.tipo, "estado");

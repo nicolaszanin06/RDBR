@@ -2,16 +2,19 @@ import { AttributionControl, Map as Mapa, Marker, NavigationControl, setWorkerUr
 import type { ExpressionSpecification, GeoJSONSource, PointLike, StyleSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
-import type { Feature, Position } from "geojson";
+import type { Feature } from "geojson";
 import { CONFIG } from "../config.ts";
 import { CATEGORIAS, categoria } from "../dados/categorias.ts";
 import type { Trecho, Trechos } from "../dados/tipos.ts";
 import { celular } from "../interface/html.ts";
+import type { Estado } from "../url.ts";
+import { linhas, meio } from "./geometria.ts";
 import { FUNDO_VAZIO, vigiarFundo } from "./fundo.ts";
 
 setWorkerUrl(workerUrl);
 
 const MAX_PONTOS = 40;
+const VOO_MS = 1500;
 
 type FeicaoTrecho = Trechos["features"][number];
 
@@ -20,11 +23,17 @@ const largura = (extra: number, peso = 1): ExpressionSpecification => [
   3, 1.6 * peso + extra * 0.4, 5, 2.4 * peso + extra * 0.5, 7, 3.4 * peso + extra, 10, 5 * peso + extra, 14, 8 * peso + extra,
 ];
 
+export type Posicao = NonNullable<Estado["mapa"]>;
+
 export interface Opcoes {
   alvo: HTMLElement;
   trechos: Trechos;
   fundo: StyleSpecification | null;
-  aoEscolher: (p: Trecho | null, ponto?: [number, number]) => void;
+  /** Posição que veio no link; nula mostra o Brasil. */
+  posicao: Posicao | null;
+  /** Avisa quando o mapa para de se mover. */
+  aoMover: (p: Posicao) => void;
+  aoEscolher: (p: Trecho | null, ponto: [number, number]) => void;
   dica: (p: Trecho | null, x: number, y: number) => void;
 }
 
@@ -33,8 +42,9 @@ export async function criarMapa(o: Opcoes) {
   const mapa = new Mapa({
     container: o.alvo,
     style: o.fundo ?? FUNDO_VAZIO,
-    bounds: CONFIG.brasil,
-    fitBoundsOptions: { padding: 16 },
+    ...(o.posicao
+      ? { center: [o.posicao.lon, o.posicao.lat] as [number, number], zoom: o.posicao.zoom }
+      : { bounds: CONFIG.brasil, fitBoundsOptions: { padding: 16 } }),
     minZoom: 2,
     maxZoom: 17,
     dragRotate: false,
@@ -177,6 +187,14 @@ export async function criarMapa(o: Opcoes) {
   });
 
   let cidade: Marker | undefined;
+  // Só movimentos de gente ou pedidos pelo site; o ajuste ao tamanho da tela não conta.
+  let larguraTela = o.alvo.clientWidth, alturaTela = o.alvo.clientHeight;
+  mapa.on("moveend", () => {
+    const mudouTela = o.alvo.clientWidth !== larguraTela || o.alvo.clientHeight !== alturaTela;
+    [larguraTela, alturaTela] = [o.alvo.clientWidth, o.alvo.clientHeight];
+    if (!mudouTela) o.aoMover(posicao());
+  });
+  const posicao = (): Posicao => ({ lat: mapa.getCenter().lat, lon: mapa.getCenter().lng, zoom: mapa.getZoom() });
 
   return {
     mapa,
@@ -184,7 +202,7 @@ export async function criarMapa(o: Opcoes) {
     filtrar(ids: string[] | null) {
       const numeros = ids?.map((id) => numeroDe.get(id)!);
       for (const [camada, base] of filtroDe) {
-        const f = !numeros ? base : numeros.length ? ["all", base, ["match", ["id"], numeros, true, false]] : ["==", 1, 0];
+        const f = !numeros ? base : numeros.length ? ["all", base, ["match", ["id"], numeros, true, false]] : ["all", base, false];
         mapa.setFilter(camada, f as ExpressionSpecification);
       }
       const poucos = ids && ids.length <= MAX_PONTOS ? ids : [];
@@ -208,10 +226,13 @@ export async function criarMapa(o: Opcoes) {
       alvo.className = "cidade";
       alvo.textContent = nome;
       cidade = new Marker({ element: alvo, anchor: "bottom" }).setLngLat(ponto).addTo(mapa);
-      mapa.flyTo({ center: ponto, zoom: 9.5 });
+      mapa.flyTo({ center: ponto, zoom: 9.5, duration: VOO_MS });
+    },
+    irPara(p: Posicao) {
+      mapa.jumpTo({ center: [p.lon, p.lat], zoom: p.zoom });
     },
     voltarAoBrasil() {
-      mapa.fitBounds(CONFIG.brasil, { padding: 16 });
+      mapa.fitBounds(CONFIG.brasil, { padding: 16, duration: VOO_MS });
     },
     destacar(id: string | null) {
       const f = id ? porId.get(id) : undefined;
@@ -225,7 +246,7 @@ export async function criarMapa(o: Opcoes) {
       let [o1, s, l, n] = [180, 90, -180, -90];
       for (const linha of ids.flatMap((id) => linhas(porId.get(id)!)))
         for (const [x, y] of linha as [number, number][]) [o1, s, l, n] = [Math.min(o1, x), Math.min(s, y), Math.max(l, x), Math.max(n, y)];
-      mapa.fitBounds([o1, s, l, n], { padding: { top: alto(), left: 40, right: 40, bottom: 40 + baixo }, maxZoom: 14 });
+      mapa.fitBounds([o1, s, l, n], { padding: { top: alto(), left: 40, right: 40, bottom: 40 + baixo }, maxZoom: 14, duration: VOO_MS });
     },
     /** Traz o ponto tocado para a parte do mapa que continua visível. */
     revelar(ponto: [number, number], baixo: number) {
@@ -238,12 +259,3 @@ export async function criarMapa(o: Opcoes) {
 
 /** No celular a busca cobre o alto do mapa. */
 const alto = () => (celular.matches ? 84 : 40);
-
-/** Ponto no meio do pedaço mais longo do trecho. */
-export function meio(f: FeicaoTrecho): [number, number] {
-  const l = linhas(f).reduce((a, b) => (b.length > a.length ? b : a));
-  return l[l.length >> 1] as [number, number];
-}
-
-export const linhas = (f: FeicaoTrecho): Position[][] =>
-  f.geometry.type === "LineString" ? [f.geometry.coordinates] : f.geometry.coordinates;
