@@ -3,6 +3,50 @@
   "data": "2026-12-24",
   "mudancas": [
    {
+    "tipo": "categoria",
+    "id": "br-381-f82837",
+    "titulo": "BR-381",
+    "administracao": "Nova 381",
+    "ufs": [
+     "MG"
+    ],
+    "km": 73.3,
+    "de": {
+     "categoria": "gatilho",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "categoria",
+    "id": "br-381-966af5",
+    "titulo": "BR-381",
+    "administracao": "Nova 381",
+    "ufs": [
+     "MG"
+    ],
+    "km": 8.9,
+    "de": {
+     "categoria": "gatilho",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
     "tipo": "entrou",
     "id": "br-316-748347",
     "titulo": "BR-316",

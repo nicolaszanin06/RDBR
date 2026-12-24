@@ -5,8 +5,8 @@
  "km_por_categoria": {
   "duplicada": 18321.9,
   "em_obras": 2605.1,
-  "prevista": 7432.2,
-  "gatilho": 4071.0,
+  "prevista": 7514.4,
+  "gatilho": 3988.8,
   "projetada": 6109.9
  },
  "km_por_uf": {
@@ -63,8 +63,8 @@
   "MG": {
    "duplicada": 1751.3,
    "em_obras": 125.7,
-   "prevista": 962.5,
-   "gatilho": 1545.4,
+   "prevista": 1044.7,
+   "gatilho": 1463.2,
    "projetada": 30.0
   },
   "MS": {
@@ -181,6 +181,7 @@
   "2044": 78.3,
   "2045": 62.3,
   "2046": 39.7,
+  "None": 82.2,
   "a_definir": 2395.8,
   "ano_concessao": 667.1,
   "sem_prazo_no_per": 9.0
