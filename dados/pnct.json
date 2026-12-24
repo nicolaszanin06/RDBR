@@ -1,0 +1,397 @@
+{
+ "consultado_em": "2026-12-24",
+ "postos": [
+  {
+   "br": "040",
+   "uf": "MG",
+   "km": 150.2,
+   "municipio": "João Pinheiro",
+   "ponto": [
+    -46.13595,
+    -17.791831
+   ],
+   "vmda": {
+    "ano": 2024,
+    "dias": 249,
+    "crescente": 1821,
+    "decrescente": 1810
+   },
+   "classes": {
+    "crescente": {
+     "leves": 8237,
+     "pesados5": 5047,
+     "pesados6": 2604
+    },
+    "decrescente": {
+     "leves": 8301,
+     "pesados5": 4145,
+     "pesados6": 3436
+    }
+   }
+  },
+  {
+   "br": "040",
+   "uf": "MG",
+   "km": 417.3,
+   "municipio": "Curvelo",
+   "ponto": [
+    -44.590417,
+    -19.157722
+   ],
+   "vmda": {
+    "ano": 2022,
+    "dias": 270,
+    "crescente": 1827,
+    "decrescente": 1917
+   },
+   "classes": {
+    "crescente": {
+     "leves": 10448,
+     "pesados5": 3971,
+     "pesados6": 1606
+    },
+    "decrescente": {
+     "leves": 11042,
+     "pesados5": 3766,
+     "pesados6": 2035
+    }
+   }
+  },
+  {
+   "br": "101",
+   "uf": "RJ",
+   "km": 29.5,
+   "municipio": "Campos dos Goytacazes",
+   "ponto": [
+    -41.339972,
+    -21.462511
+   ],
+   "vmda": {
+    "ano": 2025,
+    "dias": 247,
+    "crescente": 2930,
+    "decrescente": 2922
+   },
+   "classes": {
+    "crescente": {
+     "leves": 14048,
+     "pesados5": 8951,
+     "pesados6": 3052
+    },
+    "decrescente": {
+     "leves": 13611,
+     "pesados5": 8361,
+     "pesados6": 4072
+    }
+   }
+  },
+  {
+   "br": "116",
+   "uf": "BA",
+   "km": 147.7,
+   "municipio": "Canudos",
+   "ponto": [
+    -39.168531,
+    -9.90255
+   ],
+   "vmda": {
+    "ano": 2023,
+    "dias": 333,
+    "crescente": 750,
+    "decrescente": 626
+   },
+   "classes": {
+    "crescente": {
+     "leves": 2337,
+     "pesados5": 3008,
+     "pesados6": 2591
+    },
+    "decrescente": {
+     "leves": 2181,
+     "pesados5": 2610,
+     "pesados6": 1844
+    }
+   }
+  },
+  {
+   "br": "116",
+   "uf": "PE",
+   "km": 30.8,
+   "municipio": "Salgueiro",
+   "ponto": [
+    -39.12428611,
+    -8.111302778
+   ],
+   "vmda": {
+    "ano": 2024,
+    "dias": 283,
+    "crescente": 2288,
+    "decrescente": 2008
+   },
+   "classes": {
+    "crescente": {
+     "leves": 9948,
+     "pesados5": 8100,
+     "pesados6": 4002
+    },
+    "decrescente": {
+     "leves": 8778,
+     "pesados5": 7120,
+     "pesados6": 3490
+    }
+   }
+  },
+  {
+   "br": "153",
+   "uf": "MG",
+   "km": 185.04,
+   "municipio": "Frutal",
+   "ponto": [
+    -48.963603,
+    -19.845031
+   ],
+   "vmda": {
+    "ano": 2025,
+    "dias": 250,
+    "crescente": 2945,
+    "decrescente": 2630
+   },
+   "classes": {
+    "crescente": {
+     "leves": 9700,
+     "pesados5": 8613,
+     "pesados6": 7885
+    },
+    "decrescente": {
+     "leves": 8899,
+     "pesados5": 6829,
+     "pesados6": 7641
+    }
+   }
+  },
+  {
+   "br": "163",
+   "uf": "PA",
+   "km": 90.15,
+   "municipio": "Altamira",
+   "ponto": [
+    -54.96292222,
+    -8.841638889
+   ],
+   "vmda": {
+    "ano": 2023,
+    "dias": 325,
+    "crescente": 1323,
+    "decrescente": 1316
+   },
+   "classes": {
+    "crescente": {
+     "leves": 1759,
+     "pesados5": 1111,
+     "pesados6": 11189
+    },
+    "decrescente": {
+     "leves": 1948,
+     "pesados5": 3139,
+     "pesados6": 8851
+    }
+   }
+  },
+  {
+   "br": "262",
+   "uf": "MG",
+   "km": 573.9,
+   "municipio": "Córrego Danta",
+   "ponto": [
+    -46.039119,
+    -19.686619
+   ],
+   "vmda": {
+    "ano": 2024,
+    "dias": 256,
+    "crescente": 3308,
+    "decrescente": 3430
+   },
+   "classes": {
+    "crescente": {
+     "leves": 12085,
+     "pesados5": 10728,
+     "pesados6": 6119
+    },
+    "decrescente": {
+     "leves": 12486,
+     "pesados5": 9222,
+     "pesados6": 7965
+    }
+   }
+  },
+  {
+   "br": "262",
+   "uf": "MG",
+   "km": 627.55,
+   "municipio": "Ibiá",
+   "ponto": [
+    -46.461236,
+    -19.585102
+   ],
+   "vmda": {
+    "ano": 2025,
+    "dias": 275,
+    "crescente": 2518,
+    "decrescente": 2438
+   },
+   "classes": {
+    "crescente": {
+     "leves": 10900,
+     "pesados5": 7993,
+     "pesados6": 6050
+    },
+    "decrescente": {
+     "leves": 9994,
+     "pesados5": 6315,
+     "pesados6": 7775
+    }
+   }
+  },
+  {
+   "br": "262",
+   "uf": "MG",
+   "km": 742.3,
+   "municipio": "Perdizes",
+   "ponto": [
+    -47.400383,
+    -19.612236
+   ],
+   "vmda": {
+    "ano": 2025,
+    "dias": 274,
+    "crescente": 1904,
+    "decrescente": 1779
+   },
+   "classes": {
+    "crescente": {
+     "leves": 10163,
+     "pesados5": 4851,
+     "pesados6": 3761
+    },
+    "decrescente": {
+     "leves": 8976,
+     "pesados5": 4456,
+     "pesados6": 4125
+    }
+   }
+  },
+  {
+   "br": "364",
+   "uf": "GO",
+   "km": 60.84,
+   "municipio": "Cachoeira Alta",
+   "ponto": [
+    -50.952292,
+    -18.725514
+   ],
+   "vmda": {
+    "ano": 2024,
+    "dias": 309,
+    "crescente": 1323,
+    "decrescente": 1294
+   },
+   "classes": {
+    "crescente": {
+     "leves": 8257,
+     "pesados5": 3945,
+     "pesados6": 1842
+    },
+    "decrescente": {
+     "leves": 7969,
+     "pesados5": 2768,
+     "pesados6": 2853
+    }
+   }
+  },
+  {
+   "br": "364",
+   "uf": "MT",
+   "km": 184.6,
+   "municipio": "Pedra Preta",
+   "ponto": [
+    -54.51460833,
+    -16.58908333
+   ],
+   "vmda": {
+    "ano": 2023,
+    "dias": 352,
+    "crescente": 2477,
+    "decrescente": 2866
+   },
+   "classes": {
+    "crescente": {
+     "leves": 19989,
+     "pesados5": 5850,
+     "pesados6": 2919
+    },
+    "decrescente": {
+     "leves": 17770,
+     "pesados5": 7574,
+     "pesados6": 7928
+    }
+   }
+  },
+  {
+   "br": "364",
+   "uf": "RO",
+   "km": 210.5,
+   "municipio": "Pimenta Bueno",
+   "ponto": [
+    -61.2492794,
+    -11.5919295
+   ],
+   "vmda": {
+    "ano": 2024,
+    "dias": 273,
+    "crescente": 2418,
+    "decrescente": 2298
+   },
+   "classes": {
+    "crescente": {
+     "leves": 12565,
+     "pesados5": 6071,
+     "pesados6": 4988
+    },
+    "decrescente": {
+     "leves": 11893,
+     "pesados5": 4113,
+     "pesados6": 6579
+    }
+   }
+  },
+  {
+   "br": "452",
+   "uf": "GO",
+   "km": 50.65,
+   "municipio": "Rio Verde",
+   "ponto": [
+    -50.4715281,
+    -17.9686661
+   ],
+   "vmda": {
+    "ano": 2025,
+    "dias": 278,
+    "crescente": 1703,
+    "decrescente": 1769
+   },
+   "classes": {
+    "crescente": {
+     "leves": 6621,
+     "pesados5": 2765,
+     "pesados6": 7400
+    },
+    "decrescente": {
+     "leves": 7313,
+     "pesados5": 4261,
+     "pesados6": 5800
+    }
+   }
+  }
+ ]
+}

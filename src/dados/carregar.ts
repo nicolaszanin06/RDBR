@@ -1,5 +1,6 @@
 import type { Cidade } from "./busca.ts";
 import type { Trechos } from "./tipos.ts";
+import type { Contagem, Trafego } from "./trafego.ts";
 
 export async function carregarTrechos(): Promise<Trechos> {
   const r = await fetch("./dados/trechos.geojson");
@@ -13,6 +14,16 @@ export async function carregarCidades(): Promise<Cidade[]> {
   const r = await fetch("./dados/cidades.json");
   if (!r.ok) throw new Error(`cidades.json respondeu ${r.status}`);
   return (await r.json()) as Cidade[];
+}
+
+let trafego: Promise<Trafego | null> | undefined;
+
+/** Contagens de um trecho por gatilho, ou nulo se o arquivo não abriu. Só é buscado quando a primeira ficha dessas abre. */
+export async function contagensDoTrecho(id: string): Promise<Contagem[] | null> {
+  trafego ??= fetch("./dados/trafego.json").then((r) => (r.ok ? (r.json() as Promise<Trafego>) : null)).catch(() => null);
+  const t = await trafego;
+  if (!t) trafego = undefined;
+  return t && (t.trechos[id] ?? []);
 }
 
 /** Id atual de um trecho que mudou de link. Só é buscado quando o id do link não existe mais. */

@@ -1,7 +1,9 @@
 import { categoria } from "../dados/categorias.ts";
 import { dia, numero, textoGatilho, textoPrazo, UFS } from "../dados/formato.ts";
 import { ehConcessionaria, noEstado, paginaDaConcessionaria, paginaDaRodovia, paginaDoEstado } from "../dados/rodovia.ts";
+import { contagensDoTrecho } from "../dados/carregar.ts";
 import type { Trecho } from "../dados/tipos.ts";
+import { AVISO_TRAFEGO, textoContagem, textoPorcentagem, textoPosto } from "../dados/trafego.ts";
 import { amostra } from "./amostra.ts";
 import { esc } from "./html.ts";
 
@@ -45,6 +47,7 @@ export function mostrarFicha(raiz: HTMLElement, p: Trecho, acoes: AcoesFicha) {
     <p class="etiqueta">${amostra(c)}${c.nome}</p>
     ${prazo ? quadro("Prazo para duplicar", prazo.valor, prazo.avisos) : ""}
     ${p.categoria === "gatilho" ? quadro("Só duplica se o tráfego atingir", textoGatilho(p.gatilho_vdmaeq), []) : ""}
+    ${p.categoria === "gatilho" ? '<div class="trafego"></div>' : ""}
     <dl>${linhas.map(([t, d]) => `<dt>${t}</dt><dd>${esc(d)}</dd>`).join("")}</dl>
     ${p.notas.length ? `<h3>Notas</h3>${p.notas.map((n) => `<p>${esc(n)}</p>`).join("")}` : ""}
     <div class="acoes">
@@ -66,4 +69,14 @@ export function mostrarFicha(raiz: HTMLElement, p: Trecho, acoes: AcoesFicha) {
   });
   raiz.querySelector("[data-acao=enquadrar]")!.addEventListener("click", acoes.enquadrar);
   raiz.querySelector("h2")!.focus({ preventScroll: true });
+  const trafego = raiz.querySelector(".trafego");
+  // Se outra ficha abrir antes da resposta, este elemento já saiu da tela e não há o que desfazer.
+  if (trafego) void contagensDoTrecho(p.id).then((l) => {
+    if (!l) return;
+    trafego.innerHTML = `<h3>Tráfego medido neste trecho</h3>${
+      l.length
+        ? `${l.map((c) => `<p><b>${esc(textoPosto(c))}: ${textoPorcentagem(c)}</b><br />${esc(textoContagem(c))}</p>`).join("")}<p class="suave">${AVISO_TRAFEGO} <a href="./perto-do-gatilho.html">Como a conta é feita</a>.</p>`
+        : '<p>O DNIT não tem contagem recente neste trecho. <a href="./perto-do-gatilho.html">Veja os trechos que têm</a>.</p>'
+    }`;
+  });
 }

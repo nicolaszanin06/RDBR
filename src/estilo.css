@@ -160,6 +160,9 @@ main:not(.texto) { flex: 1; min-height: 0; display: grid; grid-template-columns:
 .anos .trechos { margin: 0 0 18px; }
 .barra-ano { display: flex; height: 14px; }
 .barra-ano i { min-width: 2px; }
+.barra-gatilho { border: 1px solid #8f8000; background: var(--papel); }
+.barra-gatilho i { background: #c9b800; }
+.barra-gatilho .ate { background: #ffea00; }
 
 @media (max-width: 800px) {
   .topo { padding: 0 14px; }

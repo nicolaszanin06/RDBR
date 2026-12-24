@@ -1,0 +1,11 @@
+{
+ "br-262-mg-573.9": {"gatilho": [31800], "per": "Way-262, volume II, tabela 25, TH72, km 564,5 a 577,0"},
+ "br-262-mg-627.55": {"gatilho": [28100], "per": "Way-262, volume II, tabela 25, TH74, km 588,0 a 628,1"},
+ "br-262-mg-742.3": {"gatilho": [29000], "per": "Way-262, volume II, tabela 25, TH79, km 726,9 a 745,8"},
+ "br-153-mg-185.04": {"gatilho": [10100], "per": "Way-153, volume II, tabela 43, TH53, km 172,4 a 197,5"},
+ "br-040-mg-150.2": {"gatilho": [12000], "per": "Via Cristais, volume II, tabela 39, TH28, km 145,2 a 160,2"},
+ "br-040-mg-417.3": {"gatilho": [11000], "per": "Via Cristais, volume II, tabela 39, TH38, km 413,8 a 423,14"},
+ "br-364-go-60.84": {"gatilho": [9700], "per": "Ecovias Cerrado, tabela 4 e apêndice B, trecho homogêneo 4, km 16,0 a 64,7"},
+ "br-116-pe-30.8": {"gatilho": [5672, 5685], "per": "116 Sertões, volume II, tabela 38, TH_02-sub02, km 27,8 a 39,9 (crescente e decrescente)"},
+ "br-116-ba-147.7": {"gatilho": [4538, 4540], "per": "116 Sertões, volume II, tabela 38, TH_11-sub01, km 74,5 a 152,8 (crescente e decrescente)"}
+}

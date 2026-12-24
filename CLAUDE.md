@@ -13,6 +13,9 @@ dados/mapa.kmz → scripts/converter.py → public/dados/trechos.geojson + resum
 - `dados/novidades.json` é o histórico de mudanças entre mapas. O conversor acrescenta; não apague nem refaça.
 - Nunca invente prazo, extensão, concessionária ou fonte. Se o campo está vazio, o site diz "não informado".
 - Comandos: `python3 scripts/converter.py` e `python3 -m unittest discover testes`.
+- `python3 scripts/trafego.py` baixa a contagem de tráfego do DNIT (PNCT) para `dados/pnct.json`. É a única fonte fora do My Maps e só serve para comparar com o gatilho. Rode uma ou duas vezes por ano ou quando entrar trecho por gatilho novo.
+- `python3 scripts/planilha_vmda.py "VMDa 2025.xlsx" 2025` lê a planilha anual do DNIT, baixada à mão, e completa os trechos por gatilho sem posto (`dados/pnct-planilha.json`). Só entram as linhas "Referencial"; as outras são modelo e chegam a ser o triplo do medido.
+- `dados/gatilhos-nos-postos.json` é preenchido à mão, com o gatilho do PER no quilômetro de cada posto e a tabela de onde saiu.
 - O conversor sai com código 1 em ERRO (nome quebrado, linha repetida, fora do Brasil). AVISO não bloqueia.
 
 ## Categorias
@@ -43,6 +46,8 @@ As cores são as do mapa original e o público já as conhece. O amarelo some em
 - `prazo_vencido` não significa obra parada. Diga só "prazo do PER vencido".
 - `adiamento_em_analise`: o prazo mostrado continua valendo até a ANTT decidir.
 - Extensões são aproximadas e medidas no traçado. Mostre sem casas decimais nos totais.
+
+- Tráfego perto do gatilho é estimativa deste site, sempre em faixa ou com "cerca de", e com o aviso de que não é a medição oficial. Nunca diga que o gatilho foi atingido.
 
 ## Critérios do mapa (decididos pelo Nicolas)
 - Diferença de prazo em pedaço menor que 1,5 km não vira linha separada.

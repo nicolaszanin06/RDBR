@@ -10,6 +10,7 @@ import {
   ehConcessionaria, kmPorCategoria, linhaDoTempo, noEstado, paginaDaConcessionaria, paginaDaRodovia, paginaDoEstado, resumoDaRodovia, trechosNoEstado,
 } from "../src/dados/rodovia.ts";
 import type { Trecho, Trechos } from "../src/dados/tipos.ts";
+import { AVISO_TRAFEGO, textoContagem, textoPorcentagem, textoPosto, type Trafego } from "../src/dados/trafego.ts";
 import { amostra } from "../src/interface/amostra.ts";
 import { esc } from "../src/interface/html.ts";
 import { CONTAGEM } from "./contagem.ts";
@@ -290,8 +291,40 @@ gravar({
       <h2>O que ficou de fora</h2>
       <p>Dos ${km(soma(obrigadas))} em obra ou previstos, ${km(soma(semData))} não têm data no mapa:</p>
       <ul>${motivos.filter(([, l]) => l.length).map(([m, l]) => `<li>${m}: ${km(soma(l))}</li>`).join("")}</ul>
-      <p>Também não entram os trechos que só serão duplicados se o tráfego atingir o nível do contrato (${km(soma(trechos.filter((p) => p.categoria === "gatilho")))}) nem os que ainda estão em estudo (${km(soma(trechos.filter((p) => p.categoria === "projetada")))}).</p>
+      <p>Também não entram os trechos que só serão duplicados se o tráfego atingir o nível do contrato (${km(soma(trechos.filter((p) => p.categoria === "gatilho")))}, <a href="./perto-do-gatilho.html">veja quais estão mais perto</a>) nem os que ainda estão em estudo (${km(soma(trechos.filter((p) => p.categoria === "projetada")))}).</p>
       <p>As concessões estaduais ainda estão em conferência, então os totais de cada ano podem mudar.</p>`,
+});
+
+// Trechos por gatilho ao lado da contagem de tráfego do DNIT.
+const trafego = json("public/dados/trafego.json") as Trafego;
+const porGatilho = daCategoria(trechos, "gatilho");
+const contados = porGatilho.filter((p) => trafego.trechos[p.id]), semPosto = porGatilho.filter((p) => !trafego.trechos[p.id]);
+const contagens = contados.flatMap((p) => trafego.trechos[p.id]!.map((c) => ({ p, c }))).sort((a, b) => (b.c.porcentagem?.[1] ?? 0) - (a.c.porcentagem?.[1] ?? 0));
+const barraGatilho = ([de, ate]: [number, number]) => `<span class="barra-ano barra-gatilho" aria-hidden="true"><i style="width:${Math.min(de, 100)}%"></i><i class="ate" style="width:${Math.max(0, Math.min(ate, 100) - de)}%"></i></span>`;
+gravar({
+  caminho: "perto-do-gatilho.html",
+  titulo: "Quais trechos estão mais perto do gatilho",
+  descricao: "O tráfego medido pelo DNIT ao lado do volume que obriga a duplicar, nos trechos previstos por gatilho.",
+  corpo: `      <h1>Quais trechos estão mais perto do gatilho</h1>
+      <p>Nos trechos por gatilho, a concessionária só precisa duplicar quando o tráfego atinge o volume do contrato. Aqui, esse volume aparece ao lado da contagem do DNIT.</p>
+      <p><strong>${AVISO_TRAFEGO}</strong></p>
+      <ol class="ranking">${contagens.map(({ p, c }) => `<li><a href="./?trecho=${esc(encodeURIComponent(p.id))}">${esc(c.rodovia)}, ${esc(textoPosto(c))}</a><span class="km">${c.porcentagem ? textoPorcentagem(c).replace(" do gatilho", "") : textoPorcentagem(c)}</span>${c.porcentagem ? barraGatilho(c.porcentagem) : ""}<span class="linha">${esc(textoContagem(c))}</span><span class="suave linha">${esc(p.administracao ?? "Administração não informada")}, trecho de ${km(p.km)}</span></li>`).join("\n")}</ol>
+      <p class="suave">A parte cheia da barra é a estimativa mais baixa; a clara vai até a mais alta. A barra inteira é o gatilho.</p>
+
+      <h2>Como a conta é feita</h2>
+      <ul>
+        <li>O gatilho conta veículos equivalentes, em que caminhão vale mais que carro. O DNIT conta veículos comuns, então é preciso converter.</li>
+        <li>Os pesos são os do PER: carro vale 1; caminhão e ônibus de 2 ou 3 eixos, 1,5; de 4 a 6 eixos, 2; com 7 eixos ou mais, 2,5. São iguais nos seis contratos em que conferimos: Way-262, Way-153, Way-364, Via Cristais, 116 Sertões e Ecovias Cerrado. Nos outros, supomos que sejam os mesmos.</li>
+        <li>Onde há posto de contagem, usamos o ano mais recente com pelo menos 240 dias contados. Os postos separam só leves, pesados até 5 eixos e pesados com 6 ou mais, por isso o resultado é uma faixa.</li>
+        <li>Onde não há, usamos a planilha de tráfego de 2025 do DNIT, só nos pontos que ela marca como de contagem. Ela separa os caminhões por eixo, então o resultado é um valor aproximado, mas não informa quantos dias foram contados.</li>
+        <li>O gatilho muda ao longo da rodovia. Usamos o do quilômetro da contagem quando ele foi conferido no PER; senão, o do trecho todo.</li>
+        <li>A contagem mostra o movimento naquele ponto. Em outra parte do mesmo trecho, ele pode ser bem diferente.</li>
+      </ul>
+      <p class="suave">${PER}</p>
+
+      <h2>Trechos sem contagem</h2>
+      <p>Dos ${km(soma(porGatilho))} por gatilho, ${km(soma(semPosto))} não têm contagem recente do DNIT, que só conta em rodovias federais. São trechos, ou partes, de: ${esc(new Intl.ListFormat("pt-BR").format([...new Set(semPosto.map((p) => `${p.titulo} (${p.administracao ?? "administração não informada"})`))].sort(colacao.compare)))}.</p>
+      <p class="suave">Fonte: Plano Nacional de Contagem de Tráfego (PNCT), do DNIT. Postos consultados em ${dia(trafego.consultado_em)}; planilha do VMDa de 2025.</p>`,
 });
 
 // Novidades: o que o conversor anotou em dados/novidades.json.

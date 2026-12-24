@@ -2,7 +2,7 @@
 """Converte o KMZ exportado do My Maps nos dados do site.
 
 Uso:  python3 scripts/converter.py [dados/mapa.kmz]
-Gera: public/dados/trechos.geojson, resumo.json e links.json; atualiza dados/links-antigos.json e dados/novidades.json
+Gera: public/dados/trechos.geojson, resumo.json, links.json e trafego.json; atualiza dados/links-antigos.json e dados/novidades.json
 Só usa a biblioteca padrão. Sai com código 1 se houver ERRO; AVISO não bloqueia.
 """
 import collections, datetime, hashlib, json, math, re, sys, unicodedata, zipfile
@@ -11,6 +11,7 @@ from pathlib import Path
 
 import links
 import novidades
+import trafego
 
 RAIZ = Path(__file__).resolve().parent.parent
 NS = "{http://www.opengis.net/kml/2.2}"
@@ -240,6 +241,7 @@ def main():
     diario.write_text(json.dumps(historico, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
     (out / "links.json").write_text(json.dumps(links.resolver(memoria, feats), indent=0), "utf-8", newline="\n")
     (out / "trechos.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":")), "utf-8", newline="\n")
+    trafego.grava(feats)
     (out / "resumo.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf-8", newline="\n")
 
 

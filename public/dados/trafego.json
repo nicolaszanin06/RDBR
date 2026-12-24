@@ -1,0 +1,620 @@
+{
+ "consultado_em": "2026-12-24",
+ "trechos": {
+  "br-040-248f34": [
+   {
+    "municipio": "João Pinheiro",
+    "uf": "MG",
+    "rodovia": "BR-040",
+    "km": 150.2,
+    "km_fim": null,
+    "ano": 2024,
+    "dias": 249,
+    "medido": 3631,
+    "estimativa": [
+     4800,
+     5700
+    ],
+    "gatilho": [
+     12000,
+     12000
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     40,
+     48
+    ]
+   }
+  ],
+  "br-040-b49bce": [
+   {
+    "municipio": "Curvelo",
+    "uf": "MG",
+    "rodovia": "BR-040",
+    "km": 417.3,
+    "km_fim": null,
+    "ano": 2022,
+    "dias": 270,
+    "medido": 3744,
+    "estimativa": [
+     4600,
+     5200
+    ],
+    "gatilho": [
+     11000,
+     11000
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     42,
+     48
+    ]
+   }
+  ],
+  "br-101-205880": [
+   {
+    "municipio": "Campos dos Goytacazes",
+    "uf": "RJ",
+    "rodovia": "BR-101",
+    "km": 29.5,
+    "km_fim": null,
+    "ano": 2025,
+    "dias": 247,
+    "medido": 5852,
+    "estimativa": [
+     7600,
+     9000
+    ],
+    "gatilho": [
+     22000,
+     22000
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     35,
+     41
+    ]
+   }
+  ],
+  "br-101-2db010": [
+   {
+    "municipio": null,
+    "uf": "RJ",
+    "rodovia": "BR-101",
+    "km": 33.8,
+    "km_fim": 46.9,
+    "ano": 2025,
+    "dias": null,
+    "medido": 6875,
+    "estimativa": [
+     9600,
+     9600
+    ],
+    "gatilho": [
+     22000,
+     22000
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     44,
+     44
+    ]
+   }
+  ],
+  "br-116-4753f3": [
+   {
+    "municipio": "Canudos",
+    "uf": "BA",
+    "rodovia": "BR-116",
+    "km": 147.7,
+    "km_fim": null,
+    "ano": 2023,
+    "dias": 333,
+    "medido": 750,
+    "estimativa": [
+     1100,
+     1400
+    ],
+    "gatilho": [
+     4538,
+     4540
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": true,
+    "equivalente": true,
+    "porcentagem": [
+     25,
+     31
+    ]
+   }
+  ],
+  "br-116-84bc1c": [
+   {
+    "municipio": null,
+    "uf": "BA",
+    "rodovia": "BR-116",
+    "km": 879.2,
+    "km_fim": 919.5,
+    "ano": 2025,
+    "dias": null,
+    "medido": 7750,
+    "estimativa": [
+     12700,
+     12700
+    ],
+    "gatilho": [
+     20700,
+     27900
+    ],
+    "gatilho_no_posto": false,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     45,
+     61
+    ]
+   }
+  ],
+  "br-116-8ef928": [
+   {
+    "municipio": null,
+    "uf": "BA",
+    "rodovia": "BR-116",
+    "km": 765.2,
+    "km_fim": 785.3,
+    "ano": 2025,
+    "dias": null,
+    "medido": 8564,
+    "estimativa": [
+     13200,
+     13200
+    ],
+    "gatilho": [
+     16200,
+     24100
+    ],
+    "gatilho_no_posto": false,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     55,
+     81
+    ]
+   }
+  ],
+  "br-116-ccd50e": [
+   {
+    "municipio": "Salgueiro",
+    "uf": "PE",
+    "rodovia": "BR-116",
+    "km": 30.8,
+    "km_fim": null,
+    "ano": 2024,
+    "dias": 283,
+    "medido": 2288,
+    "estimativa": [
+     3100,
+     3800
+    ],
+    "gatilho": [
+     5672,
+     5685
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": true,
+    "equivalente": true,
+    "porcentagem": [
+     55,
+     66
+    ]
+   }
+  ],
+  "br-153-e6b8da": [
+   {
+    "municipio": null,
+    "uf": "MG",
+    "rodovia": "BR-153",
+    "km": 108.1,
+    "km_fim": 129.9,
+    "ano": 2025,
+    "dias": null,
+    "medido": 6088,
+    "estimativa": [
+     10300,
+     10300
+    ],
+    "gatilho": [
+     12300,
+     12300
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     84,
+     84
+    ]
+   }
+  ],
+  "br-153-f47e2e": [
+   {
+    "municipio": "Frutal",
+    "uf": "MG",
+    "rodovia": "BR-153",
+    "km": 185.04,
+    "km_fim": null,
+    "ano": 2025,
+    "dias": 250,
+    "medido": 5575,
+    "estimativa": [
+     8200,
+     9900
+    ],
+    "gatilho": [
+     10100,
+     10100
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     81,
+     98
+    ]
+   }
+  ],
+  "br-153-fe3f32": [
+   {
+    "municipio": null,
+    "uf": "MG",
+    "rodovia": "BR-153",
+    "km": 224.1,
+    "km_fim": 246.5,
+    "ano": 2025,
+    "dias": null,
+    "medido": 4803,
+    "estimativa": [
+     6600,
+     6600
+    ],
+    "gatilho": [
+     10100,
+     10100
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     66,
+     66
+    ]
+   }
+  ],
+  "br-163-692a4f": [
+   {
+    "municipio": "Altamira",
+    "uf": "PA",
+    "rodovia": "BR-163",
+    "km": 90.15,
+    "km_fim": null,
+    "ano": 2023,
+    "dias": 325,
+    "medido": 2639,
+    "estimativa": [
+     4700,
+     5900
+    ],
+    "gatilho": [
+     17000,
+     17500
+    ],
+    "gatilho_no_posto": false,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     27,
+     35
+    ]
+   }
+  ],
+  "br-230-8b6c6f": [
+   {
+    "municipio": null,
+    "uf": "PA",
+    "rodovia": "BR-230",
+    "km": 1111.5,
+    "km_fim": 1144.5,
+    "ano": 2025,
+    "dias": null,
+    "medido": 1906,
+    "estimativa": [
+     2400,
+     2400
+    ],
+    "gatilho": [
+     17500,
+     17500
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     14,
+     14
+    ]
+   }
+  ],
+  "br-262-72ee7f": [
+   {
+    "municipio": null,
+    "uf": "MS",
+    "rodovia": "BR-262",
+    "km": 17.7,
+    "km_fim": 49.3,
+    "ano": 2025,
+    "dias": null,
+    "medido": 3381,
+    "estimativa": [
+     4500,
+     4500
+    ],
+    "gatilho": [
+     5000,
+     5000
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     91,
+     91
+    ]
+   }
+  ],
+  "br-262-72ff3a": [
+   {
+    "municipio": "Córrego Danta",
+    "uf": "MG",
+    "rodovia": "BR-262",
+    "km": 573.9,
+    "km_fim": null,
+    "ano": 2024,
+    "dias": 256,
+    "medido": 6738,
+    "estimativa": [
+     9500,
+     11500
+    ],
+    "gatilho": [
+     31800,
+     31800
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     30,
+     36
+    ]
+   },
+   {
+    "municipio": "Ibiá",
+    "uf": "MG",
+    "rodovia": "BR-262",
+    "km": 627.55,
+    "km_fim": null,
+    "ano": 2025,
+    "dias": 275,
+    "medido": 4956,
+    "estimativa": [
+     7100,
+     8500
+    ],
+    "gatilho": [
+     28100,
+     28100
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     25,
+     30
+    ]
+   },
+   {
+    "municipio": "Perdizes",
+    "uf": "MG",
+    "rodovia": "BR-262",
+    "km": 742.3,
+    "km_fim": null,
+    "ano": 2025,
+    "dias": 274,
+    "medido": 3683,
+    "estimativa": [
+     5000,
+     5800
+    ],
+    "gatilho": [
+     29000,
+     29000
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     17,
+     20
+    ]
+   }
+  ],
+  "br-364-234e90": [
+   {
+    "municipio": "Pedra Preta",
+    "uf": "MT",
+    "rodovia": "BR-364",
+    "km": 184.6,
+    "km_fim": null,
+    "ano": 2023,
+    "dias": 352,
+    "medido": 5343,
+    "estimativa": [
+     6900,
+     7900
+    ],
+    "gatilho": [
+     18000,
+     18000
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     38,
+     44
+    ]
+   }
+  ],
+  "br-364-32c7ce": [
+   {
+    "municipio": "Pimenta Bueno",
+    "uf": "RO",
+    "rodovia": "BR-364",
+    "km": 210.5,
+    "km_fim": null,
+    "ano": 2024,
+    "dias": 273,
+    "medido": 4716,
+    "estimativa": [
+     6400,
+     7500
+    ],
+    "gatilho": [
+     18000,
+     18000
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     36,
+     42
+    ]
+   }
+  ],
+  "br-364-e8a5eb": [
+   {
+    "municipio": "Cachoeira Alta",
+    "uf": "GO",
+    "rodovia": "BR-364",
+    "km": 60.84,
+    "km_fim": null,
+    "ano": 2024,
+    "dias": 309,
+    "medido": 2617,
+    "estimativa": [
+     3400,
+     3900
+    ],
+    "gatilho": [
+     9700,
+     9700
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     35,
+     40
+    ]
+   }
+  ],
+  "br-365-adc8c1": [
+   {
+    "municipio": null,
+    "uf": "MG",
+    "rodovia": "BR-365",
+    "km": 758.8,
+    "km_fim": 789.0,
+    "ano": 2025,
+    "dias": null,
+    "medido": 3478,
+    "estimativa": [
+     4200,
+     4200
+    ],
+    "gatilho": [
+     9355,
+     9970
+    ],
+    "gatilho_no_posto": false,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     42,
+     45
+    ]
+   },
+   {
+    "municipio": null,
+    "uf": "MG",
+    "rodovia": "BR-365",
+    "km": 821.3,
+    "km_fim": 858.7,
+    "ano": 2025,
+    "dias": null,
+    "medido": 2424,
+    "estimativa": [
+     3200,
+     3200
+    ],
+    "gatilho": [
+     9355,
+     9970
+    ],
+    "gatilho_no_posto": false,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     32,
+     35
+    ]
+   }
+  ],
+  "br-452-a9dc19": [
+   {
+    "municipio": "Rio Verde",
+    "uf": "GO",
+    "rodovia": "BR-452",
+    "km": 50.65,
+    "km_fim": null,
+    "ano": 2025,
+    "dias": 278,
+    "medido": 3472,
+    "estimativa": [
+     5200,
+     6200
+    ],
+    "gatilho": [
+     18000,
+     18000
+    ],
+    "gatilho_no_posto": true,
+    "por_sentido": false,
+    "equivalente": true,
+    "porcentagem": [
+     29,
+     34
+    ]
+   }
+  ]
+ }
+}
