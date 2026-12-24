@@ -1,6 +1,9 @@
 {
 "ap-36fcfd": {"titulo": "AP", "rodovias": [], "ponto": [-51.09838, 0.05331]},
 "ap-d7a9e9": {"titulo": "AP", "rodovias": [], "ponto": [-51.11281, 0.03052]},
+"br-040-050-e33889": {"titulo": "BR-040/050", "rodovias": ["BR-040", "BR-050"], "ponto": [-47.92813, -16.18802]},
+"br-060-153-4b79a8": {"titulo": "BR-060/153", "rodovias": ["BR-060", "BR-153"], "ponto": [-48.77113, -16.27189]},
+"br-070-ae66ff": {"titulo": "BR-070", "rodovias": ["BR-070"], "ponto": [-48.23372, -15.78233]},
 "es-7c56f7": {"titulo": "ES", "rodovias": [], "ponto": [-40.52183, -20.63077]},
 "go-89a202": {"titulo": "GO", "rodovias": [], "ponto": [-51.03193, -17.77016]},
 "ponte-do-futuro-d9b445": {"titulo": "Ponte do Futuro", "rodovias": [], "ponto": [-34.86021, -7.04722]},

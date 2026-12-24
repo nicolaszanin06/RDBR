@@ -1,9 +1,9 @@
 {
  "gerado_em": "2026-12-24",
  "mapa_exportado_em": "2026-12-24",
- "trechos": 1263,
+ "trechos": 1266,
  "km_por_categoria": {
-  "duplicada": 18321.9,
+  "duplicada": 18321.8,
   "em_obras": 2605.1,
   "prevista": 7514.4,
   "gatilho": 3988.8,
@@ -38,7 +38,7 @@
    "projetada": 591.6
   },
   "DF": {
-   "duplicada": 349.0,
+   "duplicada": 348.6,
    "em_obras": 24.6
   },
   "ES": {
@@ -48,7 +48,7 @@
    "projetada": 75.4
   },
   "GO": {
-   "duplicada": 1527.3,
+   "duplicada": 1527.6,
    "em_obras": 114.0,
    "prevista": 607.9,
    "gatilho": 532.0,
