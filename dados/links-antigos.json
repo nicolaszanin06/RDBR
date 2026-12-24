@@ -3,6 +3,7 @@
 "ap-d7a9e9": {"titulo": "AP", "rodovias": [], "ponto": [-51.11281, 0.03052]},
 "es-7c56f7": {"titulo": "ES", "rodovias": [], "ponto": [-40.52183, -20.63077]},
 "go-89a202": {"titulo": "GO", "rodovias": [], "ponto": [-51.03193, -17.77016]},
+"ponte-do-futuro-d9b445": {"titulo": "Ponte do Futuro", "rodovias": [], "ponto": [-34.86021, -7.04722]},
 "sp-055-9e089b": {"titulo": "SP-055", "rodovias": ["SP-055"], "ponto": [-46.20109, -23.88526]},
 "sp-333-601b64": {"titulo": "SP-333", "rodovias": ["SP-333"], "ponto": [-48.69084, -21.52379]},
 "sp-351-efc6b0": {"titulo": "SP-351", "rodovias": ["SP-351"], "ponto": [-48.53676, -21.00924]},

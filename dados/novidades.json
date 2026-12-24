@@ -1,5 +1,42 @@
 [
  {
+  "data": "2026-12-24",
+  "mudancas": [
+   {
+    "tipo": "entrou",
+    "id": "br-316-748347",
+    "titulo": "BR-316",
+    "administracao": "DNIT",
+    "ufs": [
+     "MA"
+    ],
+    "km": 128.5,
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "entrou",
+    "id": "ponte-do-futuro-f2e6cc",
+    "titulo": "Ponte do Futuro",
+    "administracao": "DER-PB",
+    "ufs": [
+     "PB"
+    ],
+    "km": 13.4,
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   }
+  ]
+ },
+ {
   "data": "2026-12-22",
   "mudancas": [
    {
