@@ -3,6 +3,246 @@
   "data": "2026-12-24",
   "mudancas": [
    {
+    "tipo": "administracao",
+    "id": "br-040-050-ba9e20",
+    "titulo": "BR-040/050",
+    "administracao": "DNIT",
+    "ufs": [
+     "GO"
+    ],
+    "km": 11.4,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-040-050-bda1bb",
+    "titulo": "BR-040/050",
+    "administracao": "DNIT",
+    "ufs": [
+     "GO"
+    ],
+    "km": 11.2,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-040-050-373e1d",
+    "titulo": "BR-040/050",
+    "administracao": "DNIT",
+    "ufs": [
+     "GO"
+    ],
+    "km": 8.8,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-040-050-d746b7",
+    "titulo": "BR-040/050",
+    "administracao": "DNIT",
+    "ufs": [
+     "GO"
+    ],
+    "km": 4.8,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-070-2dc5a7",
+    "titulo": "BR-070",
+    "administracao": "DNIT",
+    "ufs": [
+     "MT"
+    ],
+    "km": 11.2,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-116-04587f",
+    "titulo": "BR-116",
+    "administracao": "DNIT",
+    "ufs": [
+     "RS"
+    ],
+    "km": 130.3,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-153-42e767",
+    "titulo": "BR-153",
+    "administracao": "Transbrasiliana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 67.6,
+    "de": "ANTT",
+    "para": "Transbrasiliana"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-153-a0ece9",
+    "titulo": "BR-153",
+    "administracao": "Transbrasiliana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 62.2,
+    "de": "ANTT",
+    "para": "Transbrasiliana"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-153-2392f3",
+    "titulo": "BR-153",
+    "administracao": "DNIT",
+    "ufs": [
+     "SC"
+    ],
+    "km": 60.6,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-153-7693da",
+    "titulo": "BR-153",
+    "administracao": "DNIT",
+    "ufs": [
+     "SC"
+    ],
+    "km": 59.4,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-153-65946d",
+    "titulo": "BR-153",
+    "administracao": "Transbrasiliana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 33.2,
+    "de": "ANTT",
+    "para": "Transbrasiliana"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-153-693371",
+    "titulo": "BR-153",
+    "administracao": "Transbrasiliana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 31.9,
+    "de": "ANTT",
+    "para": "Transbrasiliana"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-282-010199",
+    "titulo": "BR-282",
+    "administracao": "DNIT",
+    "ufs": [
+     "SC"
+    ],
+    "km": 28.0,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-364-c111c5",
+    "titulo": "BR-364",
+    "administracao": "DNIT",
+    "ufs": [
+     "RO"
+    ],
+    "km": 11.6,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-392-fb503b",
+    "titulo": "BR-392",
+    "administracao": "DNIT",
+    "ufs": [
+     "RS"
+    ],
+    "km": 78.8,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-392-b6b0f5",
+    "titulo": "BR-392",
+    "administracao": "DNIT",
+    "ufs": [
+     "RS"
+    ],
+    "km": 49.8,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-470-fc1d95",
+    "titulo": "BR-470",
+    "administracao": "DNIT",
+    "ufs": [
+     "SC"
+    ],
+    "km": 20.9,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-470-04c633",
+    "titulo": "BR-470",
+    "administracao": "DNIT",
+    "ufs": [
+     "SC"
+    ],
+    "km": 14.4,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-470-ce802b",
+    "titulo": "BR-470",
+    "administracao": "DNIT",
+    "ufs": [
+     "SC"
+    ],
+    "km": 12.9,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-470-19137b",
+    "titulo": "BR-470",
+    "administracao": "DNIT",
+    "ufs": [
+     "SC"
+    ],
+    "km": 3.2,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
     "tipo": "categoria",
     "id": "br-381-f82837",
     "titulo": "BR-381",
