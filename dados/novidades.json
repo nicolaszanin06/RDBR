@@ -1,5 +1,27 @@
 [
  {
+  "data": "2026-12-25",
+  "mudancas": [
+   {
+    "tipo": "saiu",
+    "id": "sp-320-9d92d9",
+    "titulo": "SP-320",
+    "administracao": "DER-SP",
+    "ufs": [
+     "SP",
+     "MS"
+    ],
+    "km": 1.6,
+    "de": {
+     "categoria": "duplicada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   }
+  ]
+ },
+ {
   "data": "2026-12-24",
   "mudancas": [
    {

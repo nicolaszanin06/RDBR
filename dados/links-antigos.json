@@ -8,6 +8,7 @@
 "go-89a202": {"titulo": "GO", "rodovias": [], "ponto": [-51.03193, -17.77016]},
 "ponte-do-futuro-d9b445": {"titulo": "Ponte do Futuro", "rodovias": [], "ponto": [-34.86021, -7.04722]},
 "sp-055-9e089b": {"titulo": "SP-055", "rodovias": ["SP-055"], "ponto": [-46.20109, -23.88526]},
+"sp-320-9d92d9": {"titulo": "SP-320", "rodovias": ["SP-320"], "ponto": [-50.68011, -20.22929]},
 "sp-333-601b64": {"titulo": "SP-333", "rodovias": ["SP-333"], "ponto": [-48.69084, -21.52379]},
 "sp-351-efc6b0": {"titulo": "SP-351", "rodovias": ["SP-351"], "ponto": [-48.53676, -21.00924]},
 "sp-44d42c": {"titulo": "SP", "rodovias": [], "ponto": [-46.12504, -23.35369]},
