@@ -4,6 +4,8 @@
 "br-040-050-e33889": {"titulo": "BR-040/050", "rodovias": ["BR-040", "BR-050"], "ponto": [-47.92813, -16.18802]},
 "br-060-153-4b79a8": {"titulo": "BR-060/153", "rodovias": ["BR-060", "BR-153"], "ponto": [-48.77113, -16.27189]},
 "br-070-ae66ff": {"titulo": "BR-070", "rodovias": ["BR-070"], "ponto": [-48.23372, -15.78233]},
+"br-163-377ca1": {"titulo": "BR-163", "rodovias": ["BR-163"], "ponto": [-55.57319, -12.30125]},
+"br-163-6a4401": {"titulo": "BR-163", "rodovias": ["BR-163"], "ponto": [-55.82955, -12.72635]},
 "br-304-aee9eb": {"titulo": "BR-304", "rodovias": ["BR-304"], "ponto": [-37.15321, -5.49374]},
 "br-304-b6719d": {"titulo": "BR-304", "rodovias": ["BR-304"], "ponto": [-37.02409, -5.57832]},
 "es-7c56f7": {"titulo": "ES", "rodovias": [], "ponto": [-40.52183, -20.63077]},
