@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { ehConcessionaria, linhaDoTempo, noEstado, paginaDaConcessionaria, paginaDaRodovia, paginaDoEstado, resumoDaRodovia, trechosNoEstado } from "../src/dados/rodovia.ts";
-import { UFS } from "../src/dados/formato.ts";
+import { ehConcessionaria, linhaDoTempo, noEstado, paginaDaConcessionaria, paginaDaRodovia, paginaDoEstado, porcentagemDuplicada, resumoDaRodovia, trechosNoEstado } from "../src/dados/rodovia.ts";
+import { somaMeses, UFS } from "../src/dados/formato.ts";
 import type { Trecho, Trechos } from "../src/dados/tipos.ts";
 
 const trechos = (JSON.parse(readFileSync(new URL("../public/dados/trechos.geojson", import.meta.url), "utf8")) as Trechos).features.map((f) => f.properties);
@@ -35,4 +35,13 @@ test("estados e concessionárias têm endereço próprio, e órgão público nã
 
 test("no estado conta só o km dentro dele", () => {
   assert.deepEqual(trechosNoEstado([t({ km: 30, ufs: { GO: 20, DF: 10 } }), t({ ufs: { SP: 10 } })], "DF").map((p) => p.km), [10]);
+});
+
+test("progresso só diz 0% ou 100% quando é exato", () => {
+  const p = (dupla: number, resto: number) => porcentagemDuplicada([t({ categoria: "duplicada", km: dupla }), t({ km: resto })]);
+  assert.deepEqual([p(0, 10), p(1, 999), p(62, 38), p(999, 1), p(10, 0)], [0, 1, 62, 99, 100]);
+});
+
+test("soma de meses vira o ano", () => {
+  assert.deepEqual([somaMeses("2026-12", 12), somaMeses("2026-12", 1), somaMeses("2026-01", 11)], ["2027-12", "2027-01", "2026-12"]);
 });

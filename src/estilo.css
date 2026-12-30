@@ -126,8 +126,9 @@ main:not(.texto) { flex: 1; min-height: 0; display: grid; grid-template-columns:
 
 .linha { display: block; }
 .trechos { list-style: none; }
-.texto > .trechos:not(.categorias), .anos .trechos { padding: 0; margin: 0; }
+.texto > .trechos:not(.categorias), .texto > section > .trechos, .anos .trechos { padding: 0; margin: 0; }
 .trechos li { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 9px 0; margin: 0; border-bottom: 1px solid var(--risco); line-height: 1.4; }
+.trechos li[hidden] { display: none; }
 .trechos.com-amostra li { grid-template-columns: 36px 1fr auto; }
 .trechos .amostra { margin-top: 6px; }
 .trechos .km { white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -160,6 +161,14 @@ main:not(.texto) { flex: 1; min-height: 0; display: grid; grid-template-columns:
 .anos .trechos { margin: 0 0 18px; }
 .barra-ano { display: flex; height: 14px; }
 .barra-ano i { min-width: 2px; }
+.texto > .progresso-texto { margin-bottom: 8px; }
+.progresso { height: 22px; gap: 2px; border-radius: 4px; overflow: hidden; }
+.progresso i { flex: 1 1 0; min-width: 3px; }
+.progresso .duplicada { background: #e65100; }
+.progresso .em_obras { background: #1a237e; }
+.progresso .prevista { background: #0f9d58; }
+.progresso .gatilho { background: repeating-linear-gradient(90deg, #ffea00 0 9px, #8f8000 9px 11px); }
+.progresso .projetada { background: repeating-linear-gradient(90deg, #757575 0 6px, #d9dcdc 6px 9px); }
 .barra-gatilho { border: 1px solid #8f8000; background: var(--papel); }
 .barra-gatilho i { background: #c9b800; }
 .barra-gatilho .ate { background: #ffea00; }

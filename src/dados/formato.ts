@@ -22,6 +22,12 @@ export const mesAno = (p: string) => `${MESES[Number(p.slice(5, 7)) - 1]}/${p.sl
 /** "2026-04-01" -> "01/04/2026" */
 export const dia = (d: string) => d.split("-").reverse().join("/");
 
+/** "2026-12" mais 12 -> "2027-12" */
+export function somaMeses(mes: string, n: number): string {
+  const total = Number(mes.slice(0, 4)) * 12 + Number(mes.slice(5, 7)) - 1 + n;
+  return `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, "0")}`;
+}
+
 /** O prazo vale até o fim do mês. Calculado na hora para não envelhecer entre uma publicação e outra. */
 export function vencido(p: Pick<Trecho, "prazo">, hoje = new Date()): boolean {
   const mes = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}`;

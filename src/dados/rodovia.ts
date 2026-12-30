@@ -38,6 +38,13 @@ const NO_RESUMO: Record<Categoria, string> = {
 export const resumoDaRodovia = (trechos: Trecho[]) =>
   new Intl.ListFormat("pt-BR").format(kmPorCategoria(trechos).map((g) => `${km(g.km)} ${NO_RESUMO[g.c.id]}`));
 
+/** Quanto do que está no mapa já é pista dupla. Só diz 0 ou 100 quando é exato. */
+export function porcentagemDuplicada(trechos: Trecho[]): number {
+  const total = trechos.reduce((s, p) => s + p.km, 0), dupla = trechos.reduce((s, p) => s + (p.categoria === "duplicada" ? p.km : 0), 0);
+  if (!dupla || dupla === total) return dupla ? 100 : 0;
+  return Math.min(99, Math.max(1, Math.round((dupla / total) * 100)));
+}
+
 export interface Ano {
   ano: string;
   trechos: Trecho[];

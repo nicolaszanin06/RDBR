@@ -5,9 +5,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { CONFIG } from "../src/config.ts";
 import { categoria, CATEGORIAS } from "../src/dados/categorias.ts";
-import { dia, km, mesAno, numero, textoGatilho, textoPrazo, UFS } from "../src/dados/formato.ts";
+import { dia, km, mesAno, numero, somaMeses, textoGatilho, textoPrazo, UFS } from "../src/dados/formato.ts";
 import {
-  ehConcessionaria, kmPorCategoria, linhaDoTempo, noEstado, paginaDaConcessionaria, paginaDaRodovia, paginaDoEstado, resumoDaRodovia, trechosNoEstado,
+  ehConcessionaria, kmPorCategoria, linhaDoTempo, noEstado, paginaDaConcessionaria, paginaDaRodovia, paginaDoEstado, porcentagemDuplicada, resumoDaRodovia, trechosNoEstado,
 } from "../src/dados/rodovia.ts";
 import type { Trecho, Trechos } from "../src/dados/tipos.ts";
 import { AVISO_TRAFEGO, textoContagem, textoPorcentagem, textoPosto, type Trafego } from "../src/dados/trafego.ts";
@@ -90,6 +90,16 @@ const nomesUf = (p: Trecho) => Object.keys(p.ufs).map((u) => UFS[u] ?? u).join("
 const totais = (lista: Trecho[]) =>
   `<ul class="categorias">${kmPorCategoria(lista).map((g) => `<li>${amostra(g.c)}<b>${g.c.nome}</b><span class="km">${km(g.km)}</span></li>`).join("")}</ul>`;
 
+/** Quanto da rodovia já está duplicado. Só aparece quando há mais de uma categoria para comparar. */
+function progresso(r: string, lista: Trecho[]): string {
+  const partes = kmPorCategoria(lista), total = partes.reduce((s, g) => s + g.km, 0), feito = porcentagemDuplicada(lista);
+  if (partes.length < 2) return "";
+  return `<p class="progresso-texto">Dos ${km(total)} da ${esc(r)} no mapa, ${feito ? `<strong>${feito}% já ${feito === 1 ? "é" : "são"} de pista dupla</strong>` : "<strong>nenhum é de pista dupla ainda</strong>"}.</p>
+      <div class="barra-ano progresso" aria-hidden="true">${partes.map((g) => `<i class="${g.c.id}" style="flex-grow:${g.km.toFixed(1)}"></i>`).join("")}</div>
+      `;
+}
+const SO_DO_MAPA = `<p class="suave">A conta é só do que está no mapa. Pista simples sem plano de duplicação não entra, então ela não vale para a rodovia inteira.</p>`;
+
 /** Troca entre as três listas de páginas. */
 const abas = (atual: string) => `<nav class="abas" aria-label="Listas">${[["rodovias.html", "Rodovias"], ["estados.html", "Estados"], ["concessionarias.html", "Concessionárias"]]
   .map(([a, n]) => `<a href="./${a}"${a === atual ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>`;
@@ -123,7 +133,8 @@ for (const r of rodovias) {
     previaTexto: `Mapa da ${r} com ${frase}`,
     corpo: `      <h1>${soDuplicada ? `${esc(r)}: trechos duplicados` : `Duplicação da ${esc(r)}`}</h1>
       <p>A ${esc(r)} tem no mapa ${frase}. ${ufs.length > 1 ? "Estados" : "Estado"}: ${new Intl.ListFormat("pt-BR").format(ufs.map(linkUf))}.</p>
-      ${totais(lista)}
+      ${progresso(r, lista)}${totais(lista)}
+      ${kmPorCategoria(lista).length > 1 ? SO_DO_MAPA : ""}
       <p class="acoes"><a href="../../?rodovia=${esc(encodeURIComponent(r))}">Ver a ${esc(r)} no mapa</a></p>
       <img class="mapa-rodovia" src="previa.png" width="1200" height="630" alt="${esc(`Mapa da ${r}, com a cor de cada categoria`)}" />
       ${temPrazo ? `<p><strong>${LIMITE}</strong> A obra pode ficar pronta antes ou atrasar.</p>` : ""}
@@ -268,24 +279,52 @@ const motivos: [string, Trecho[]][] = [
   ["Sem prazo no PER", semData.filter((p) => p.prazo_tipo === "sem_prazo_no_per")],
   ["Prazo não informado", semData.filter((p) => !p.prazo_tipo)],
 ];
-const linhaDoAno = (p: Trecho) => `<li>${amostra(categoria(p.categoria))}<div><a href="./?trecho=${esc(encodeURIComponent(p.id))}">${esc(p.titulo)}</a>
-        <span class="suave linha">${esc([p.administracao, Object.keys(p.ufs).join(", ")].filter(Boolean).join(" · "))}</span><span class="linha">até ${mesAno(p.prazo!)}</span>${vence(p)}</div><span class="km">${numero(p.km, 1)} km</span></li>`;
+const linhaDoAno = (p: Trecho, atributos = "", aviso = vence(p)) => `<li${atributos}>${amostra(categoria(p.categoria))}<div><a href="./?trecho=${esc(encodeURIComponent(p.id))}">${esc(p.titulo)}</a>
+        <span class="suave linha">${esc([p.administracao, Object.keys(p.ufs).join(", ")].filter(Boolean).join(" · "))}</span><span class="linha">até ${mesAno(p.prazo!)}</span>${aviso}</div><span class="km">${numero(p.km, 1)} km</span></li>`;
+
+/**
+ * Destaque do que vence em 12 meses e do que já venceu. Quem manda é o dia da visita: a página sai pronta com a data de hoje
+ * e leva escondidos os prazos dos meses seguintes, para o script rearrumar se o mapa ficar um tempo sem mudar.
+ */
+const agora = new Date(), esteMes = `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, "0")}`, ultimoMes = somaMeses(esteMes, 12);
+const comData = anos.flatMap((a) => a.trechos).filter((p) => p.prazo! <= somaMeses(esteMes, 36));
+const quantos = (l: Trecho[]) => `${l.length} ${l.length === 1 ? "trecho" : "trechos"}, ${km(soma(l))}`;
+function destaque(id: string, titulo: string, texto: string, l: Trecho[], escondidos: Trecho[] = []): string {
+  const item = (p: Trecho, extra = "") => linhaDoAno(p, ` data-prazo="${p.prazo}" data-km="${p.km}"${extra}`, "");
+  return `<section id="${id}"${l.length ? "" : " hidden"}><h2>${titulo}</h2>
+      <p>${texto} <b class="quantos">${quantos(l)}</b>.</p>
+      <ul class="trechos com-amostra">${[...l.map((p) => item(p)), ...escondidos.map((p) => item(p, " hidden"))].join("\n")}</ul></section>`;
+}
+const DESTAQUES = `<script>{
+  const h=new Date(),mes=(n)=>{const d=new Date(h.getFullYear(),h.getMonth()+n,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")},m=mes(0),fim=mes(12);
+  const v=document.getElementById("vencidos"),x=document.getElementById("proximos");
+  for(const li of document.querySelectorAll("[data-prazo]")){const p=li.dataset.prazo;(p<m?v:x).querySelector("ul").append(li);li.hidden=p>fim}
+  for(const s of [v,x]){const l=[...s.querySelectorAll("li:not([hidden])")],km=Math.round(l.reduce((t,e)=>t+Number(e.dataset.km),0));
+    s.hidden=!l.length;s.querySelector(".quantos").textContent=l.length+(l.length===1?" trecho, ":" trechos, ")+(km?km.toLocaleString("pt-BR"):"menos de 1")+" km"}
+  document.getElementById("fim").textContent="jan fev mar abr mai jun jul ago set out nov dez".split(" ")[Number(fim.slice(5))-1]+"/"+fim.slice(0,4);
+}</script>`;
 gravar({
   caminho: "prazos.html",
   titulo: "Linha do tempo das duplicações",
   descricao: "Quantos quilômetros de rodovia os contratos mandam duplicar até cada ano, com a lista de trechos.",
   corpo: `      <h1>Linha do tempo das duplicações</h1>
-      <p>Quanto os contratos mandam duplicar até cada ano, somando o que está em obra e o que está previsto. Toque em um ano para ver os trechos.</p>
+      <p>Quanto os contratos mandam duplicar e até quando, somando o que está em obra e o que está previsto.</p>
       <p><strong>${LIMITE}</strong> A obra pode ficar pronta antes ou atrasar.</p>
       <p class="suave">${PER}</p>
       <p class="chave">${CATEGORIAS.filter((c) => c.id === "em_obras" || c.id === "prevista").map((c) => `<span>${amostra(c)}${c.nome}</span>`).join("")}</p>
+      ${destaque("proximos", "Prazos dos próximos 12 meses", `Trechos com limite no contrato até <span id="fim">${mesAno(ultimoMes)}</span>:`, comData.filter((p) => p.prazo! >= esteMes && p.prazo! <= ultimoMes), comData.filter((p) => p.prazo! > ultimoMes))}
+      ${destaque("vencidos", "Prazo do PER vencido", "O limite passou e o trecho ainda não aparece como duplicado no mapa. Não significa que a obra parou:", comData.filter((p) => p.prazo! < esteMes))}
+      ${DESTAQUES}
+
+      <h2>Ano a ano</h2>
+      <p>Toque em um ano para ver os trechos.</p>
       <div class="anos">${anos.map((a) => {
         const barra = (id: Trecho["categoria"]) => {
           const v = soma(a.trechos.filter((p) => p.categoria === id));
           return v ? `<i style="width:${((v / maior) * 100).toFixed(2)}%;background:${categoria(id).cor}"></i>` : "";
         };
         return `<details><summary><b>${a.ano}</b><span class="barra-ano" aria-hidden="true">${barra("em_obras")}${barra("prevista")}</span><span class="km">${km(a.km)}</span><span class="suave linha">${a.trechos.length} ${a.trechos.length === 1 ? "trecho" : "trechos"}, ${km(a.acumulado)} acumulados</span></summary>
-      <ul class="trechos com-amostra">${a.trechos.map(linhaDoAno).join("\n")}</ul></details>`;
+      <ul class="trechos com-amostra">${a.trechos.map((p) => linhaDoAno(p)).join("\n")}</ul></details>`;
       }).join("\n      ")}</div>
 
       <h2>O que ficou de fora</h2>
