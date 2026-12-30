@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#16191b" />
+    <title>Quanto da viagem é duplicado | {{nome}}</title>
+    <meta name="description" content="Escolha duas cidades e veja quanto do caminho é de pista dupla, quanto está em obra e quanto tem duplicação prevista." />
+    <link rel="canonical" href="{{endereco}}viagem.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="{{nome}}" />
+    <meta property="og:title" content="Quanto da viagem é duplicado" />
+    <meta property="og:description" content="Escolha duas cidades e veja quanto do caminho é de pista dupla, quanto está em obra e quanto tem duplicação prevista." />
+    <meta property="og:url" content="{{endereco}}viagem.html" />
+    <meta property="og:image" content="{{endereco}}previa.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mapa do Brasil com as rodovias duplicadas, em duplicação e com duplicação prevista" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icone.svg" type="image/svg+xml" />
+    <script type="module" src="/src/viagem.ts"></script>
+  </head>
+  <body class="pagina">
+    <header class="topo">
+      <a class="marca" href="./" aria-label="{{nome}}"><img src="./icone.svg" width="30" height="30" alt="" /><span>{{nome}}</span></a>
+      {{menu:viagem.html}}
+    </header>
+    <main class="texto">
+      <h1>Quanto da viagem é duplicado</h1>
+      <p>Escolha duas cidades e veja quanto do caminho é de pista dupla.</p>
+      <form id="viagem" class="viagem" autocomplete="off">
+        <label>De<input id="de" type="text" list="cidades-de" placeholder="Goiânia" required enterkeyhint="next" /></label>
+        <label>Para<input id="para" type="text" list="cidades-para" placeholder="São Paulo" required enterkeyhint="go" /></label>
+        <datalist id="cidades-de"></datalist>
+        <datalist id="cidades-para"></datalist>
+        <button type="submit" class="botao">Calcular</button>
+        <button type="button" class="botao" id="inverter">Inverter</button>
+      </form>
+      <p id="estado" role="status"></p>
+      <div id="resposta" hidden>
+        <h2 id="t-resposta" tabindex="-1"></h2>
+        <p class="numero-viagem"></p>
+        <div class="barra-ano progresso" aria-hidden="true"></div>
+        <ul class="categorias"></ul>
+        <div id="mapa-viagem" class="mapa-viagem" role="img" aria-label="Mapa do caminho, com a cor de cada categoria"></div>
+        <p class="acoes"><button type="button" id="copiar">Copiar o link</button></p>
+        <h2>Trecho a trecho</h2>
+        <p>O prazo é o limite do contrato, não uma previsão de entrega.</p>
+        <ol class="trechos com-amostra" id="etapas"></ol>
+      </div>
+      <h2>Como a conta é feita</h2>
+      <ul>
+        <li>O caminho é o mais rápido pelas rodovias principais, calculado aqui no seu aparelho. Ele pode ser diferente do que o seu aplicativo de rotas indica e não considera trânsito, pedágio nem bloqueio. Não use para navegar.</li>
+        <li>As categorias vêm do <a href="./">mapa</a>. O que aparece como “fora do mapa” é, quase sempre, pista simples sem plano de duplicação conhecido.</li>
+        <li>A conta é só da estrada. As ruas do centro até a rodovia e as avenidas de pista dupla que o mapa não desenha aparecem na lista, mas não entram na porcentagem.</li>
+        <li>As distâncias são aproximadas. Pedaços de menos de 1 km não aparecem na lista, mas entram na soma.</li>
+      </ul>
+      <p class="suave">Malha de rodovias: © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, licença ODbL.</p>
+    </main>
+  </body>
+</html>

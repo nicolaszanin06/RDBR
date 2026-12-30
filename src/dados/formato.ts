@@ -63,7 +63,7 @@ export function textoPrazo(p: Trecho, hoje = new Date()): TextoPrazo | null {
     valor = "sem prazo no PER";
   }
   if (p.prazo_situacao === "adiamento_em_analise")
-    avisos.push("Há um pedido de adiamento em análise. O prazo mostrado continua valendo até a ANTT decidir.");
+    avisos.push("Há um pedido de adiamento em análise. O prazo mostrado continua valendo até a agência reguladora decidir.");
   if (p.prazo_situacao === "antecipacao_autorizada") avisos.push("A ANTT autorizou antecipar a obra. Veja as notas.");
   return { valor, avisos };
 }

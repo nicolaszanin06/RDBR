@@ -9,10 +9,15 @@ import { DATA_PROPOSTA, dia, km, mesAno, numero, somaMeses, textoGatilho, textoP
 import {
   ehConcessionaria, kmPorCategoria, linhaDoTempo, noEstado, paginaDaConcessionaria, paginaDaRodovia, paginaDoEstado, porcentagemDuplicada, resumoDaRodovia, trechosNoEstado,
 } from "../src/dados/rodovia.ts";
+import { AVISO_APROXIMADO, type Dispositivo, GRUPOS as DISPOSITIVOS, iniciosDeConcessao, prazoDoDispositivo } from "../src/dados/dispositivos.ts";
 import type { Trecho, Trechos } from "../src/dados/tipos.ts";
 import { AVISO_TRAFEGO, textoContagem, textoPorcentagem, textoPosto, type Trafego } from "../src/dados/trafego.ts";
 import { amostra } from "../src/interface/amostra.ts";
+import { menu } from "../src/menu.ts";
+import { simbolo } from "../src/interface/dispositivo.ts";
+import { placa } from "../src/interface/placa.ts";
 import { esc } from "../src/interface/html.ts";
+import { planilha } from "./planilha.ts";
 import { CONTAGEM } from "./contagem.ts";
 import { pintor } from "./previa.ts";
 
@@ -76,7 +81,7 @@ function gravar({ caminho, titulo, descricao, corpo, previa = "previa.png", prev
   <body class="pagina">
     <header class="topo">
       <a class="marca" href="${acima}" aria-label="${CONFIG.nome}"><img src="${acima}icone.svg" width="30" height="30" alt="" /><span>${CONFIG.nome}</span></a>
-      <nav><a href="${acima}">Mapa</a><a href="${acima}rodovias.html">Rodovias</a><a href="${acima}prazos.html">Prazos</a><a href="${acima}novidades.html">Novidades</a><a class="so-largo" href="${acima}sobre.html">Sobre</a></nav>
+      ${menu(caminho, acima)}
     </header>
     <main class="texto">
 ${corpo}
@@ -89,18 +94,31 @@ ${corpo}
 }
 
 const nomesUf = (p: Trecho) => Object.keys(p.ufs).map((u) => UFS[u] ?? u).join(", ");
-const totais = (lista: Trecho[]) =>
-  `<ul class="categorias">${kmPorCategoria(lista).map((g) => `<li>${amostra(g.c)}<b>${g.c.nome}</b><span class="km">${km(g.km)}</span></li>`).join("")}</ul>`;
+const quantasPartes = (lista: Trecho[]) => kmPorCategoria(lista).length;
 
-/** Quanto da rodovia já está duplicado. Só aparece quando há mais de uma categoria para comparar. */
-function progresso(r: string, lista: Trecho[]): string {
-  const partes = kmPorCategoria(lista), total = partes.reduce((s, g) => s + g.km, 0), feito = porcentagemDuplicada(lista);
-  if (partes.length < 2) return "";
-  return `<p class="progresso-texto">Dos ${km(total)} da ${esc(r)} no mapa, ${feito ? `<strong>${feito}% já ${feito === 1 ? "é" : "são"} de pista dupla</strong>` : "<strong>nenhum é de pista dupla ainda</strong>"}.</p>
-      <div class="barra-ano progresso" aria-hidden="true">${partes.map((g) => `<i class="${g.c.id}" style="flex-grow:${g.km.toFixed(1)}"></i>`).join("")}</div>
-      `;
+/** Barra com a parte de cada categoria. Sem escala, ocupa a largura toda; com ela, o comprimento compara uma linha com a outra. */
+const barra = (lista: Trecho[], maior = 0) => {
+  const partes = kmPorCategoria(lista), total = partes.reduce((s, g) => s + g.km, 0);
+  return `<span class="barra-ano progresso" aria-hidden="true"${maior ? ` style="width:${Math.max(1, (100 * total) / maior).toFixed(1)}%"` : ""}>${partes.map((g) => `<i class="${g.c.id}" style="flex-grow:${g.km.toFixed(1)}"></i>`).join("")}</span>`;
+};
+
+/** Quanto já está duplicado. Só aparece quando há mais de uma categoria para comparar. */
+function progresso(deQue: string, lista: Trecho[]): string {
+  const feito = porcentagemDuplicada(lista), total = lista.reduce((s, t) => s + t.km, 0);
+  if (quantasPartes(lista) < 2) return "";
+  return `<p class="placar">${feito ? `<strong>${feito}%</strong> <span>já ${feito === 1 ? "é" : "são"} de pista dupla, dos ${km(total)} ${deQue}</span>` : `<span>Nenhum dos ${km(total)} ${deQue} é de pista dupla ainda</span>`}</p>
+      ${barra(lista)}
+      ${SO_DO_MAPA}`;
 }
-const SO_DO_MAPA = `<p class="suave">A conta é só do que está no mapa. Pista simples sem plano de duplicação não entra, então ela não vale para a rodovia inteira.</p>`;
+
+/** Os trechos de cada categoria, com o total à vista. As listas longas começam fechadas. */
+const porCategoria = (lista: Trecho[], itens: (g: ReturnType<typeof kmPorCategoria>[number]) => string[]) =>
+  `<div class="anos por-categoria">${kmPorCategoria(lista).map((g) => {
+    const l = itens(g);
+    return `<details${l.length <= 8 ? " open" : ""}><summary>${amostra(g.c)}<h2>${g.c.nome}</h2><span class="km">${km(g.km)}</span></summary>
+      <ul class="trechos">${l.join("\n")}</ul></details>`;
+  }).join("\n      ")}</div>`;
+const SO_DO_MAPA = `<p class="suave">A conta é só do que está no mapa. Pista simples sem plano de duplicação não fica no mapa e não entra nela.</p>`;
 
 /** Troca entre as três listas de páginas. */
 const abas = (atual: string) => `<nav class="abas" aria-label="Listas">${[["rodovias.html", "Rodovias"], ["estados.html", "Estados"], ["concessionarias.html", "Concessionárias"]]
@@ -117,8 +135,24 @@ function linhaDoTrecho(p: Trecho, nome: string, complemento: string): string {
   const detalhe = p.categoria === "gatilho" ? `Só duplica se o tráfego atingir: ${textoGatilho(p.gatilho_vdmaeq)}` : prazo ? `Prazo: ${prazo.valor}` : "";
   return `<li><div><a href="../../?trecho=${esc(encodeURIComponent(p.id))}">${nome}</a>
         <span class="suave linha">${complemento}</span>${detalhe ? `<span class="linha">${esc(detalhe)}</span>` : ""}${vence(p)}${
-          p.prazo_situacao === "adiamento_em_analise" ? '<span class="suave linha">Há um pedido de adiamento em análise. O prazo continua valendo até a ANTT decidir.</span>' : ""
+          p.prazo_situacao === "adiamento_em_analise" ? '<span class="suave linha">Há um pedido de adiamento em análise. O prazo continua valendo até a agência reguladora decidir.</span>' : ""
         }</div><span class="km">${numero(p.km, 1)} km</span></li>`;
+}
+
+// Passarelas, trevos e retornos lidos nos PERs pelo scripts/dispositivos.py.
+const dispositivos = json("public/dados/dispositivos.json") as Dispositivo[];
+const inicios = iniciosDeConcessao(trechos);
+const doContrato = (nome: string) => dispositivos.filter((d) => d.administracao === nome);
+const quantosDe = (l: Dispositivo[]) => DISPOSITIVOS.map((g) => ({ g, l: l.filter((d) => d.grupo === g.id) })).filter((x) => x.l.length);
+const LIMITE_DISPOSITIVO = "O prazo é o limite do contrato, não uma previsão de entrega, e o site não acompanha se a obra já foi feita.";
+const ondeFica = (d: Dispositivo) => [d.rodovia, d.km === null ? "" : `km ${numero(d.km, 1)}`].filter(Boolean).join(", ") || "Local não informado";
+function secaoDispositivos(nome: string): string {
+  const l = doContrato(nome);
+  if (!l.length) return "";
+  return `<h2 id="dispositivos">Dispositivos previstos no contrato</h2>
+      <p>Achamos ${numero(l.length)} dispositivos no PER desta concessão. ${LIMITE_DISPOSITIVO}${l.every((d) => d.aproximado) ? ` ${AVISO_APROXIMADO}` : ""}</p>
+      <div class="anos dispositivos-lista">${quantosDe(l).map(({ g, l }) => `<details><summary>${simbolo(g.traco)}<b>${g.nome}</b><span class="km">${numero(l.length)}</span></summary>
+      <ul class="trechos">${[...l].sort((a, b) => (a.ano ?? 99) - (b.ano ?? 99) || colacao.compare(ondeFica(a), ondeFica(b))).map((d) => `<li><div><a href="../../?dispositivos=1&amp;mapa=${d.lat},${d.lon},14">${esc(ondeFica(d))}</a><span class="suave linha">${esc(d.tipo)}${d.melhoria ? ", melhoria" : ""} · PER, p. ${d.pagina}</span></div><span>${esc(prazoDoDispositivo(d, inicios.get(nome)))}</span></li>`).join("\n")}</ul></details>`).join("\n")}</div>`;
 }
 
 const desenhar = pintor(dados, json("dados/uf.geojson"));
@@ -133,21 +167,19 @@ for (const r of rodovias) {
     descricao: `A ${r} tem no mapa ${frase}. Veja os trechos${temPrazo ? " e o prazo de cada contrato" : ""}.`,
     previa: `${caminho}previa.png`,
     previaTexto: `Mapa da ${r} com ${frase}`,
-    corpo: `      <h1>${soDuplicada ? `${esc(r)}: trechos duplicados` : `Duplicação da ${esc(r)}`}</h1>
+    corpo: `      <h1 class="com-placa">${placa(r)}${soDuplicada ? `${esc(r)}: trechos duplicados` : `Duplicação da ${esc(r)}`}</h1>
       <p>A ${esc(r)} tem no mapa ${frase}. ${ufs.length > 1 ? "Estados" : "Estado"}: ${new Intl.ListFormat("pt-BR").format(ufs.map(linkUf))}.</p>
-      ${progresso(r, lista)}${totais(lista)}
-      ${kmPorCategoria(lista).length > 1 ? SO_DO_MAPA : ""}
+      ${progresso(`da ${esc(r)} no mapa`, lista)}
       <p class="acoes"><a href="../../?rodovia=${esc(encodeURIComponent(r))}">Ver a ${esc(r)} no mapa</a></p>
       <img class="mapa-rodovia" src="previa.png" width="1200" height="630" alt="${esc(`Mapa da ${r}, com a cor de cada categoria`)}" />
       ${temPrazo ? `<p><strong>${LIMITE}</strong> A obra pode ficar pronta antes ou atrasar.</p>` : ""}
       ${temPrazo || temGatilho ? `<p class="suave">${PER}</p>` : ""}
-      ${kmPorCategoria(lista).map((g) => {
-        const ordem = [...g.trechos].sort((a, b) => (a.prazo ?? "9999").localeCompare(b.prazo ?? "9999") || colacao.compare(nomesUf(a), nomesUf(b)) || b.km - a.km);
-        return `<h2>${g.c.nome}</h2>\n      <ul class="trechos">${ordem.map((p) => linhaDoTrecho(p, esc(nomesUf(p)) + segmento(p), linkAdministracao(p.administracao))).join("\n")}</ul>`;
-      }).join("\n      ")}
+      ${porCategoria(lista, (g) => [...g.trechos]
+        .sort((a, b) => (a.prazo ?? "9999").localeCompare(b.prazo ?? "9999") || colacao.compare(nomesUf(a), nomesUf(b)) || b.km - a.km)
+        .map((p) => linhaDoTrecho(p, esc(nomesUf(p)) + segmento(p), linkAdministracao(p.administracao))))}
       <p class="acoes"><a href="../../rodovias.html">Todas as rodovias</a></p>`,
   });
-  writeFileSync(new URL(`${caminho}previa.png`, dist), desenhar(r, (p) => p.rodovias.includes(r)));
+  writeFileSync(new URL(`${caminho}previa.png`, dist), desenhar(r, (p) => p.rodovias.includes(r), kmPorCategoria(lista)));
 }
 
 // Uma página por estado. A pista dupla vem somada por rodovia; o resto, trecho a trecho.
@@ -173,20 +205,20 @@ estados.forEach(({ uf, lista }, i) => {
     previaTexto: `Mapa das rodovias ${onde}: ${frase}`,
     corpo: `      <h1>Rodovias duplicadas ${esc(onde)}</h1>
       <p>O mapa tem ${frase} ${esc(onde)}. É o ${i + 1}º lugar na <a href="../../estados.html">lista dos estados</a> por extensão de pista dupla.</p>
-      ${totais(lista)}
+      ${progresso(`no mapa ${esc(onde)}`, lista)}
       <p class="acoes"><a href="../../?uf=${uf}">Ver no mapa</a></p>
       <img class="mapa-rodovia" src="previa.png" width="1200" height="630" alt="${esc(`Mapa das rodovias ${onde}, com a cor de cada categoria`)}" />
       ${avisosDePrazo(lista)}
       <p class="suave">Nos trechos que passam da divisa, a extensão conta só a parte dentro do estado.</p>
-      ${kmPorCategoria(lista).map((g) => `<h2>${g.c.nome}</h2>\n      <ul class="trechos">${g.c.id === "duplicada"
+      ${porCategoria(lista, (g) => g.c.id === "duplicada"
         ? [...porNome].sort(([a], [b]) => colacao.compare(a, b)).map(([nome, l]) => {
             const r = l[0]!.rodovias[0], alvo = r ? paginaDaRodovia(r) : `?trecho=${encodeURIComponent(l[0]!.id)}`;
             return `<li><div><a href="../../${esc(alvo)}">${esc(nome)}</a><span class="suave linha">${[...new Set(l.map((p) => linkAdministracao(p.administracao)))].join(", ")}</span></div><span class="km">${numero(soma(l), 1)} km</span></li>`;
-          }).join("\n")
-        : [...g.trechos].sort(porPrazo).map((p) => linhaDoTrecho(p, esc(p.titulo) + segmento(p), linkAdministracao(p.administracao))).join("\n")}</ul>`).join("\n      ")}
+          })
+        : [...g.trechos].sort(porPrazo).map((p) => linhaDoTrecho(p, esc(p.titulo) + segmento(p), linkAdministracao(p.administracao))))}
       <p class="acoes"><a href="../../estados.html">Todos os estados</a></p>`,
   });
-  writeFileSync(new URL(`${caminho}previa.png`, dist), desenhar(UFS[uf]!, (p) => uf in p.ufs, uf));
+  writeFileSync(new URL(`${caminho}previa.png`, dist), desenhar(UFS[uf]!, (p) => uf in p.ufs, kmPorCategoria(lista), uf));
 });
 const maiorEstado = kmDuplicado(estados[0]!.lista);
 gravar({
@@ -228,29 +260,33 @@ for (const { nome, lista } of concessionarias) {
     previaTexto: `Mapa da concessionária ${nome} com ${frase}`,
     corpo: `      <h1>${esc(nome)}</h1>
       <p>A concessionária ${esc(nome)} tem no mapa ${frase}. ${ufs.length > 1 ? "Estados" : "Estado"}: ${new Intl.ListFormat("pt-BR").format(ufs.map(linkUf))}.${inicios.length === 1 ? ` Início da concessão: ${dia(inicios[0]!)}.` : ""}</p>
-      ${totais(lista)}
+      ${progresso("da concessão no mapa", lista)}
       <p class="acoes"><a href="../../?administracao=${esc(encodeURIComponent(nome))}">Ver no mapa</a></p>
       <img class="mapa-rodovia" src="previa.png" width="1200" height="630" alt="${esc(`Mapa dos trechos da ${nome}, com a cor de cada categoria`)}" />
       ${avisosDePrazo(lista)}
       ${MOTIVO_PRAZO.has(nome) ? `<p>${MOTIVO_PRAZO.get(nome)}</p>` : semData ? `<p class="suave">${ESTADUAIS}</p>` : ""}
       ${anos.length ? `<h2>Quanto duplicar até cada ano</h2>
       <ul class="trechos">${anos.map((a) => `<li><div><b>até ${a.ano}</b><span class="suave linha">${km(a.acumulado)} acumulados</span></div><span class="km">${km(a.km)}</span></li>`).join("")}${semData ? `<li><div>Sem data no mapa</div><span class="km">${km(semData)}</span></li>` : ""}</ul>` : ""}
-      ${kmPorCategoria(lista).map((g) => `<h2>${g.c.nome}</h2>\n      <ul class="trechos">${[...g.trechos].sort(porPrazo).map((p) => linhaDoTrecho(p, esc(p.titulo) + segmento(p), esc(nomesUf(p)))).join("\n")}</ul>`).join("\n      ")}
+      ${porCategoria(lista, (g) => [...g.trechos].sort(porPrazo).map((p) => linhaDoTrecho(p, esc(p.titulo) + segmento(p), esc(nomesUf(p)))))}
+      ${secaoDispositivos(nome)}
       <p class="acoes"><a href="../../concessionarias.html">Todas as concessionárias</a></p>`,
   });
-  writeFileSync(new URL(`${caminho}previa.png`, dist), desenhar(nome, (p) => p.administracao === nome));
+  writeFileSync(new URL(`${caminho}previa.png`, dist), desenhar(nome, (p) => p.administracao === nome, kmPorCategoria(lista)));
 }
+const maiorConcessao = Math.max(...concessionarias.map((c) => soma(c.lista)));
+const CHAVE = `<p class="chave">${CATEGORIAS.map((c) => `<span>${amostra(c)}${c.nome}</span>`).join("")}</p>`;
 gravar({
   caminho: "concessionarias.html",
   titulo: "Duplicações por concessionária",
   descricao: `As ${concessionarias.length} concessionárias do mapa, com o que cada uma já tem duplicado e o que ainda precisa duplicar.`,
   corpo: `      <h1>Duplicações por concessionária</h1>
       ${abas("concessionarias.html")}
-      <p>O número à direita é o que está em obra ou previsto em cada concessão. Trechos administrados por órgãos públicos, como DNIT e DERs, aparecem só no <a href="./">mapa</a> e nas páginas de rodovia e de estado.</p>
+      <p>O número à direita é o que está em obra ou previsto em cada concessão, e o comprimento da barra é tudo o que ela tem no mapa. Trechos administrados por órgãos públicos, como DNIT e DERs, aparecem só no <a href="./">mapa</a> e nas páginas de rodovia e de estado.</p>
       <p class="suave">${ESTADUAIS}</p>
-      <ul class="trechos">${concessionarias.map(({ nome, lista }) => {
+      ${CHAVE}
+      <ul class="ranking">${concessionarias.map(({ nome, lista }) => {
         const dupla = kmDuplicado(lista), gat = soma(daCategoria(lista, "gatilho"));
-        return `<li><div><a href="${paginaDaConcessionaria(nome)}">${esc(nome)}</a><span class="suave linha">${[dupla && `${km(dupla)} de pista dupla`, gat && `${km(gat)} por gatilho`].filter(Boolean).join(", ")}</span></div><span class="km">${km(soma(frente(lista)))}</span></li>`;
+        return `<li><a href="${paginaDaConcessionaria(nome)}">${esc(nome)}</a><span class="km">${frente(lista).length ? km(soma(frente(lista))) : ""}</span>${barra(lista, maiorConcessao)}<span class="suave linha">${[dupla && `${km(dupla)} de pista dupla`, gat && `${km(gat)} por gatilho`].filter(Boolean).join(", ")}</span></li>`;
       }).join("\n")}</ul>`,
 });
 
@@ -260,6 +296,13 @@ for (const r of rodovias) {
   const sigla = r.slice(0, 2), nome = sigla === "BR" ? "Federais" : (UFS[sigla] ?? "Outras");
   grupos.set(nome, [...(grupos.get(nome) ?? []), r]);
 }
+/** "br 116", "br116" e "116" acham a BR-116. Sem texto, cada grupo volta a como estava. */
+const PROCURAR = `<script>{
+  const c=document.getElementById("procurar"),g=[...document.querySelectorAll(".grupo")],abertos=g.map((d)=>d.open),so=(t)=>t.toLowerCase().replace(/[^a-z0-9]/g,"");let antes="";
+  c.addEventListener("input",()=>{const t=so(c.value);if(!antes)g.forEach((d,i)=>abertos[i]=d.open);let n=0;
+    g.forEach((d,i)=>{let k=0;for(const li of d.querySelectorAll("li")){li.hidden=!so(li.dataset.nome).includes(t);if(!li.hidden)k++}d.hidden=!k;d.open=t?k>0:abertos[i];n+=k});
+    document.getElementById("nada").hidden=n>0;antes=t});
+}</script>`;
 gravar({
   caminho: "rodovias.html",
   titulo: "Todas as rodovias",
@@ -267,8 +310,17 @@ gravar({
   corpo: `      <h1>Todas as rodovias</h1>
       ${abas("rodovias.html")}
       <p>Cada página tem a extensão por categoria, os prazos e a lista de trechos. Contornos e avenidas sem número de rodovia aparecem só no <a href="./">mapa</a>.</p>
+      <p class="suave">A porcentagem é quanto do que está no mapa já é de pista dupla. Pista simples sem plano de duplicação não entra na conta.</p>
+      ${CHAVE}
+      <p class="procurar"><label for="procurar">Procurar rodovia</label><input id="procurar" type="search" placeholder="BR-116, SP-304…" autocomplete="off" /></p>
+      <p id="nada" role="status" hidden>Nenhuma rodovia com esse nome no mapa.</p>
       ${[...grupos].sort(([a], [b]) => Number(b === "Federais") - Number(a === "Federais") || colacao.compare(a, b))
-        .map(([nome, rs]) => `<h2>${nome}</h2>\n      <ul class="rodovias">${rs.map((r) => `<li><a href="${paginaDaRodovia(r)}">${esc(r)}</a></li>`).join("")}</ul>`).join("\n      ")}`,
+        .map(([nome, rs]) => `<details class="grupo"${nome === "Federais" ? " open" : ""}><summary><h2>${nome}</h2><span class="suave">${rs.length} ${rs.length === 1 ? "rodovia" : "rodovias"}</span></summary>
+      <ul class="rodovias">${rs.map((r) => {
+        const l = trechos.filter((p) => p.rodovias.includes(r));
+        return `<li data-nome="${esc(r)}"><a href="${paginaDaRodovia(r)}">${placa(r)}<span><b>${esc(r)}</b><span class="km">${porcentagemDuplicada(l)}%</span>${barra(l)}<span class="suave linha">${km(soma(l))} no mapa</span></span></a></li>`;
+      }).join("\n")}</ul></details>`).join("\n      ")}
+      ${PROCURAR}`,
 });
 
 // Linha do tempo.
@@ -336,6 +388,82 @@ gravar({
       <p>As concessões estaduais ainda estão em conferência, então os totais de cada ano podem mudar.</p>`,
 });
 
+// Dispositivos por contrato.
+const nomesNoMapa = new Set(concessionarias.map((c) => c.nome));
+const semPagina = [...new Set(dispositivos.map((d) => d.administracao))].filter((n) => !nomesNoMapa.has(n));
+if (semPagina.length) console.warn(`AVISO: há dispositivos de ${semPagina.join(", ")}, que não está mais no mapa com esse nome. Ajuste CONTRATOS em scripts/dispositivos.py.`);
+const comDispositivos = [...new Set(dispositivos.map((d) => d.administracao))].map((nome) => ({ nome, l: doContrato(nome) })).sort((a, b) => b.l.length - a.l.length);
+gravar({
+  caminho: "dispositivos.html",
+  titulo: "Passarelas, trevos e retornos previstos em contrato",
+  descricao: `${numero(dispositivos.length)} passarelas, trevos, retornos e rotatórias que os contratos de concessão mandam construir ou melhorar, com a posição e o prazo.`,
+  corpo: `      <h1>Passarelas, trevos e retornos previstos em contrato</h1>
+      <p>Lemos as tabelas do PER de ${comDispositivos.length} concessões e achamos ${numero(dispositivos.length)} dispositivos. ${LIMITE_DISPOSITIVO}</p>
+      <p>A posição é a coordenada escrita no contrato. Em ${numero(dispositivos.filter((d) => d.aproximado).length)} deles o contrato só dá o quilômetro: aí ela foi calculada pelo sistema do DNIT, corrigida pelas placas de quilômetro do OpenStreetMap quando havia, e pode errar por mais de 1 km. A ficha avisa.</p>
+      <p class="suave">${PER}</p>
+      <ul class="categorias">${quantosDe(dispositivos).map(({ g, l }) => `<li>${simbolo(g.traco)}<b>${g.nome}</b><span class="km">${numero(l.length)}</span></li>`).join("")}</ul>
+      <p class="acoes"><a href="./?dispositivos=1">Ver no mapa</a><a href="./dados/dispositivos.csv" download>Baixar a planilha</a></p>
+
+      <h2>Por concessionária</h2>
+      <ul class="trechos">${comDispositivos.map(({ nome, l }) => `<li><div>${nomesNoMapa.has(nome) ? `<a href="./${paginaDaConcessionaria(nome)}#dispositivos">${esc(nome)}</a>` : esc(nome)}<span class="suave linha">${quantosDe(l).map(({ g, l }) => `${g.nome.replace(" e passagens em desnível", "")}: ${numero(l.length)}`).join(" · ")}</span></div><span class="km">${numero(l.length)}</span></li>`).join("\n")}</ul>
+
+      <h2>O que ficou de fora</h2>
+      <ul>
+        <li>Ecovias Cerrado: o contrato localiza quase tudo pelo nome do lugar, e os retornos só serão definidos na obra.</li>
+        <li>Ecovias Minas Goiás: as obras do contrato tinham prazo até 2020 e a duplicação já foi concluída.</li>
+        <li>Os contornos, a MS-040, a MS-338 e a MS-395 da Caminhos da Celulose, que não dá para localizar pelo quilômetro.</li>
+        <li>O que o contrato manda só estudar ou projetar, sem obrigação de construir.</li>
+        <li>As concessões estaduais, menos CSG, Rota de Santa Maria e Caminhos da Celulose, e os contratos que ainda não lemos.</li>
+        <li>Pontes, viadutos sem ligação entre as pistas, acessos, pontos de ônibus e vias marginais.</li>
+      </ul>
+      <p>Uma concessão com poucos dispositivos aqui não é, por isso, a que menos vai construir. A leitura é em parte automática, em parte copiada à mão, e foi conferida por amostragem. Em 18 dispositivos o ano não pôde ser lido, e a ficha manda olhar a página do PER.</p>`.replace("Em 18", `Em ${dispositivos.filter((d) => !d.ano).length}`),
+});
+
+// Planilhas para baixar.
+const MARCA_BOM = "\ufeff";
+mkdirSync(new URL("dados/", dist), { recursive: true });
+writeFileSync(new URL("dados/trechos.csv", dist), MARCA_BOM + planilha(
+  ["Trecho", "Rodovias", "Categoria", "Administração", "Estados", "Extensão (km)", "Prazo do contrato", "Observação do prazo", "Ano de concessão", "Início da concessão", "Segmento no PER", "Gatilho", "Fonte", "Notas", "Link", "Dados de"],
+  [...trechos].sort((a, b) => colacao.compare(a.titulo, b.titulo) || b.km - a.km).map((p) => {
+    const prazo = textoPrazo(p);
+    return [p.titulo, p.rodovias.join(", "), categoria(p.categoria).nome, p.administracao ?? "não informado", Object.keys(p.ufs).join(", "), p.km, prazo?.valor ?? "", prazo?.avisos.filter((a) => !a.startsWith("Prazo do PER vencido")).join(" ") ?? "",
+      p.ano_concessao, p.inicio_concessao && dia(p.inicio_concessao), p.segmento_per, p.categoria === "gatilho" ? textoGatilho(p.gatilho_vdmaeq) : "", p.fonte, p.notas.join(" "),
+      `${CONFIG.endereco}?trecho=${encodeURIComponent(p.id)}`, resumo.mapa_exportado_em && dia(resumo.mapa_exportado_em)];
+  })));
+writeFileSync(new URL("dados/dispositivos.csv", dist), MARCA_BOM + planilha(
+  ["Dispositivo", "Obra", "Rodovia", "Km", "Estado", "Concessionária", "Limite do contrato", "Ano de concessão", "Página do PER", "Latitude", "Longitude", "Posição"],
+  dispositivos.map((d) => [d.tipo, d.melhoria ? "melhoria" : "implantação", d.rodovia ?? "não informado", d.km, d.uf ?? "não informado", d.administracao, prazoDoDispositivo(d, inicios.get(d.administracao)), d.ano, d.pagina, d.lat, d.lon, d.aproximado ? "aproximada, calculada pelo km" : "do contrato"])));
+
+// Código para pôr o mapa em outro site.
+gravar({
+  caminho: "incorporar.html",
+  titulo: "Pôr o mapa no seu site",
+  descricao: "Código pronto para mostrar o mapa das rodovias duplicadas em outro site, inteiro ou filtrado.",
+  corpo: `      <h1>Pôr o mapa no seu site</h1>
+      <p>Copie o código e cole na página, no modo HTML. O mapa se atualiza sozinho.</p>
+      <div class="incorporar">
+        <label>O que mostrar<select id="o-que"><option value="">O Brasil inteiro</option>
+          <optgroup label="Estados">${estados.map((e) => e.uf).sort((a, b) => colacao.compare(UFS[a]!, UFS[b]!)).map((u) => `<option value="uf=${u}">${esc(UFS[u]!)}</option>`).join("")}</optgroup>
+          <optgroup label="Concessionárias">${concessionarias.map((c) => `<option value="administracao=${esc(encodeURIComponent(c.nome))}">${esc(c.nome)}</option>`).join("")}</optgroup>
+          <optgroup label="Rodovias">${rodovias.map((r) => `<option value="rodovia=${esc(encodeURIComponent(r))}">${esc(r)}</option>`).join("")}</optgroup></select></label>
+        <label>Altura, em pixels<input id="altura" type="number" min="300" max="1200" step="50" value="500" /></label>
+      </div>
+      <label for="codigo">Código</label>
+      <textarea id="codigo" class="codigo" rows="4" readonly spellcheck="false"></textarea>
+      <p class="acoes"><button type="button" id="copiar-codigo">Copiar o código</button></p>
+      <p id="copiado" role="status"></p>
+      <h2>Como fica</h2>
+      <iframe id="amostra-mapa" class="amostra-mapa" title="Mapa de Rodovias Duplicadas do Brasil" height="500" loading="lazy"></iframe>
+      <script>{
+        const v=(i)=>document.getElementById(i),quadro=v("amostra-mapa");
+        const fazer=()=>{const q="?incorporar=1"+(v("o-que").value?"&"+v("o-que").value:""),h=Math.min(1200,Math.max(300,Number(v("altura").value)||500));
+          v("codigo").value='<iframe src="${CONFIG.endereco}'+q.replaceAll("&","&amp;")+'" width="100%" height="'+h+'" style="border:0" loading="lazy" title="Mapa de Rodovias Duplicadas do Brasil"></iframe>';
+          quadro.height=h;if(quadro.getAttribute("src")!=="./"+q)quadro.src="./"+q;v("copiado").textContent=""};
+        v("o-que").addEventListener("change",fazer);v("altura").addEventListener("change",fazer);fazer();
+        v("copiar-codigo").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(v("codigo").value);v("copiado").textContent="Código copiado."}catch{v("codigo").select();v("copiado").textContent="Selecionei o código: copie com Ctrl+C."}});
+      }</script>`,
+});
+
 // Trechos por gatilho ao lado da contagem de tráfego do DNIT.
 const trafego = json("public/dados/trafego.json") as Trafego;
 const porGatilho = daCategoria(trechos, "gatilho");
@@ -399,11 +527,11 @@ gravar({
   corpo: `      <h1>Novidades do mapa</h1>
       <p>O que mudou a cada atualização. <strong>Uma mudança no mapa pode ser obra que andou ou só uma correção de dados</strong>, como um prazo conferido no contrato.</p>
       <p class="suave">${LIMITE} Diferenças de menos de 1 km no traçado não entram.</p>
-      ${historico.map(({ data, mudancas }) => `<h2>${dia(data)}</h2>
+      ${historico.map(({ data, mudancas }, i) => `<details class="grupo"${i ? "" : " open"}><summary><h2>${dia(data)}</h2><span class="suave">${mudancas.length} ${mudancas.length === 1 ? "mudança" : "mudanças"}</span></summary>
       ${GRUPOS.map(([tipo, nome, texto]) => {
         const l = mudancas.filter((m) => m.tipo === tipo);
         return l.length ? `<h3>${nome}</h3>\n      <ul class="trechos">${l.map((m) => linhaDaMudanca(m, texto)).join("\n")}</ul>` : "";
-      }).join("\n      ")}`).join("\n      ") || "<p>Nenhuma mudança registrada ainda.</p>"}`,
+      }).join("\n      ")}</details>`).join("\n      ") || "<p>Nenhuma mudança registrada ainda.</p>"}`,
 });
 
 // O aviso de vencido só interessa às páginas com prazo.
@@ -414,7 +542,7 @@ for (const c of feitas) {
 const mudou = resumo.mapa_exportado_em ? `<lastmod>${resumo.mapa_exportado_em}</lastmod>` : "";
 writeFileSync(new URL("sitemap.xml", dist), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", "sobre.html", ...feitas].map((c) => `<url><loc>${CONFIG.endereco}${c}</loc>${mudou}</url>`).join("\n")}
+${["", "sobre.html", "viagem.html", ...feitas].map((c) => `<url><loc>${CONFIG.endereco}${c}</loc>${mudou}</url>`).join("\n")}
 </urlset>
 `);
 console.log(`${rodovias.length} páginas de rodovia, ${estados.length} de estado e ${concessionarias.length} de concessionária, listas, linha do tempo e novidades prontas.`);

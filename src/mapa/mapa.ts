@@ -1,17 +1,15 @@
-import { AttributionControl, Map as Mapa, Marker, NavigationControl, setWorkerUrl } from "maplibre-gl";
+import { AttributionControl, Map as Mapa, Marker, NavigationControl } from "maplibre-gl";
 import type { ExpressionSpecification, GeoJSONSource, PointLike, StyleSpecification } from "maplibre-gl";
-import "maplibre-gl/dist/maplibre-gl.css";
-import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
-import type { Feature } from "geojson";
+import "./trabalhador.ts";
+import type { Feature, FeatureCollection } from "geojson";
 import { CONFIG } from "../config.ts";
 import { CATEGORIAS, categoria } from "../dados/categorias.ts";
+import { type Dispositivo, GRUPOS } from "../dados/dispositivos.ts";
 import type { Trecho, Trechos } from "../dados/tipos.ts";
 import { celular } from "../interface/html.ts";
 import type { Estado } from "../url.ts";
 import { linhas, meio } from "./geometria.ts";
 import { FUNDO_VAZIO, vigiarFundo } from "./fundo.ts";
-
-setWorkerUrl(workerUrl);
 
 const MAX_PONTOS = 40;
 const VOO_MS = 1500;
@@ -33,8 +31,10 @@ export interface Opcoes {
   posicao: Posicao | null;
   /** Avisa quando o mapa para de se mover. */
   aoMover: (p: Posicao) => void;
-  aoEscolher: (p: Trecho | null, ponto: [number, number]) => void;
-  dica: (p: Trecho | null, x: number, y: number) => void;
+  aoEscolher: (p: Trecho | Dispositivo | null, ponto: [number, number]) => void;
+  dica: (p: Trecho | Dispositivo | null, x: number, y: number) => void;
+  /** Dentro de outro site: a roda do mouse e um dedo só continuam rolando a página. */
+  incorporado: boolean;
 }
 
 export async function criarMapa(o: Opcoes) {
@@ -51,11 +51,15 @@ export async function criarMapa(o: Opcoes) {
     pitchWithRotate: false,
     touchPitch: false,
     attributionControl: false,
+    cooperativeGestures: o.incorporado,
     locale: {
       "NavigationControl.ZoomIn": "Aproximar",
       "NavigationControl.ZoomOut": "Afastar",
       "AttributionControl.ToggleAttribution": "Mostrar ou ocultar créditos",
       "Map.Title": "Mapa das rodovias",
+      "CooperativeGesturesHandler.WindowsHelpText": "Use Ctrl e a roda do mouse para aproximar o mapa",
+      "CooperativeGesturesHandler.MacHelpText": "Use ⌘ e a roda do mouse para aproximar o mapa",
+      "CooperativeGesturesHandler.MobileHelpText": "Use dois dedos para mover o mapa",
     },
   });
   mapa.touchZoomRotate.disableRotation();
@@ -158,19 +162,30 @@ export async function criarMapa(o: Opcoes) {
     return menor;
   }
 
+  let dispositivos: Dispositivo[] = [];
+  function dispositivoEm(x: number, y: number, folga: number): Dispositivo | undefined {
+    if (!mapa.getLayer("dispositivos")) return undefined;
+    const achados = mapa.queryRenderedFeatures([[x - folga, y - folga], [x + folga, y + folga]], { layers: ["dispositivos"] });
+    const d = (i: number) => {
+      const p = mapa.project([dispositivos[i]!.lon, dispositivos[i]!.lat]);
+      return Math.hypot(p.x - x, p.y - y);
+    };
+    return dispositivos[achados.map((f) => f.id as number).sort((a, b) => d(a) - d(b))[0] ?? -1];
+  }
+
   mapa.on("click", (e) => {
     const toque = (e.originalEvent as PointerEvent).pointerType === "touch" || matchMedia("(pointer: coarse)").matches;
     const f = perto(e.point.x, e.point.y, toque ? 20 : 10);
-    o.aoEscolher(f?.properties ?? null, [e.lngLat.lng, e.lngLat.lat]);
+    o.aoEscolher(dispositivoEm(e.point.x, e.point.y, toque ? 8 : 1) ?? f?.properties ?? null, [e.lngLat.lng, e.lngLat.lat]);
   });
   if (matchMedia("(hover: hover)").matches) {
     let quadro = 0;
     mapa.on("mousemove", (e) => {
       cancelAnimationFrame(quadro);
       quadro = requestAnimationFrame(() => {
-        const f = e.originalEvent.buttons ? null : perto(e.point.x, e.point.y, 6);
+        const f = e.originalEvent.buttons ? null : (dispositivoEm(e.point.x, e.point.y, 1) ?? perto(e.point.x, e.point.y, 6)?.properties);
         mapa.getCanvas().style.cursor = f ? "pointer" : "";
-        o.dica(f?.properties ?? null, e.point.x, e.point.y);
+        o.dica(f ?? null, e.point.x, e.point.y);
       });
     });
     mapa.on("mouseout", () => {
@@ -218,6 +233,26 @@ export async function criarMapa(o: Opcoes) {
         }),
       });
     },
+    /** Desenha os dispositivos; nulo esconde. */
+    mostrarDispositivos(lista: Dispositivo[] | null) {
+      dispositivos = lista ?? [];
+      const dados: FeatureCollection = {
+        type: "FeatureCollection",
+        features: dispositivos.map((d, id) => ({ type: "Feature", id, properties: { grupo: d.grupo }, geometry: { type: "Point", coordinates: [d.lon, d.lat] } })),
+      };
+      const fonte = mapa.getSource<GeoJSONSource>("dispositivos");
+      if (fonte) return void fonte.setData(dados);
+      if (!lista) return;
+      for (const g of GRUPOS) mapa.addImage(`dispositivo-${g.id}`, simbolo(g.traco), { pixelRatio: 2 });
+      mapa.addSource("dispositivos", { type: "geojson", data: dados });
+      mapa.addLayer({
+        id: "dispositivos", type: "symbol", source: "dispositivos", minzoom: ZOOM_DISPOSITIVOS,
+        layout: {
+          "icon-image": ["concat", "dispositivo-", ["get", "grupo"]], "icon-allow-overlap": true, "icon-ignore-placement": true,
+          "icon-size": ["interpolate", ["linear"], ["zoom"], ZOOM_DISPOSITIVOS, 0.55, 11, 1],
+        },
+      });
+    },
     marcarCidade(nome: string | null, ponto?: [number, number]) {
       cidade?.remove();
       cidade = undefined;
@@ -257,5 +292,27 @@ export async function criarMapa(o: Opcoes) {
   };
 }
 
-/** No celular a busca cobre o alto do mapa. */
-const alto = () => (celular.matches ? 84 : 40);
+/** Abaixo disto os símbolos virariam uma mancha. */
+export const ZOOM_DISPOSITIVOS = 7;
+
+/** O mesmo desenho da legenda, em imagem para o mapa. */
+function simbolo(traco: string): ImageData {
+  const tela = document.createElement("canvas");
+  tela.width = tela.height = 48;
+  const c = tela.getContext("2d")!;
+  c.scale(2, 2);
+  c.beginPath();
+  c.arc(12, 12, 11, 0, 7);
+  c.fillStyle = "#fff";
+  c.fill();
+  c.strokeStyle = "#16191b";
+  c.lineWidth = 1.5;
+  c.stroke();
+  c.lineWidth = 2;
+  c.lineCap = c.lineJoin = "round";
+  c.stroke(new Path2D(traco));
+  return c.getImageData(0, 0, 48, 48);
+}
+
+/** No celular a busca e os filtros cobrem o alto do mapa. */
+const alto = () => (celular.matches ? 128 : 40);

@@ -51,6 +51,9 @@ npm run dev
 | `python3 scripts/buscar_mapa.py` | baixa o mapa do My Maps, se mudou |
 | `python3 scripts/converter.py` | gera os dados do site a partir do KMZ |
 | `python3 -m unittest discover testes` | testa o conversor |
+| `python3 scripts/dispositivos.py PASTA` | lê nos PERs passarelas, trevos e retornos; precisa de `pip install pymupdf`; só quando chegar contrato novo |
+| `python3 scripts/posicao_do_km.py` | calcula a posição dos dispositivos que o contrato só localiza pelo quilômetro (`dados/dispositivos-transcritos.txt`); antes do anterior |
+| `python3 scripts/malha.py PASTA` | refaz a malha da página da viagem com dados do OpenStreetMap; baixa uns 330 MB; uma vez por ano basta |
 | `npm test` | testa filtros, busca, prazos e links |
 | `npm run build` | monta o site em `dist/`, com as páginas por rodovia, estado e concessionária, a linha do tempo e as novidades |
 | `npm run preview` | abre o site montado; em `npm run dev` essas páginas não existem |
@@ -98,5 +101,6 @@ A imagem de prévia é fixa. Ela não muda quando o mapa é atualizado.
 ## Créditos
 
 - Mapa de fundo: [OpenFreeMap](https://openfreemap.org), com dados do [OpenStreetMap](https://www.openstreetmap.org/copyright).
+- Caminhos da página da viagem (`public/dados/malha.bin`): © colaboradores do OpenStreetMap, licença [ODbL](https://opendatacommons.org/licenses/odbl/).
 - Divisas dos estados: [click_that_hood](https://github.com/codeforgermany/click_that_hood) (MIT), simplificadas.
 - Cidades: [municipios-brasileiros](https://github.com/kelvins/municipios-brasileiros) (MIT).

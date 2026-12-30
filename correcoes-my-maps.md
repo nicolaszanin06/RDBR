@@ -657,3 +657,68 @@ Os oito trechos da Eixo SP que já têm data no mapa conferem com o vigente. Ent
 
 - **Via Raposo (SP-270, 151 km):** o contrato remete ao Anexo 21, que não está publicado na página.
 - **Via Colinas (SP-127, 18 km):** o aditivo 29/2025 aprovou um cronograma novo, mas a tabela não foi publicada junto.
+
+## 10. Concessões gaúchas e SP-300 (lidos em 29/12/2026)
+
+Os contratos estão nas páginas da [AGERGS](https://agergs.rs.gov.br/rodovias-concedidas) e do [RS Parcerias](https://parcerias.rs.gov.br/rodovias). Tudo isto está no KMZ da pasta `mapa-corrigido-4`.
+
+### 10.1 CSG: tabela 12 do PER, p. 32. Início da concessão: 01/02/2023
+
+| Trecho no mapa | Segmento | Prazo |
+|---|---|---|
+| ERS-122, 11,0 km, em obras | km 69,08 a 80,04 | até jan/2026 (3º ano), adiamento em análise |
+| RSC-453, 17,4 km, em obras | km 101,43 a 119,39 | até jan/2026 (3º ano), adiamento em análise |
+| ERS-122, 20,7 km | km 39,09 a 59,92 | até jan/2027 (4º ano) |
+| BR-470, 27,6 km: dividir em quatro | km 220,5 a 223,1 | até jan/2027 (4º ano) |
+| | km 223,1 a 228,4 | até jan/2028 (5º ano) |
+| | km 228,4 a 233,5 | até jan/2029 (6º ano) |
+| | ERS-446, km 0 a 14,84 | até jan/2030 (7º ano) |
+| RSC-287, 21,3 km: dividir em dois | km 0 a 7,11 | até jan/2028 (5º ano) |
+| | km 7,11 a 21,49 | até jan/2030 (7º ano) |
+| ERS-240, 20,3 km: dividir em três | km 31,8 a 33,58 | até jan/2026 (3º ano) |
+| | km 18,93 a 31,8 | até jan/2029 (6º ano) |
+| | km 13,2 a 18,93 | até jan/2028 (5º ano) |
+
+- O pedido de 15 meses a mais é de 2025 (Portal Adesso, set/2025). Não achei decisão nem aditivo mudando os prazos.
+- A dúvida: em fev/2026 a concessionária disse que a obra da RSC-453 começaria no segundo semestre (Rádio Caxias). Confirmar se já começou.
+
+### 10.2 Rota de Santa Maria: tabelas 2 e 3 do PER, p. 35 e 36. Início da concessão: 31/08/2021
+
+| Trecho no mapa (RSC-287) | Segmento | Prazo |
+|---|---|---|
+| 42,1 km | km 36,76 a 78,51 | até ago/2027 (6º ano) |
+| 19,0 km, em obras | km 78,51 a 97,7 | até ago/2027 (6º ano) |
+| 10,5 km, em obras | km 104,65 a 115,7 | até ago/2029 (8º ano) |
+| 19,4 km e 2,1 km (em obras) | km 115,7 a 137,58 | até ago/2029 (8º ano) |
+| 95,2 km: dividir em quatro | km 137,58 a 141,49 | até ago/2025 (4º ano) |
+| | km 141,49 a 158,16 | até ago/2030 (9º ano) |
+| | km 158,16 a 197,21 | até ago/2042 (21º ano) |
+| | km 197,21 a 232,54 | até ago/2041 (20º ano) |
+
+- Do km 158,16 ao 232,54 a obra é obrigatória, mas pode ser antecipada pelo tráfego. Por isso continua como prevista, e não por gatilho.
+- Em jul/2026 o Estado e a concessionária anunciaram datas para partes em obras, até abr/2028. Não é aditivo, e o prazo do mapa é o do contrato.
+
+### 10.3 SP-300, Laranjal Paulista
+
+Cortar a linha cinza de 89,4 km em -23.06484, -47.82062 (km 172) e -23.04085, -47.82943 (km 175) e passar o meio para prevista, `até abr/2031 (data proposta)`. É o item 9.4.
+
+## 11. Projetos do DNIT que faltam no mapa (conferido em 29/12/2026)
+
+São editais para contratar o *projeto* da duplicação. Pelo critério do mapa, entram como **Projetada ou em discussão**. As datas são as de abertura do edital, não as da obra.
+
+| Rodovia | Trecho no edital | Edital | Abertura | No mapa hoje |
+|---|---|---|---|---|
+| BR-343/PI | Luís Correia ao entroncamento da BR-402 | 00398/2026 | 05/01/2027 | falta |
+| BR-262/MG | João Monlevade à divisa ES/MG | 0526/25 | 24/02/2026 | falta em Minas; no mapa a linha cinza só vai de Conceição do Castelo até perto de Durandé |
+| BR-242 e BR-420/BA | Ponte do Funil a Nazaré, e Castro Alves à BR-116 | 0135/26 | 11/06/2026 | falta |
+| BR-104/PB | Cuité a Campina Grande | 0528/25 | 25/02/2026 | falta; a linha de 69 km que existe é o outro lado, de Campina Grande a Alcantil |
+| BR-424/PE | Arcoverde a Garanhuns | 0530/25 | suspenso | falta; melhor esperar o edital voltar |
+| BR-158/RS | não informado no aviso | 00399/2026 | 23/12/2026 | falta; é preciso abrir o edital para saber o trecho |
+| BR-476/PR | três lotes, trecho não informado no aviso | 0468/25 | não anotada | é preciso abrir o edital |
+
+A BR-316/MA, de Peritoró a Caxias (edital 0276/25), já está no mapa.
+
+Conferir também:
+
+- **BR-316/AL, 11,4 km "Em duplicação" entre Pilar e Santa Luzia do Norte:** a licitação da obra do lote 1B só abre em 19/01/2027. Se a linha for esse lote, ela deveria ser "Duplicação prevista".
+- **BR-262/ES, lote 2 (km 50,8 a 86,9):** a licitação da obra abre em 29/03/2027. O mapa está certo como prevista.

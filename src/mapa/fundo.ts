@@ -71,7 +71,7 @@ export function vigiarFundo(mapa: Mapa, temFundo: boolean) {
   };
   if (!temFundo) return mostrar(true);
 
-  const proprias = new Set(["trechos", "selecionado", "pontos", "estados"]);
+  const proprias = new Set(["trechos", "selecionado", "pontos", "estados", "dispositivos", "rota"]);
   const relogio = setTimeout(() => mostrar(true), CONFIG.esperaFundoMs);
   mapa.on("error", (e) => {
     const { sourceId, tile } = e as { sourceId?: string; tile?: unknown };

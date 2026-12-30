@@ -1,4 +1,5 @@
 import type { Cidade } from "./busca.ts";
+import type { Dispositivo } from "./dispositivos.ts";
 import type { Trechos } from "./tipos.ts";
 import type { Contagem, Trafego } from "./trafego.ts";
 
@@ -14,6 +15,16 @@ export async function carregarCidades(): Promise<Cidade[]> {
   const r = await fetch("./dados/cidades.json");
   if (!r.ok) throw new Error(`cidades.json respondeu ${r.status}`);
   return (await r.json()) as Cidade[];
+}
+
+let dispositivos: Promise<Dispositivo[] | null> | undefined;
+
+/** Só é buscado quando a pessoa liga os dispositivos na legenda. Nulo se falhar. */
+export async function carregarDispositivos(): Promise<Dispositivo[] | null> {
+  dispositivos ??= fetch("./dados/dispositivos.json").then((r) => (r.ok ? (r.json() as Promise<Dispositivo[]>) : null)).catch(() => null);
+  const d = await dispositivos;
+  if (!d) dispositivos = undefined;
+  return d;
 }
 
 let trafego: Promise<Trafego | null> | undefined;

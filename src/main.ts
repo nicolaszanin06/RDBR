@@ -1,12 +1,14 @@
 import "@fontsource-variable/overpass/wght.css";
 import "./estilo.css";
 import { buscar, criarIndice, indiceCidades, type Resultado } from "./dados/busca.ts";
-import { carregarCidades, carregarTrechos, linkAtual } from "./dados/carregar.ts";
+import { carregarCidades, carregarDispositivos, carregarTrechos, linkAtual } from "./dados/carregar.ts";
 import { categoria } from "./dados/categorias.ts";
+import { type Dispositivo, ehDispositivo, iniciosDeConcessao, prazoDoDispositivo } from "./dados/dispositivos.ts";
 import { emUso, type Filtros, filtrando, kmNoFiltro, opcoes, passa, passaSemCategoria, SEM_ADMINISTRACAO, semFiltros, totais } from "./dados/filtros.ts";
 import { km, numero } from "./dados/formato.ts";
 import type { Trecho, Trechos } from "./dados/tipos.ts";
 import { montarBusca } from "./interface/busca.ts";
+import { mostrarDispositivo } from "./interface/dispositivo.ts";
 import { mostrarFicha } from "./interface/ficha.ts";
 import { montarFiltros } from "./interface/filtros.ts";
 import { celular, el, esc } from "./interface/html.ts";
@@ -20,22 +22,38 @@ import { escreverUrl, lerUrl } from "./url.ts";
 
 let controle: Awaited<ReturnType<typeof criarMapa>> | undefined;
 let trechos: Trechos["features"] = [];
+let inicios = new Map<string, string>();
+let zoomDispositivos = 0;
 let indice: ReturnType<typeof criarIndice> | undefined;
 let cidades: ReturnType<typeof indiceCidades> = [];
 let campos: ReturnType<typeof montarFiltros> | undefined;
 
 /** Tudo o que está na tela e no endereço. */
-let { filtros, trecho: aberto, mapa: posicao } = lerUrl(location.search);
+let { filtros, trecho: aberto, mapa: posicao, dispositivos: comDispositivos } = lerUrl(location.search);
 
-const endereco = () => location.pathname + escreverUrl({ filtros, trecho: aberto, mapa: posicao });
+/** Dentro de outro site, pelo código da página incorporar.html. */
+const incorporado = new URLSearchParams(location.search).has("incorporar");
+if (incorporado) {
+  document.documentElement.classList.add("incorporado");
+  // Os links da ficha abrem em outra aba, e não dentro do quadro.
+  document.head.append(Object.assign(document.createElement("base"), { target: "_blank" }));
+  const abrir = el<HTMLAnchorElement>("abrir-site");
+  abrir.hidden = false;
+  for (const e of ["pointerdown", "focus"]) abrir.addEventListener(e, () => (abrir.href = endereco()));
+}
+
+const estado = (mapa: Posicao | null) => escreverUrl({ filtros, trecho: aberto, mapa, dispositivos: comDispositivos });
+const endereco = () => location.pathname + estado(posicao);
+/** No quadro de outro site o endereço fica como veio, para não mexer no histórico da página. */
+const trocarEndereco = () => incorporado || history.replaceState(null, "", endereco());
 
 /** Filtros e fichas criam um passo no histórico; mover o mapa só atualiza o passo atual. */
-let semMapa = escreverUrl({ filtros, trecho: aberto, mapa: null });
+let semMapa = estado(null);
 let agrupando = false;
 function gravar() {
   if (agrupando) return;
-  const novo = escreverUrl({ filtros, trecho: aberto, mapa: null });
-  if (novo === semMapa) return history.replaceState(null, "", endereco());
+  const novo = estado(null);
+  if (novo === semMapa || incorporado) return trocarEndereco();
   semMapa = novo;
   history.pushState(null, "", endereco());
 }
@@ -53,7 +71,7 @@ let espera: ReturnType<typeof setTimeout> | undefined;
 function gravarPosicao(p: Posicao) {
   posicao = p;
   clearTimeout(espera);
-  espera = setTimeout(() => history.replaceState(null, "", endereco()), 250);
+  espera = setTimeout(trocarEndereco, 250);
 }
 
 const painel = montarPainel((focoVoltou) => {
@@ -63,12 +81,37 @@ const painel = montarPainel((focoVoltou) => {
   gravar();
 });
 
-const legenda = montarLegenda(el("legenda"), (c) => {
+const legenda = montarLegenda((c) => {
   const categorias = new Set(filtros.categorias);
   if (!categorias.delete(c)) categorias.add(c);
   aplicar({ categorias }, false);
   gravar();
+}, () => {
+  comDispositivos = !comDispositivos;
+  void atualizarDispositivos(true);
+  gravar();
 });
+legenda.dispositivos(comDispositivos);
+
+/** Mostra os dispositivos que passam nos filtros de lugar e de administração. */
+async function atualizarDispositivos(avisar = false) {
+  legenda.dispositivos(comDispositivos);
+  if (!comDispositivos) return controle?.mostrarDispositivos(null);
+  const todos = await carregarDispositivos();
+  if (!comDispositivos || !controle) return;
+  if (!todos) {
+    comDispositivos = false;
+    legenda.dispositivos(false);
+    gravar();
+    return recado("Não foi possível carregar os dispositivos. Confira sua conexão.");
+  }
+  const { uf, rodovia, administracao } = filtros;
+  const lista = todos.filter((d) => (!uf || d.uf === uf) && (!rodovia || d.rodovia === rodovia) && (!administracao || d.administracao === administracao));
+  controle.mostrarDispositivos(lista);
+  if (!avisar) return;
+  if (!lista.length) recado("Nenhum dispositivo com esses filtros.");
+  else if (controle.mapa.getZoom() < zoomDispositivos) recado("Aproxime o mapa para ver os dispositivos.");
+}
 
 const lista = montarLista((id) => {
   painel.mostrarFichaDaLista(document.activeElement as HTMLElement);
@@ -87,13 +130,24 @@ el("limpar").addEventListener("click", () => {
   aplicar(semFiltros(), false);
   controle?.voltarAoBrasil();
   gravar();
-  el("filtros").querySelector("select")?.focus({ preventScroll: true });
+  focarFiltros();
 });
+
+const focarFiltros = () => el("filtros").querySelector("select")?.focus({ preventScroll: true });
+
+/** No computador a lista só abre quando há filtro ou quando a pessoa pede; no celular ela tem o próprio painel. */
+function abrirLista(sim: boolean) {
+  el("v-lista").classList.toggle("fechada", !sim);
+  el("ver-lista").setAttribute("aria-expanded", String(sim));
+  el("ver-lista").textContent = sim ? "Fechar lista" : "Ver em lista";
+}
+el("ver-lista").addEventListener("click", () => abrirLista(el("v-lista").classList.contains("fechada")));
 
 document.querySelector(".pular")!.addEventListener("click", (e) => {
   e.preventDefault();
   if (celular.matches) painel.mostrar("lista");
   else painel.fecharFicha();
+  abrirLista(true);
   el("t-lista").focus();
 });
 
@@ -105,6 +159,7 @@ addEventListener("popstate", () => {
   passo(() => {
     painel.fecharFicha();
     posicao = e.mapa;
+    comDispositivos = e.dispositivos;
     aplicar(validos(e.filtros), false);
     const p = e.trecho ? acharTrecho(e.trecho) : undefined;
     if (p) mostrarTrecho(p);
@@ -127,6 +182,7 @@ function validos(f: Filtros): Filtros {
   };
 }
 
+let filtrosAntes = 0;
 /** Muda os filtros e atualiza mapa, legenda, lista e totais. */
 function aplicar(mudanca: Partial<Filtros>, enquadrar: boolean) {
   filtros = { ...filtros, ...mudanca };
@@ -138,7 +194,8 @@ function aplicar(mudanca: Partial<Filtros>, enquadrar: boolean) {
   legenda.atualizar(filtros.categorias, totais(semCategoria, filtros));
   lista.atualizar(visiveis);
   const n = emUso(filtros);
-  el("abrir-filtros").textContent = n ? `Filtros (${n})` : "Filtros";
+  if (n !== filtrosAntes) abrirLista(n > 0);
+  filtrosAntes = n;
   el("limpar").hidden = !filtrando(filtros);
   el("resultado").innerHTML = visiveis.length
     ? `<b>${numero(visiveis.length)}</b> ${visiveis.length === 1 ? "trecho" : "trechos"}, <b>${km(visiveis.reduce((s, p) => s + kmNoFiltro(p, filtros), 0))}</b>`
@@ -148,6 +205,7 @@ function aplicar(mudanca: Partial<Filtros>, enquadrar: boolean) {
 
   controle?.marcarCidade(null);
   controle?.filtrar(filtrando(filtros) ? ids : null);
+  void atualizarDispositivos();
   if (enquadrar) controle?.enquadrar(ids, painel.cobre());
 }
 
@@ -181,8 +239,16 @@ function prepararCidades() {
 }
 
 /** Clique ou toque no mapa. */
-function escolher(p: Trecho | null, ponto: [number, number]) {
+function escolher(p: Trecho | Dispositivo | null, ponto: [number, number]) {
   if (!p) return painel.fecharFicha();
+  if (ehDispositivo(p)) {
+    painel.mostrar("ficha");
+    aberto = null;
+    controle?.destacar(null);
+    mostrarDispositivo(el("v-ficha"), p, inicios.get(p.administracao), painel.voltar);
+    controle?.revelar(ponto, painel.cobre());
+    return gravar();
+  }
   mostrarTrecho(p);
   controle?.revelar(ponto, painel.cobre());
   gravar();
@@ -207,7 +273,7 @@ function abrirFicha(p: Trecho) {
 
 async function compartilhar(p: Trecho): Promise<string> {
   // Só o trecho: os filtros de quem manda atrapalhariam quem recebe.
-  const url = new URL(escreverUrl({ filtros: semFiltros(), trecho: p.id, mapa: null }), location.href).href;
+  const url = new URL(escreverUrl({ filtros: semFiltros(), trecho: p.id, mapa: null, dispositivos: false }), location.href).href;
   if (navigator.share && matchMedia("(pointer: coarse)").matches) {
     try {
       await navigator.share({ title: `${p.titulo}: ${categoria(p.categoria).nome}`, url });
@@ -231,11 +297,11 @@ function recado(texto: string) {
   setTimeout(() => (r.hidden = true), 8000);
 }
 
-function dica(p: Trecho | null, x: number, y: number) {
+function dica(p: Trecho | Dispositivo | null, x: number, y: number) {
   const d = el("dica");
   d.hidden = !p;
   if (!p) return;
-  d.innerHTML = `<b>${esc(p.titulo)}</b>${p.administracao ? ` · ${esc(p.administracao)}` : ""}<br>${categoria(p.categoria).nome}, ${numero(p.km, 1)} km`;
+  d.innerHTML = ehDispositivo(p) ? `<b>${esc(p.tipo)}</b><br>${esc(prazoDoDispositivo(p, inicios.get(p.administracao)))}` : `<b>${esc(p.titulo)}</b>${p.administracao ? ` · ${esc(p.administracao)}` : ""}<br>${categoria(p.categoria).nome}, ${numero(p.km, 1)} km`;
   const largura = el("mapa").clientWidth;
   d.style.transform = `translate(${Math.min(x + 14, largura - d.offsetWidth - 8)}px, ${Math.max(8, y - d.offsetHeight - 12)}px)`;
 }
@@ -262,6 +328,8 @@ async function iniciar() {
     trechos = dados.features;
     const propriedades = trechos.map((f) => f.properties);
     indice = criarIndice(propriedades);
+    inicios = iniciosDeConcessao(propriedades);
+    zoomDispositivos = modulo.ZOOM_DISPOSITIVOS;
     campos ??= montarFiltros(el("filtros"), opcoes(propriedades), (f) => {
       aplicar(f, true);
       gravar();
@@ -275,13 +343,13 @@ async function iniciar() {
       aberto = null;
       avisoDoLink = "O trecho deste link não está mais no mapa. Ele pode ter sido redesenhado; tente a busca.";
     }
-    semMapa = escreverUrl({ filtros, trecho: aberto, mapa: null });
-    history.replaceState(null, "", endereco());
+    semMapa = estado(null);
+    trocarEndereco();
     caixa.refazer();
     try {
       controle = await modulo.criarMapa({
         alvo: el("mapa"), trechos: dados, fundo, posicao, aoMover: gravarPosicao,
-        aoEscolher: (p, ponto) => escolher(p, ponto), dica,
+        aoEscolher: (p, ponto) => escolher(p, ponto), dica, incorporado,
       });
     } catch (e) {
       console.error(e);
@@ -294,6 +362,7 @@ async function iniciar() {
       controle.destacar(aberto);
       if (!posicao) controle.enquadrar([aberto], painel.cobre());
     }
+    void atualizarDispositivos();
     aviso.hidden = true;
     if (!avisoDoLink && !lista.tamanho()) avisoDoLink = "Nenhum trecho com os filtros deste link.";
     if (avisoDoLink) recado(avisoDoLink);

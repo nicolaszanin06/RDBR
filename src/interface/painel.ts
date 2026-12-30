@@ -1,6 +1,6 @@
 import { celular, el } from "./html.ts";
 
-export type Vista = "filtros" | "legenda" | "lista" | "ficha";
+export type Vista = "legenda" | "lista" | "ficha";
 
 /**
  * O mesmo painel fica fixo à esquerda no computador e sobe de baixo no celular,
@@ -10,7 +10,7 @@ export function montarPainel(aoSairDaFicha: (focoVoltou: boolean) => void) {
   const painel = el("painel");
   const conteudo = el("painel-conteudo");
   const altura = el<HTMLButtonElement>("painel-altura");
-  let vista: Vista = "filtros";
+  let vista: Vista = "legenda";
   /** Botão da barra do celular que abriu o painel. */
   let origem: HTMLElement | null = null;
   /** Para onde a ficha volta quando foi aberta pela lista. */
@@ -53,7 +53,7 @@ export function montarPainel(aoSairDaFicha: (focoVoltou: boolean) => void) {
     if (vista === "ficha" && volta && !celular.matches) return voltar();
     const eraFicha = vista === "ficha";
     const focoDentro = painel.contains(document.activeElement);
-    mostrar("filtros");
+    mostrar("legenda");
     painel.classList.remove("aberto");
     if (eraFicha) aoSairDaFicha(!focoDentro);
     else if (celular.matches && focoDentro) origem?.focus();
@@ -61,7 +61,7 @@ export function montarPainel(aoSairDaFicha: (focoVoltou: boolean) => void) {
 
   altura.addEventListener("click", () => expandir(!painel.classList.contains("expandido")));
   el("painel-fechar").addEventListener("click", fechar);
-  for (const v of ["filtros", "legenda", "lista"] as const)
+  for (const v of ["legenda", "lista"] as const)
     el(`abrir-${v}`).addEventListener("click", () => {
       origem = el(`abrir-${v}`);
       mostrar(v);

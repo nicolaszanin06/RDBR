@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { semFiltros } from "../src/dados/filtros.ts";
 import { escreverUrl, type Estado, lerUrl } from "../src/url.ts";
 
-const vazio: Estado = { filtros: semFiltros(), trecho: null, mapa: null };
+const vazio: Estado = { filtros: semFiltros(), trecho: null, mapa: null, dispositivos: false };
 
 test("sem nada escolhido, o endereço fica limpo", () => {
   assert.equal(escreverUrl(vazio), "");
@@ -15,6 +15,7 @@ test("ida e volta não perde nada", () => {
     filtros: { categorias: new Set(["em_obras", "prevista"]), uf: "GO", rodovia: "BR-153", administracao: "Motiva Costeira & Litoral Sul", prazo: "ate-2030" },
     trecho: "br-153-abc123",
     mapa: { lat: -15.5, lon: -49.25, zoom: 7.5 },
+    dispositivos: true,
   };
   assert.deepEqual(lerUrl(escreverUrl(e)), e);
   const nenhuma = { ...vazio, filtros: { ...semFiltros(), categorias: new Set<never>() } };

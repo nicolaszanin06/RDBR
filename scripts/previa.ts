@@ -1,15 +1,22 @@
 /** Desenha a imagem de prévia de uma rodovia, estado ou concessionária (1200 × 630) sem depender de biblioteca nenhuma. */
 import { crc32, deflateSync } from "node:zlib";
-import { CATEGORIAS } from "../src/dados/categorias.ts";
-import type { Trecho, Trechos } from "../src/dados/tipos.ts";
+import { CATEGORIAS, type InfoCategoria } from "../src/dados/categorias.ts";
+import { km } from "../src/dados/formato.ts";
+import type { Categoria, Trecho, Trechos } from "../src/dados/tipos.ts";
 
-const L = 1200, A = 630;
+/** A faixa de baixo guarda os números; o mapa fica com o resto. */
+const L = 1200, A = 630, FAIXA = 124, MAPA = A - FAIXA;
 type Ponto = [number, number];
 type Cor = [number, number, number];
 const cor = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as Cor;
 const AGUA = cor("#e2e5e6"), TERRA = cor("#f3f2ec"), DIVISA = cor("#b9bdb9"), OUTRAS = cor("#d3cdbd"), TINTA = cor("#16191b"), BRANCO = cor("#ffffff");
 
 const mercator = ([lon, lat]: Ponto): Ponto => [lon, (-180 / Math.PI) * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))];
+
+/** Na faixa cabem até cinco colunas, então os nomes compridos da legenda encurtam. */
+const NOME_CURTO: Record<Categoria, string> = {
+  duplicada: "Duplicada", em_obras: "Em duplicação", prevista: "Prevista", gatilho: "Por gatilho", projetada: "Projetada",
+};
 
 /** Letras em traços, numa grade de 4 × 6. */
 const LETRAS: Record<string, string> = {
@@ -19,13 +26,15 @@ const LETRAS: Record<string, string> = {
   G: "41 30 10 01 05 16 36 45 43 23", H: "00 06|40 46|03 43", I: "20 26", J: "40 45 36 16 05", K: "00 06|40 03 46", L: "00 06 46", M: "06 00 23 40 46",
   N: "06 00 46 40", O: "10 30 41 45 36 16 05 01 10", P: "06 00 30 41 42 33 03", Q: "10 30 41 45 36 16 05 01 10|34 46", R: "06 00 30 41 42 33 03|23 46",
   S: "41 30 10 01 02 13 33 44 45 36 16 05", T: "00 40|20 26", U: "00 05 16 36 45 40", V: "00 26 40", W: "00 16 22 36 40", X: "00 46|40 06", Y: "00 23 40|23 26", Z: "00 40 06 46",
-  "-": "13 33", "/": "40 06", "&": "46 11 10 30 31 03 05 16 26 43", ".": "26 26",
+  "-": "13 33", "/": "40 06", "&": "46 11 10 30 31 03 05 16 26 43", ".": "26 26", "<": "41 03 45",
 };
 /** Acentos, na mesma grade: ficam acima da letra (linhas negativas) ou, na cedilha, abaixo. */
 const ACENTOS: Record<string, [number, number][]> = {
   "\u0301": [[1.6, -1], [2.8, -2]], "\u0300": [[2.4, -1], [1.2, -2]], "\u0302": [[1, -1], [2, -2], [3, -1]],
   "\u0303": [[0.6, -1.1], [1.4, -1.7], [2.6, -1.1], [3.4, -1.7]], "\u0327": [[2.2, 6], [1.8, 7.4]],
 };
+
+const separar = (texto: string) => [...texto.toUpperCase().normalize("NFD").matchAll(/\P{M}\p{M}*/gu)].map((m) => m[0]);
 
 class Tela {
   px = Buffer.alloc(L * A * 3);
@@ -76,6 +85,14 @@ class Tela {
       }
     }
   }
+  /** Escreve em maiúsculas a partir do alto da letra. A grade tem 5,6 passos por letra. */
+  escrever(texto: string, x0: number, y0: number, passo: number, c: Cor) {
+    separar(texto).forEach((ch, i) => {
+      const riscar = (g: [number, number][]) => this.linha(g.map(([x, y]) => [x0 + (i * 5.6 + x) * passo, y0 + y * passo] as Ponto), passo * 0.82, c);
+      for (const traco of (LETRAS[ch[0]!] ?? "").split("|")) if (traco) riscar(traco.split(" ").map((g) => [Number(g[0]), Number(g[1])]));
+      for (const m of ch.slice(1)) if (ACENTOS[m]) riscar(ACENTOS[m]);
+    });
+  }
   png(): Buffer {
     const linhas = Buffer.alloc((L * 3 + 1) * A);
     for (let y = 0; y < A; y++) this.px.copy(linhas, y * (L * 3 + 1) + 1, y * L * 3, (y + 1) * L * 3);
@@ -103,15 +120,15 @@ export function pintor(trechos: Trechos, ufs: { features: { properties: { uf: st
     (g.type === "Polygon" ? [g.coordinates as Ponto[][]] : (g.coordinates as Ponto[][][])).map((pol) => pol.map((anel) => anel.map(mercator))));
   const todas = trechos.features.map((f) => ({ p: f.properties, linhas: linhasDe(f) }));
 
-  /** Destaca os trechos escolhidos. Com um estado, o enquadramento é o dele, e não o dos trechos. */
-  return (nome: string, escolhido: (p: Trecho) => boolean, uf?: string): Buffer => {
+  /** Destaca os trechos escolhidos e escreve os km de cada categoria. Com um estado, o enquadramento é o dele, e não o dos trechos. */
+  return (nome: string, escolhido: (p: Trecho) => boolean, totais: { c: InfoCategoria; km: number }[], uf?: string): Buffer => {
     const minhas = todas.filter((t) => escolhido(t.p)), pts = minhas.flatMap((t) => t.linhas.flat());
     const quadro = uf ? ufs.features.flatMap((f, i) => (f.properties.uf === uf ? estados[i]!.flat(2) : [])) : pts;
     const xs = quadro.map((p) => p[0]), ys = quadro.map((p) => p[1]);
     const [x0, x1] = [Math.min(...xs), Math.max(...xs)], [y0, y1] = [Math.min(...ys), Math.max(...ys)];
     // Margem em volta e um mínimo de 2,5 graus, para a rodovia curta aparecer com o estado em volta.
-    const escala = Math.min((L - 160) / Math.max(x1 - x0, 2.5), (A - 130) / Math.max(y1 - y0, 1.4));
-    const tela = ([x, y]: Ponto): Ponto => [L / 2 + (x - (x0 + x1) / 2) * escala, A / 2 + (y - (y0 + y1) / 2) * escala];
+    const escala = Math.min((L - 160) / Math.max(x1 - x0, 2.5), (MAPA - 90) / Math.max(y1 - y0, 1.4));
+    const tela = ([x, y]: Ponto): Ponto => [L / 2 + (x - (x0 + x1) / 2) * escala, MAPA / 2 + (y - (y0 + y1) / 2) * escala];
     /** Projeta e tira os pontos que caem no mesmo pixel. */
     const curto = (l: Ponto[]) => {
       const r: Ponto[] = [];
@@ -127,26 +144,50 @@ export function pintor(trechos: Trechos, ufs: { features: { properties: { uf: st
     for (const pol of pols) t.preencher(pol, TERRA);
     for (const pol of pols) for (const anel of pol) t.linha(anel, 1.6, DIVISA);
     for (const o of todas) if (!escolhido(o.p)) for (const l of o.linhas) t.linha(curto(l), 2.5, OUTRAS);
-    for (const c of [...CATEGORIAS].reverse()) {
-      const grupo = minhas.filter((m) => m.p.categoria === c.id).flatMap((m) => m.linhas.map(curto)), larg = 8 * Math.max(c.peso, 0.8);
+    const pintar = (c: InfoCategoria, grupo: Ponto[][]) => {
+      const larg = 8 * Math.max(c.peso, 0.8);
       const traco = c.tracejado && (c.tracejado.map((v) => v * larg) as [number, number]);
       for (const l of grupo) t.linha(l, larg + 2 * Math.max(c.borda, 1.5), cor(c.contorno), traco);
       for (const l of grupo) t.linha(l, larg, cor(c.cor), traco);
       if (c.miolo) for (const l of grupo) t.linha(l, 2, BRANCO);
-    }
-    // Placa com o nome, no canto mais vazio.
-    const letras = [...nome.toUpperCase().normalize("NFD").matchAll(/\P{M}\p{M}*/gu)].map((m) => m[0]);
-    const passo = Math.min(11, 480 / (letras.length * 5.6)), folga = letras.some((l) => /[\u0300-\u0303]/.test(l)) ? passo * 1.6 : 0;
-    const largura = letras.length * passo * 5.6 + 44, altura = passo * 6 + 48 + folga;
-    const cantos: Ponto[] = [[36, 36], [L - 36 - largura, 36], [36, A - 36 - altura], [L - 36 - largura, A - 36 - altura]];
-    const cobre = ([cx, cy]: Ponto) => pts.filter((p) => { const [x, y] = tela(p); return x > cx - 20 && x < cx + largura + 20 && y > cy - 20 && y < cy + altura + 20; }).length;
-    const [px, py] = cantos.reduce((a, b) => (cobre(b) < cobre(a) ? b : a));
+    };
+    for (const c of [...CATEGORIAS].reverse()) pintar(c, minhas.filter((m) => m.p.categoria === c.id).flatMap((m) => m.linhas.map(curto)));
+    // Placa com o nome, no canto mais vazio. Se cobrir alguma linha em todos eles, a placa encolhe.
+    const letras = separar(nome), riscos = minhas.flatMap((m) => m.linhas.map(curto)), temAcento = letras.some((l) => /[\u0300-\u0303]/.test(l));
+    const placa = (passo: number) => {
+      const folga = temAcento ? passo * 1.6 : 0, largura = letras.length * passo * 5.6 + 44, altura = passo * 6 + 48 + folga;
+      /** Quantos pixels de linha a placa esconderia ali. */
+      const cobre = (cx: number, cy: number) => {
+        let n = 0;
+        for (const l of riscos)
+          for (let i = 1; i < l.length; i++) {
+            const a = l[i - 1]!, b = l[i]!, d = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1])));
+            for (let k = 0; k <= d; k++) {
+              const x = a[0] + ((b[0] - a[0]) * k) / d, y = a[1] + ((b[1] - a[1]) * k) / d;
+              if (x > cx - 14 && x < cx + largura + 14 && y > cy - 14 && y < cy + altura + 14) n++;
+            }
+          }
+        return n;
+      };
+      const cantos = [[36, 36], [L - 36 - largura, 36], [36, MAPA - 36 - altura], [L - 36 - largura, MAPA - 36 - altura]] as Ponto[];
+      return cantos.map(([px, py]) => ({ px, py, passo, folga, largura, altura, coberto: cobre(px, py) })).reduce((a, b) => (b.coberto < a.coberto ? b : a));
+    };
+    const maior = Math.min(11, 480 / (letras.length * 5.6));
+    const { px, py, passo, folga, largura, altura } = [1, 0.85, 0.7, 0.55].map((v) => placa(maior * v)).reduce((a, b) => (b.coberto < a.coberto ? b : a));
     t.preencher([[[px, py], [px + largura, py], [px + largura, py + altura], [px, py + altura], [px, py]]], TINTA);
-    letras.forEach((ch, i) => {
-      const riscar = (g: [number, number][]) =>
-        t.linha(g.map(([x, y]) => [px + 30 + (i * 5.6 + x) * passo, py + 24 + folga + y * passo] as Ponto), passo * 0.82, BRANCO);
-      for (const traco of (LETRAS[ch[0]!] ?? "").split("|")) if (traco) riscar(traco.split(" ").map((g) => [Number(g[0]), Number(g[1])]));
-      for (const m of ch.slice(1)) if (ACENTOS[m]) riscar(ACENTOS[m]);
+    t.escrever(nome, px + 30, py + 24 + folga, passo, BRANCO);
+    // Faixa com os km de cada categoria, na ordem da legenda.
+    t.preencher([[[0, MAPA], [L, MAPA], [L, A], [0, A], [0, MAPA]]], BRANCO);
+    t.linha([[0, MAPA], [L, MAPA]], 3, TINTA);
+    const coluna = Math.min(290, (L - 72) / totais.length);
+    const valores = totais.map((g) => km(g.km).replace("menos de", "<"));
+    const cabe = (textos: string[], max: number) => Math.min(max, (coluna - 26) / (Math.max(...textos.map((x) => separar(x).length)) * 5.6));
+    const passoKm = cabe(valores, 5.4), passoNome = cabe(totais.map((g) => NOME_CURTO[g.c.id]), 2.8);
+    totais.forEach(({ c }, i) => {
+      const x = 36 + i * coluna;
+      pintar(c, [[[x + 6, MAPA + 24], [x + 66, MAPA + 24]]]);
+      t.escrever(valores[i]!, x, MAPA + 44, passoKm, TINTA);
+      t.escrever(NOME_CURTO[c.id], x, MAPA + 93, passoNome, TINTA);
     });
     return t.png();
   };

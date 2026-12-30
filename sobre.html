@@ -24,14 +24,14 @@
   <body class="pagina">
     <header class="topo">
       <a class="marca" href="./" aria-label="{{nome}}"><img src="./icone.svg" width="30" height="30" alt="" /><span>{{nome}}</span></a>
-      <nav><a href="./">Mapa</a><a href="./rodovias.html">Rodovias</a><a href="./prazos.html">Prazos</a><a href="./novidades.html">Novidades</a></nav>
+      {{menu:sobre.html}}
     </header>
     <main class="texto">
       <h1>Sobre o mapa</h1>
       <p>Este site mostra as rodovias duplicadas do Brasil e as que têm duplicação em obra, prevista, condicionada a tráfego ou em estudo. O traçado é feito à mão no <a href="{{myMaps}}" target="_blank" rel="noopener">mapa original, no Google My Maps</a>.</p>
       <p id="atualizacao" hidden></p>
 
-      <h2>O que é cada categoria</h2>
+      <h2 id="categorias">O que é cada categoria</h2>
       <ul class="categorias">
         <li><span data-amostra="duplicada"></span><div><b>Duplicada</b><p>Tem pista dupla hoje.</p></div><span class="km" data-km="duplicada"></span></li>
         <li><span data-amostra="em_obras"></span><div><b>Em duplicação</b><p>A obra de duplicação está em andamento.</p></div><span class="km" data-km="em_obras"></span></li>
@@ -49,12 +49,15 @@
         <li>O PER costuma dizer em qual ano da concessão a obra deve estar pronta. O mapa conta esses anos a partir do início da concessão e mostra o último mês. Se a concessão começou em 1º de abril de 2026, o fim do 3º ano é 31 de março de 2029, e a ficha diz “até mar/2029”.</li>
         <li>“Até o 5º ano de concessão”, sem data, quer dizer que a concessão ainda não começou ou que o dia do início não foi confirmado. A data só pode ser calculada a partir dele.</li>
         <li>“Prazo do PER vencido” quer dizer só que a data passou. Não significa que a obra parou.</li>
-        <li>Quando há pedido de adiamento em análise, o prazo mostrado continua valendo até a ANTT, a agência federal de transportes terrestres, decidir.</li>
+        <li>Quando há pedido de adiamento em análise, o prazo mostrado continua valendo até a agência reguladora decidir: a ANTT nas concessões federais, ou a agência do estado.</li>
         <li>Em algumas concessões de São Paulo, a data é a proposta no cronograma da ARTESP, a agência estadual de transportes, porque a do contrato já passou ou está para mudar. Esses trechos têm um aviso e mostram também a data do contrato.</li>
       </ul>
 
       <h2>Como funciona o gatilho</h2>
       <p>Alguns contratos só obrigam a duplicar quando o movimento chega a certo volume. A medida mais comum é a de veículos equivalentes por dia, uma conta em que veículos pesados valem mais que um carro. Alguns contratos contam só veículos por dia, sem essa conversão. A ficha mostra o volume de cada trecho. Em alguns, dá para comparar com a contagem de tráfego do DNIT: veja <a href="./perto-do-gatilho.html">quais estão mais perto do gatilho</a>.</p>
+
+      <h2>Dispositivos previstos em contrato</h2>
+      <p>Além das linhas, o mapa pode mostrar passarelas, trevos, retornos e rotatórias que os contratos mandam construir ou melhorar. Ligue no botão “Passarelas e trevos”, sobre o mapa. Eles não vêm do My Maps: foram lidos das tabelas do PER de cada concessão, e a posição é a coordenada escrita no documento. Quando o contrato só dá o quilômetro, a posição é calculada por ele e a ficha avisa que é aproximada. O site não acompanha se a obra já foi feita. <a href="./dispositivos.html">Veja quais contratos entraram</a>.</p>
 
       <h2>Critérios</h2>
       <ul>
@@ -73,11 +76,18 @@
         <li>O mapa não é um documento oficial. Para uso técnico ou jurídico, consulte o contrato.</li>
       </ul>
 
+      <h2 id="levar">Levar os dados e o mapa</h2>
+      <ul>
+        <li>Planilha dos <a href="./dados/trechos.csv" download>trechos</a> e dos <a href="./dados/dispositivos.csv" download>dispositivos</a>, em CSV. Abre no Excel e no Google Planilhas.</li>
+        <li><a href="./incorporar.html">Pôr o mapa no seu site</a>, inteiro ou só de um estado, rodovia ou concessionária.</li>
+      </ul>
+      <p>Se usar, cite o Mapa de Rodovias Duplicadas do Brasil e a data dos dados.</p>
+
       <h2>Contato</h2>
-      <p>Achou um erro ou tem uma informação nova? Escreva para <a href="mailto:{{contato}}">{{contato}}</a>. Se for sobre um trecho, mande o link dele: abra a ficha e toque em “Compartilhar”.</p>
+      <p>Achou um erro ou tem uma informação nova? Escreva para <a href="mailto:{{contato}}">{{contato}}</a>. Se for sobre um trecho, abra a ficha dele e toque em “Achou um erro?”: o e-mail já sai com o trecho identificado.</p>
 
       <h2>Créditos</h2>
-      <p>Mapa de fundo: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, com dados do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Divisas dos estados: <a href="https://github.com/codeforgermany/click_that_hood" target="_blank" rel="noopener">click_that_hood</a>. Lista de cidades: <a href="https://github.com/kelvins/municipios-brasileiros" target="_blank" rel="noopener">municipios-brasileiros</a>.</p>
+      <p>Mapa de fundo: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, com dados do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Divisas dos estados: <a href="https://github.com/codeforgermany/click_that_hood" target="_blank" rel="noopener">click_that_hood</a>. Lista de cidades: <a href="https://github.com/kelvins/municipios-brasileiros" target="_blank" rel="noopener">municipios-brasileiros</a>. Caminhos da <a href="./viagem.html">página da viagem</a>: © colaboradores do OpenStreetMap, licença ODbL.</p>
       <p>Este site não usa cookies nem anúncios. As visitas são contadas de forma anônima pela Vercel, que hospeda o site: página aberta, site de origem, localização aproximada (país, estado e cidade), navegador e tipo de aparelho. Os filtros, o trecho aberto e a posição no mapa não entram na contagem.</p>
       <p><a class="botao" href="./">Abrir o mapa</a></p>
     </main>
