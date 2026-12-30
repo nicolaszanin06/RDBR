@@ -1,5 +1,494 @@
 [
  {
+  "data": "2026-12-30",
+  "mudancas": [
+   {
+    "tipo": "categoria",
+    "id": "sp-300-23ab97",
+    "titulo": "SP-300",
+    "administracao": "Rodovias do Tietê",
+    "ufs": [
+     "SP"
+    ],
+    "km": 3.0,
+    "de": {
+     "categoria": "projetada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2031-04",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "br-470-d25ef7",
+    "titulo": "BR-470",
+    "administracao": "CSG",
+    "ufs": [
+     "RS"
+    ],
+    "km": 14.6,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2030-01",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "br-470-537849",
+    "titulo": "BR-470",
+    "administracao": "CSG",
+    "ufs": [
+     "RS"
+    ],
+    "km": 5.3,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2028-01",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "br-470-7e4ece",
+    "titulo": "BR-470",
+    "administracao": "CSG",
+    "ufs": [
+     "RS"
+    ],
+    "km": 5.1,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2029-01",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "br-470-7e8641",
+    "titulo": "BR-470",
+    "administracao": "CSG",
+    "ufs": [
+     "RS"
+    ],
+    "km": 2.6,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2027-01",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "ers-122-12f838",
+    "titulo": "ERS-122",
+    "administracao": "CSG",
+    "ufs": [
+     "RS"
+    ],
+    "km": 20.7,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2027-01",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "ers-122-e908ef",
+    "titulo": "ERS-122",
+    "administracao": "CSG",
+    "ufs": [
+     "RS"
+    ],
+    "km": 11.0,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2026-01",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "ers-240-dbe7dd",
+    "titulo": "ERS-240",
+    "administracao": "CSG",
+    "ufs": [
+     "RS"
+    ],
+    "km": 12.9,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2029-01",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "ers-240-f14a07",
+    "titulo": "ERS-240",
+    "administracao": "CSG",
+    "ufs": [
+     "RS"
+    ],
+    "km": 5.7,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2028-01",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "ers-240-71c049",
+    "titulo": "ERS-240",
+    "administracao": "CSG",
+    "ufs": [
+     "RS"
+    ],
+    "km": 1.8,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2026-01",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "rsc-287-99ff0b",
+    "titulo": "RSC-287",
+    "administracao": "Rota de Santa Maria",
+    "ufs": [
+     "RS"
+    ],
+    "km": 42.1,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2027-08",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "rsc-287-531554",
+    "titulo": "RSC-287",
+    "administracao": "Rota de Santa Maria",
+    "ufs": [
+     "RS"
+    ],
+    "km": 39.3,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2042-08",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "rsc-287-2e3fa9",
+    "titulo": "RSC-287",
+    "administracao": "Rota de Santa Maria",
+    "ufs": [
+     "RS"
+    ],
+    "km": 35.5,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2041-08",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "rsc-287-ab8961",
+    "titulo": "RSC-287",
+    "administracao": "Rota de Santa Maria",
+    "ufs": [
+     "RS"
+    ],
+    "km": 19.4,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2029-08",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "rsc-287-cf7eb5",
+    "titulo": "RSC-287",
+    "administracao": "Rota de Santa Maria",
+    "ufs": [
+     "RS"
+    ],
+    "km": 19.0,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2027-08",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "rsc-287-b0cdf2",
+    "titulo": "RSC-287",
+    "administracao": "Rota de Santa Maria",
+    "ufs": [
+     "RS"
+    ],
+    "km": 16.4,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2030-08",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "rsc-287-0b9ac3",
+    "titulo": "RSC-287",
+    "administracao": "CSG",
+    "ufs": [
+     "RS"
+    ],
+    "km": 14.2,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2030-01",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "rsc-287-42f07c",
+    "titulo": "RSC-287",
+    "administracao": "Rota de Santa Maria",
+    "ufs": [
+     "RS"
+    ],
+    "km": 10.5,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2029-08",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "rsc-287-94ab82",
+    "titulo": "RSC-287",
+    "administracao": "CSG",
+    "ufs": [
+     "RS"
+    ],
+    "km": 7.1,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2028-01",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "rsc-287-11e3c7",
+    "titulo": "RSC-287",
+    "administracao": "Rota de Santa Maria",
+    "ufs": [
+     "RS"
+    ],
+    "km": 4.0,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2025-08",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "rsc-287-dc14ef",
+    "titulo": "RSC-287",
+    "administracao": "Rota de Santa Maria",
+    "ufs": [
+     "RS"
+    ],
+    "km": 2.1,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2029-08",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "rsc-453-ebcd21",
+    "titulo": "RSC-453",
+    "administracao": "CSG",
+    "ufs": [
+     "RS"
+    ],
+    "km": 17.4,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2026-01",
+     "ano_concessao": null
+    }
+   }
+  ]
+ },
+ {
   "data": "2026-12-29",
   "mudancas": [
    {
