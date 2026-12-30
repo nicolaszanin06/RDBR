@@ -34,7 +34,7 @@ As cores são as do mapa original e o público já as conhece. O amarelo some em
 - `titulo`, `rodovias` (lista; vazia em contornos e avenidas), `administracao` (pode ser nulo)
 - `km` (medido na linha), `ufs` (`{"GO": 179.2, "DF": 31.6}`)
 - `prazo_tipo`: `data`, `ano_concessao`, `a_definir`, `sem_prazo_no_per` ou nulo
-- `prazo` (`AAAA-MM`), `ano_concessao`, `prazo_vencido`, `prazo_situacao` (`adiamento_em_analise`, `antecipacao_autorizada`)
+- `prazo` (`AAAA-MM`), `ano_concessao`, `prazo_vencido`, `prazo_situacao` (`adiamento_em_analise`, `antecipacao_autorizada`, `data_proposta`)
 - `segmento_per`, `km_per` (extensão no PER; pode diferir de `km`), `fonte`, `inicio_concessao`
 - `gatilho_vdmaeq`: `{min, max, por_sentido, equivalente}`; `equivalente` falso quer dizer veículos por dia, sem conversão (contratos de SP). Não troque uma medida pela outra
 - `notas`: frases já revisadas; mostre como estão
@@ -45,6 +45,7 @@ As cores são as do mapa original e o público já as conhece. O amarelo some em
 - `ano_concessao` sem `prazo` significa concessão que ainda não começou ou início não confirmado: mostre "até o 5º ano de concessão" e não converta em data.
 - `prazo_vencido` não significa obra parada. Diga só "prazo do PER vencido".
 - `adiamento_em_analise`: o prazo mostrado continua valendo até a ANTT decidir.
+- `data_proposta`: a data é a proposta no cronograma da ARTESP, não a do contrato. Mostre sempre o aviso e a data do contrato, que está nas notas. Decisão do Nicolas, porque é a data que deve valer.
 - Extensões são aproximadas e medidas no traçado. Mostre sem casas decimais nos totais.
 
 - Tráfego perto do gatilho é estimativa deste site, sempre em faixa ou com "cerca de", e com o aviso de que não é a medição oficial. Nunca diga que o gatilho foi atingido.

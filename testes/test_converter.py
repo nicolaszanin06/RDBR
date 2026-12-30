@@ -16,6 +16,7 @@ class Nomes(unittest.TestCase):
         self.assertEqual(c.prazo("BR-101 (X) - até mar/2028"), ("data", "2028-03", None, None))
         self.assertEqual(c.prazo("BR-116 (X) - até o 5º ano de concessão")[:3], ("ano_concessao", None, 5))
         self.assertEqual(c.prazo("BR-386 (X) - até fev/2029 (adiamento em análise)")[3], "adiamento_em_analise")
+        self.assertEqual(c.prazo("SP-294 (Eixo SP) - até jun/2029 (data proposta)"), ("data", "2029-06", None, "data_proposta"))
         self.assertEqual(c.prazo("SP-073 (DER-SP) - prazo a definir")[0], "a_definir")
 
     def test_descricao(self):

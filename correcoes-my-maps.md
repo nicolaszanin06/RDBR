@@ -589,3 +589,71 @@ Nenhum aditivo publicado muda essas datas. Aplicá-las faria o site mostrar "pra
 
 - **Via Raposo (SP-270):** a tabela de prazos do Anexo 20/21 não está no pacote da ARTESP.
 - **Rota Mogiana:** o contrato não está nos dados abertos.
+
+## 9. Documentos novos da ARTESP (lidos em 29/12/2026)
+
+A [página da ARTESP](https://www.artesp.sp.gov.br/artesp/setor-regulado/rodovia/concessionarias) publica cronogramas físico-financeiros de setembro e outubro de 2026. Eles valem no lugar das seções 5.2, 5.3, 8.3 e 8.4 no que for diferente.
+
+Os cronogramas têm duas datas por obra: **vigente**, que é a do contrato hoje, e **executado/proposto**, que é a realizada ou a nova data proposta. Não achei aditivo aprovando as datas propostas, mas o Nicolas decidiu usá-las, porque são as que devem valer. O nome da linha leva "(data proposta)" e a descrição mostra a data do contrato.
+
+Tudo isto está no KMZ da pasta `mapa-corrigido-3`, menos os 3 km da SP-300 em Laranjal Paulista.
+
+### 9.1 ViaPaulista: data vigente e proposta são iguais
+
+| Trecho no mapa | Segmento | Prazo |
+|---|---|---|
+| SP-255, 54,4 km, em obras | km 83,2 a 137,95 | até nov/2029 (12º ano) |
+| SP-255, 66,5 km, em obras: dividir perto de -22.53388, -48.55376 | parte norte, cerca de 8,8 km (até o km 179,6) | até mai/2029 (12º ano) |
+| | parte sul, cerca de 57,7 km (km 179,6 a 237,43) | até mai/2030 (13º ano) |
+| SP-255, 68,9 km, prevista | km 288,19 a 320 e 334,25 a 357,43, e SP-249, km 144,15 a 158,4 | até nov/2030 (13º ano) |
+
+Início da concessão: 22/11/2017. O ponto de corte foi medido na linha e é aproximado.
+
+### 9.2 Rota Mogiana: ano de concessão, no Anexo 21 do contrato SPI 017/2026
+
+| Trecho no mapa | Segmento | Prazo |
+|---|---|---|
+| SP-107, 25,5 km: dividir perto de -22.60785, -47.09191 | km 26,8 a 43,8 | até out/2032 (6º ano) |
+| | km 18,45 a 26,8 | até out/2033 (7º ano) |
+| SP-342, 25,5 km | km 200,3 a 225,8 | até out/2032 (6º ano) |
+| SP-133, 14,2 km | km 0,5 a 15,1 | até out/2033 (7º ano) |
+| SP-340, 1,4 km | km 278,1 a 279,609 | até out/2033 (7º ano) |
+| SP-344, 15,9 km | km 224,1 a 241,6 | até out/2033 (7º ano) |
+| SP-215, 22,5 km | km 29,6 a 49,8 | até out/2034 (8º ano) |
+| SP-350, 33,5 km | km 238,41 a 272,1 | até out/2034 (8º ano) |
+| SP-338, 42,4 km | km 268,3 a 310,96 | até out/2035 (9º ano) |
+| SP-342, 19,5 km: dividir em -21.93602, -46.69604 | parte sul, 7,9 km (Contorno de Águas da Prata) | até out/2035 (9º ano) |
+| | km 239,6 a 251,15 | até out/2046 (20º ano) |
+| SP-333, 20,2 km | km 0 a 20,4 | até out/2036 (10º ano) |
+| SP-225, 2,2 km | km 0 a 4 (canteiro central) | até out/2046 (20º ano) |
+
+- O ano é o do investimento na planilha, que o contrato (cláusula 13.1.2) usa como marco final. A concessão começou em 01/11/2026, pelo Termo de Transferência Inicial.
+- **Falta no mapa:** SPA-228/344, km 0 a 3,4, de -21.9592, -46.8005 a -21.9643, -46.8299, até out/2034 (8º ano). No KMZ, o traçado (3,7 km) veio do OpenStreetMap.
+- O traçado do Contorno de Águas da Prata ainda será definido pela concessionária.
+
+### 9.3 Eixo SP: há proposta de nova data
+
+| Trecho no mapa | Segmento | Prazo vigente | Proposta |
+|---|---|---|---|
+| SP-294, 46,7 km, em obras | km 560 a 607 | até jun/2027 | jun/2029 |
+| SP-294, 65,1 km | km 494 a 560 | até jun/2027 | jun/2039 |
+| SP-294, 38,8 e 32,9 km | km 607 a 685 | até jun/2027 | jun/2036 |
+| SP-284, 27,1 km, em obras | km 447 a 475 | até jun/2025 | jun/2027 |
+| SP-284, 31,8 km, em obras | km 520 a 551 | até jun/2025 | jun/2027 |
+| SP-304, 28,9 km, em obras | km 200 a 226 (o km 226 a 231 era jun/2024) | até jun/2025 | jun/2027 |
+| Contorno de São Pedro, 16 km, em obras | km 0 a 19 | até jun/2026 | dez/2027 |
+
+Os oito trechos da Eixo SP que já têm data no mapa conferem com o vigente. Entre eles, a proposta zera o valor da SP-308 (km 179 a 194) e antecipa o Contorno de Piracicaba para dez/2028, o de Pompéia para jun/2029 e a SP-284, km 475 a 478, para jun/2028.
+
+### 9.4 Rodovias do Tietê: prazo vencido e proposta de nova data
+
+| Trecho no mapa | Segmento | Prazo vigente | Proposta |
+|---|---|---|---|
+| SP-101, 17,6 km | km 25,7 a 43,5 | até abr/2019 | abr/2028 |
+| SP-308, 18,7 km | km 108,66 a 127,73 | até abr/2022 | out/2029 |
+| SP-300, 3 km dentro da linha projetada | km 172 a 175, Laranjal Paulista | até abr/2023 | abr/2031 |
+
+### 9.5 Continuam sem prazo
+
+- **Via Raposo (SP-270, 151 km):** o contrato remete ao Anexo 21, que não está publicado na página.
+- **Via Colinas (SP-127, 18 km):** o aditivo 29/2025 aprovou um cronograma novo, mas a tabela não foi publicada junto.

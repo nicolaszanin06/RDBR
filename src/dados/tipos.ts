@@ -15,7 +15,7 @@ export interface Trecho {
   prazo: string | null;
   ano_concessao: number | null;
   prazo_vencido: boolean;
-  prazo_situacao: "adiamento_em_analise" | "antecipacao_autorizada" | null;
+  prazo_situacao: "adiamento_em_analise" | "antecipacao_autorizada" | "data_proposta" | null;
   segmento_per: string | null;
   km_per: number | null;
   fonte: string | null;

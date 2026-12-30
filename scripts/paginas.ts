@@ -5,7 +5,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { CONFIG } from "../src/config.ts";
 import { categoria, CATEGORIAS } from "../src/dados/categorias.ts";
-import { dia, km, mesAno, numero, somaMeses, textoGatilho, textoPrazo, UFS } from "../src/dados/formato.ts";
+import { DATA_PROPOSTA, dia, km, mesAno, numero, somaMeses, textoGatilho, textoPrazo, UFS } from "../src/dados/formato.ts";
 import {
   ehConcessionaria, kmPorCategoria, linhaDoTempo, noEstado, paginaDaConcessionaria, paginaDaRodovia, paginaDoEstado, porcentagemDuplicada, resumoDaRodovia, trechosNoEstado,
 } from "../src/dados/rodovia.ts";
@@ -31,7 +31,9 @@ const LIMITE = "O prazo é o limite do contrato, não uma previsão de entrega."
 const atualizado = resumo.mapa_exportado_em ? `Dados atualizados em ${dia(resumo.mapa_exportado_em)}. ` : "";
 /** O aviso de prazo vencido depende do dia da visita, e estas páginas só são refeitas quando o mapa muda. */
 const VENCIDOS = `<script>{const h=new Date(),m=h.getFullYear()+"-"+String(h.getMonth()+1).padStart(2,"0");for(const e of document.querySelectorAll("[data-vence]"))e.hidden=e.dataset.vence>=m}</script>`;
-const vence = (p: Trecho) => (p.prazo ? `<span class="suave linha" data-vence="${p.prazo}" hidden>Prazo do PER vencido. Não significa que a obra parou.</span>` : "");
+const vence = (p: Trecho) => (p.prazo_situacao === "data_proposta" ? PROPOSTA : p.prazo ? `<span class="suave linha" data-vence="${p.prazo}" hidden>Prazo do PER vencido. Não significa que a obra parou.</span>` : "");
+
+const PROPOSTA = `<span class="suave linha">${DATA_PROPOSTA}</span>`;
 
 interface Pagina {
   caminho: string;
@@ -290,7 +292,7 @@ const agora = new Date(), esteMes = `${agora.getFullYear()}-${String(agora.getMo
 const comData = anos.flatMap((a) => a.trechos).filter((p) => p.prazo! <= somaMeses(esteMes, 36));
 const quantos = (l: Trecho[]) => `${l.length} ${l.length === 1 ? "trecho" : "trechos"}, ${km(soma(l))}`;
 function destaque(id: string, titulo: string, texto: string, l: Trecho[], escondidos: Trecho[] = []): string {
-  const item = (p: Trecho, extra = "") => linhaDoAno(p, ` data-prazo="${p.prazo}" data-km="${p.km}"${extra}`, "");
+  const item = (p: Trecho, extra = "") => linhaDoAno(p, ` data-prazo="${p.prazo}" data-km="${p.km}"${extra}`, p.prazo_situacao === "data_proposta" ? PROPOSTA : "");
   return `<section id="${id}"${l.length ? "" : " hidden"}><h2>${titulo}</h2>
       <p>${texto} <b class="quantos">${quantos(l)}</b>.</p>
       <ul class="trechos com-amostra">${[...l.map((p) => item(p)), ...escondidos.map((p) => item(p, " hidden"))].join("\n")}</ul></section>`;

@@ -34,6 +34,9 @@ export function vencido(p: Pick<Trecho, "prazo">, hoje = new Date()): boolean {
   return p.prazo !== null && p.prazo < mes;
 }
 
+/** Data que está no cronograma da agência, mas ainda não substituiu a do contrato. */
+export const DATA_PROPOSTA = "Data proposta no cronograma da agência reguladora, sem aditivo publicado. A data do contrato é anterior.";
+
 export interface TextoPrazo {
   valor: string;
   avisos: string[];
@@ -46,8 +49,11 @@ export function textoPrazo(p: Trecho, hoje = new Date()): TextoPrazo | null {
   let valor = "não informado";
   if (p.prazo) {
     valor = `até ${mesAno(p.prazo)}`;
-    if (vencido(p, hoje)) avisos.push("Prazo do PER vencido.");
-    avisos.push("É o limite do contrato, não uma previsão de entrega.");
+    if (p.prazo_situacao === "data_proposta") avisos.push(DATA_PROPOSTA, "Não é uma previsão de entrega.");
+    else {
+      if (vencido(p, hoje)) avisos.push("Prazo do PER vencido.");
+      avisos.push("É o limite do contrato, não uma previsão de entrega.");
+    }
   } else if (p.prazo_tipo === "ano_concessao" && p.ano_concessao) {
     valor = `até o ${p.ano_concessao}º ano de concessão`;
     avisos.push("Ainda não há data porque ela depende do início da concessão. É o limite do contrato, não uma previsão de entrega.");

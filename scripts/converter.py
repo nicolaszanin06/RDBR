@@ -100,7 +100,7 @@ def rodovias(nome):
 
 def prazo(nome):
     """Devolve (tipo, 'AAAA-MM' | None, ano de concessão | None, situação | None)."""
-    sit = "adiamento_em_analise" if "adiamento em análise" in nome else "antecipacao_autorizada" if "antecipação autorizada" in nome else None
+    sit = "adiamento_em_analise" if "adiamento em análise" in nome else "antecipacao_autorizada" if "antecipação autorizada" in nome else "data_proposta" if "data proposta" in nome else None
     m = re.search(r" - até (\w{3})/(\d{4})", nome)
     if m:
         return "data", f"{m[2]}-{MESES[m[1]]:02d}", None, sit

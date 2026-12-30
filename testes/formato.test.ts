@@ -21,11 +21,11 @@ test("prazo vale até o fim do mês", () => {
   assert.equal(vencido({ prazo: null }, hoje), false);
 });
 
-test("toda data vem com o aviso de limite do contrato", () => {
+test("toda data vem com o aviso de limite do contrato ou de data proposta", () => {
   for (const p of trechos.filter((p) => p.prazo || p.prazo_tipo === "ano_concessao")) {
     const t = textoPrazo(p, hoje)!;
     assert.match(t.valor, /^até /);
-    assert.ok(t.avisos.some((a) => a.includes("limite do contrato")), p.id);
+    assert.ok(t.avisos.some((a) => a.includes(p.prazo_situacao === "data_proposta" ? "Data proposta" : "limite do contrato")), p.id);
   }
 });
 
@@ -48,3 +48,9 @@ test("gatilho com um ou dois valores", () => {
 });
 
 test("texto dos dados é escapado", () => assert.equal(esc(`<b a="1">'&`), "&#60;b a=&#34;1&#34;&#62;&#39;&#38;"));
+
+test("data proposta nunca aparece como limite do contrato", () => {
+  const avisos = textoPrazo({ ...base, prazo: "2029-06", prazo_tipo: "data", prazo_situacao: "data_proposta" })!.avisos.join(" ");
+  assert.match(avisos, /Data proposta/);
+  assert.doesNotMatch(avisos, /limite do contrato/);
+});
