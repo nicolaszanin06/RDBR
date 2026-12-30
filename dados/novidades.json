@@ -3,6 +3,616 @@
   "data": "2026-12-29",
   "mudancas": [
    {
+    "tipo": "entrou",
+    "id": "spa-228-12d111",
+    "titulo": "SPA-228",
+    "administracao": "Rota Mogiana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 3.7,
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2034-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "contorno-de-sao-pedro-3494b1",
+    "titulo": "Contorno de São Pedro",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 16.0,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2027-12",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-101-de917a",
+    "titulo": "SP-101",
+    "administracao": "Rodovias do Tietê",
+    "ufs": [
+     "SP"
+    ],
+    "km": 17.6,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2028-04",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-107-862b0e",
+    "titulo": "SP-107",
+    "administracao": "Rota Mogiana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 18.2,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2032-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-107-508f7a",
+    "titulo": "SP-107",
+    "administracao": "Rota Mogiana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 7.3,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2033-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-133-984f39",
+    "titulo": "SP-133",
+    "administracao": "Rota Mogiana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 14.2,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2033-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-215-eca7c0",
+    "titulo": "SP-215",
+    "administracao": "Rota Mogiana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 22.5,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2034-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-225-f50cda",
+    "titulo": "SP-225",
+    "administracao": "Rota Mogiana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 2.2,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2046-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-255-30ff5f",
+    "titulo": "SP-255",
+    "administracao": "Via Paulista",
+    "ufs": [
+     "SP"
+    ],
+    "km": 68.9,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2030-11",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-255-e9dbce",
+    "titulo": "SP-255",
+    "administracao": "Via Paulista",
+    "ufs": [
+     "SP"
+    ],
+    "km": 57.8,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2030-05",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-255-473c7c",
+    "titulo": "SP-255",
+    "administracao": "Via Paulista",
+    "ufs": [
+     "SP"
+    ],
+    "km": 54.4,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2029-11",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-255-de9495",
+    "titulo": "SP-255",
+    "administracao": "Via Paulista",
+    "ufs": [
+     "SP"
+    ],
+    "km": 8.6,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2029-05",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-284-cb8de5",
+    "titulo": "SP-284",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 31.8,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2027-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-284-bb8739",
+    "titulo": "SP-284",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 27.1,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2027-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-294-60b1fa",
+    "titulo": "SP-294",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 65.1,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2039-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-294-541b30",
+    "titulo": "SP-294",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 46.7,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2029-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-294-ca971f",
+    "titulo": "SP-294",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 38.8,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2036-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-294-196206",
+    "titulo": "SP-294",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 32.9,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2036-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-304-4daf18",
+    "titulo": "SP-304",
+    "administracao": "Eixo SP",
+    "ufs": [
+     "SP"
+    ],
+    "km": 28.9,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2027-06",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-308-d7a715",
+    "titulo": "SP-308",
+    "administracao": "Rodovias do Tietê",
+    "ufs": [
+     "SP"
+    ],
+    "km": 18.7,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2029-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-333-ac94cb",
+    "titulo": "SP-333",
+    "administracao": "Rota Mogiana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 20.2,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2036-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-338-67d609",
+    "titulo": "SP-338",
+    "administracao": "Rota Mogiana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 42.4,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2035-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-340-4fcc0d",
+    "titulo": "SP-340",
+    "administracao": "Rota Mogiana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 1.4,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2033-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-342-de99af",
+    "titulo": "SP-342",
+    "administracao": "Rota Mogiana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 25.5,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2032-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-342-9dc259",
+    "titulo": "SP-342",
+    "administracao": "Rota Mogiana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 11.6,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2046-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-342-e9850e",
+    "titulo": "SP-342",
+    "administracao": "Rota Mogiana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 7.9,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2035-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-344-8a62c2",
+    "titulo": "SP-344",
+    "administracao": "Rota Mogiana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 15.9,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2033-10",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "prazo",
+    "id": "sp-350-860911",
+    "titulo": "SP-350",
+    "administracao": "Rota Mogiana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 33.5,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2034-10",
+     "ano_concessao": null
+    }
+   },
+   {
     "tipo": "categoria",
     "id": "br-163-de98e5",
     "titulo": "BR-163",
