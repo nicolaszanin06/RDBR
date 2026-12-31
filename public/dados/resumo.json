@@ -1,21 +1,21 @@
 {
- "gerado_em": "2026-12-30",
- "mapa_exportado_em": "2026-12-30",
- "trechos": 1283,
+ "gerado_em": "2026-12-31",
+ "mapa_exportado_em": "2026-12-31",
+ "trechos": 1285,
  "km_por_categoria": {
-  "duplicada": 18395.0,
-  "em_obras": 2548.5,
-  "prevista": 7521.9,
+  "duplicada": 18430.4,
+  "em_obras": 2516.4,
+  "prevista": 7465.2,
   "gatilho": 3988.8,
-  "projetada": 6106.9
+  "projetada": 6163.6
  },
  "km_por_uf": {
   "AC": {
    "duplicada": 28.8
   },
   "AL": {
-   "duplicada": 495.6,
-   "em_obras": 213.3,
+   "duplicada": 504.0,
+   "em_obras": 204.9,
    "prevista": 32.5
   },
   "AM": {
@@ -32,8 +32,8 @@
    "projetada": 853.0
   },
   "CE": {
-   "duplicada": 557.1,
-   "em_obras": 74.6,
+   "duplicada": 583.5,
+   "em_obras": 48.2,
    "prevista": 90.6,
    "projetada": 591.6
   },
@@ -43,12 +43,12 @@
   },
   "ES": {
    "duplicada": 221.4,
-   "em_obras": 96.3,
+   "em_obras": 100.2,
    "prevista": 182.3,
    "projetada": 75.4
   },
   "GO": {
-   "duplicada": 1527.6,
+   "duplicada": 1527.1,
    "em_obras": 114.0,
    "prevista": 607.9,
    "gatilho": 531.9,
@@ -70,9 +70,9 @@
   "MS": {
    "duplicada": 274.8,
    "em_obras": 17.6,
-   "prevista": 335.1,
+   "prevista": 278.4,
    "gatilho": 31.5,
-   "projetada": 145.8
+   "projetada": 202.5
   },
   "MT": {
    "duplicada": 693.9,
@@ -155,8 +155,8 @@
    "projetada": 689.9
   },
   "TO": {
-   "duplicada": 78.4,
-   "em_obras": 39.4,
+   "duplicada": 79.5,
+   "em_obras": 38.2,
    "prevista": 201.1,
    "projetada": 43.3
   }
@@ -184,7 +184,7 @@
   "2045": 62.3,
   "2046": 53.5,
   "None": 82.2,
-  "a_definir": 1685.1,
+  "a_definir": 1628.4,
   "ano_concessao": 667.1,
   "sem_prazo_no_per": 9.0
  }

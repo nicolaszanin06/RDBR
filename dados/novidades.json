@@ -1,5 +1,151 @@
 [
  {
+  "data": "2026-12-31",
+  "mudancas": [
+   {
+    "tipo": "categoria",
+    "id": "br-060-479747",
+    "titulo": "BR-060",
+    "administracao": "DNIT",
+    "ufs": [
+     "MS"
+    ],
+    "km": 56.7,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "categoria",
+    "id": "br-153-cd0fe0",
+    "titulo": "BR-153",
+    "administracao": "Ecovias Araguaia",
+    "ufs": [
+     "TO"
+    ],
+    "km": 1.2,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2025-10",
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "duplicada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "categoria",
+    "id": "br-316-68f529",
+    "titulo": "BR-316",
+    "administracao": "DNIT",
+    "ufs": [
+     "AL"
+    ],
+    "km": 8.4,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "duplicada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "categoria",
+    "id": "ce-085-0ceb45",
+    "titulo": "CE-085",
+    "administracao": "SEINFRA",
+    "ufs": [
+     "CE"
+    ],
+    "km": 26.4,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "duplicada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "entrou",
+    "id": "br-447-844ea2",
+    "titulo": "BR-447",
+    "administracao": "DNIT",
+    "ufs": [
+     "ES"
+    ],
+    "km": 3.9,
+    "para": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-020-999081",
+    "titulo": "BR-020",
+    "administracao": "DNIT",
+    "ufs": [
+     "GO"
+    ],
+    "km": 234.4,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-020-f060fc",
+    "titulo": "BR-020",
+    "administracao": "DNIT",
+    "ufs": [
+     "BA",
+     "GO"
+    ],
+    "km": 217.5,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-020-0a87e3",
+    "titulo": "BR-020",
+    "administracao": "DNIT",
+    "ufs": [
+     "BA"
+    ],
+    "km": 82.5,
+    "de": "ANTT",
+    "para": "DNIT"
+   }
+  ]
+ },
+ {
   "data": "2026-12-30",
   "mudancas": [
    {
