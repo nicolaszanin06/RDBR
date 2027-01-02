@@ -1,5 +1,326 @@
 [
  {
+  "data": "2027-01-02",
+  "mudancas": [
+   {
+    "tipo": "categoria",
+    "id": "br-101-a26db8",
+    "titulo": "BR-101",
+    "administracao": "DNIT",
+    "ufs": [
+     "BA"
+    ],
+    "km": 35.0,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "categoria",
+    "id": "br-101-d65fff",
+    "titulo": "BR-101",
+    "administracao": "Ecovias Capixaba",
+    "ufs": [
+     "ES"
+    ],
+    "km": 27.0,
+    "de": {
+     "categoria": "em_obras",
+     "prazo_tipo": "data",
+     "prazo": "2030-08",
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "prevista",
+     "prazo_tipo": "data",
+     "prazo": "2030-08",
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "categoria",
+    "id": "br-116-816bea",
+    "titulo": "BR-116",
+    "administracao": "DNIT",
+    "ufs": [
+     "RS"
+    ],
+    "km": 4.1,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "categoria",
+    "id": "br-392-6f1a50",
+    "titulo": "BR-392",
+    "administracao": "DNIT",
+    "ufs": [
+     "RS"
+    ],
+    "km": 9.4,
+    "de": {
+     "categoria": "prevista",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    },
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": "a_definir",
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "entrou",
+    "id": "br-101-3b775d",
+    "titulo": "BR-101",
+    "administracao": "DNIT",
+    "ufs": [
+     "BA"
+    ],
+    "km": 221.6,
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "entrou",
+    "id": "br-116-be5e63",
+    "titulo": "BR-116",
+    "administracao": "DNIT",
+    "ufs": [
+     "CE"
+    ],
+    "km": 100.3,
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "entrou",
+    "id": "br-153-99ddc9",
+    "titulo": "BR-153",
+    "administracao": "Transbrasiliana",
+    "ufs": [
+     "SP"
+    ],
+    "km": 2.2,
+    "para": {
+     "categoria": "duplicada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "entrou",
+    "id": "br-259-17852e",
+    "titulo": "BR-259",
+    "administracao": "DNIT",
+    "ufs": [
+     "ES"
+    ],
+    "km": 106.4,
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "entrou",
+    "id": "br-376-4eeeca",
+    "titulo": "BR-376",
+    "administracao": "Arteris Litoral Sul",
+    "ufs": [
+     "PR"
+    ],
+    "km": 2.0,
+    "para": {
+     "categoria": "duplicada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "entrou",
+    "id": "br-392-bdf87d",
+    "titulo": "BR-392",
+    "administracao": "DNIT",
+    "ufs": [
+     "RS"
+    ],
+    "km": 1.7,
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "entrou",
+    "id": "br-470-d0ad92",
+    "titulo": "BR-470",
+    "administracao": "DNIT",
+    "ufs": [
+     "SC"
+    ],
+    "km": 41.8,
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "entrou",
+    "id": "br-470-df04ba",
+    "titulo": "BR-470",
+    "administracao": "DNIT",
+    "ufs": [
+     "SC"
+    ],
+    "km": 10.6,
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "entrou",
+    "id": "br-470-fe7f24",
+    "titulo": "BR-470",
+    "administracao": "DNIT",
+    "ufs": [
+     "SC"
+    ],
+    "km": 6.1,
+    "para": {
+     "categoria": "projetada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "saiu",
+    "id": "aterro-do-flamengo-647d63",
+    "titulo": "Aterro do Flamengo",
+    "administracao": "Prefeitura do Rio",
+    "ufs": [
+     "RJ"
+    ],
+    "km": 12.8,
+    "de": {
+     "categoria": "duplicada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "saiu",
+    "id": "autoestrada-lagoa-barra-187c68",
+    "titulo": "Autoestrada Lagoa-Barra",
+    "administracao": "Prefeitura do Rio",
+    "ufs": [
+     "RJ"
+    ],
+    "km": 10.8,
+    "de": {
+     "categoria": "duplicada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "saiu",
+    "id": "br-376-227fba",
+    "titulo": "BR-376",
+    "administracao": "Litoral Sul",
+    "ufs": [
+     "PR"
+    ],
+    "km": 1.1,
+    "de": {
+     "categoria": "duplicada",
+     "prazo_tipo": null,
+     "prazo": null,
+     "ano_concessao": null
+    }
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-101-9abba8",
+    "titulo": "BR-101",
+    "administracao": "Arteris Litoral Sul",
+    "ufs": [
+     "SC"
+    ],
+    "km": 176.9,
+    "de": "Motiva Costeira & Litoral Sul",
+    "para": "Arteris Litoral Sul"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-262-76db73",
+    "titulo": "BR-262",
+    "administracao": "DNIT",
+    "ufs": [
+     "ES"
+    ],
+    "km": 75.4,
+    "de": "ANTT",
+    "para": "DNIT"
+   },
+   {
+    "tipo": "administracao",
+    "id": "br-280-376227",
+    "titulo": "BR-280",
+    "administracao": "DNIT",
+    "ufs": [
+     "SC"
+    ],
+    "km": 12.7,
+    "de": "ANTT",
+    "para": "DNIT"
+   }
+  ]
+ },
+ {
   "data": "2026-12-31",
   "mudancas": [
    {
